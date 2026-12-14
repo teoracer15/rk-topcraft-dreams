@@ -8,5 +8,6 @@ export function whatsappLink(message: string) {
   return "https://wa.me/" + businessNumber + "?text=" + encodeURIComponent(message);
 }
 
-export const WA_LINK = whatsappLink("Hello RK Topcraft, I'd like to discuss a project.");
-export const WA_SITE_VISIT = whatsappLink("Hello RK Topcraft, I'd like to arrange a free site visit.");
+export function isForSale(slug: string) {
+  return slug === "la-roca-de-san-diego" || slug === "la-paloma";
+}

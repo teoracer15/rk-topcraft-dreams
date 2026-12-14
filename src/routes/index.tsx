@@ -1,41 +1,35 @@
+import { LanguageMenu } from "@/components/Language";
+import { useLanguage, type Lang } from "@/lib/language";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight, Building2, Hammer, Waves, ClipboardCheck,
-  ShieldCheck, MapPin, Languages, Award, Phone, Mail, MessageCircle,
-  Menu, X, Plus, Minus, ChevronLeft, ChevronRight,
+  ArrowUpRight,
+  Building2,
+  Hammer,
+  Waves,
+  ClipboardCheck,
+  ShieldCheck,
+  MapPin,
+  Languages,
+  Award,
+  Phone,
+  Mail,
+  MessageCircle,
+  Menu,
+  X,
+  Plus,
+  Minus,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 import heroVilla from "@/assets/gr/villa-hero.jpg.asset.json";
 import v66 from "@/assets/gr/villa-66.jpg.asset.json";
-import v133 from "@/assets/gr/villa-133.jpg.asset.json";
 import v59 from "@/assets/gr/villa-59.jpg.asset.json";
-import v1 from "@/assets/gr/villa-1.jpg.asset.json";
-import v2 from "@/assets/gr/villa-2.jpg.asset.json";
 import v27 from "@/assets/gr/villa-27.jpg.asset.json";
 import v50 from "@/assets/gr/villa-50.jpg.asset.json";
-import v65 from "@/assets/gr/villa-65.jpg.asset.json";
-import v51 from "@/assets/gr/villa-51.jpg.asset.json";
-import v88 from "@/assets/gr/villa-88.jpg.asset.json";
 import ronda1 from "@/assets/ronda/ronda-1.jpg.asset.json";
 import ronda2 from "@/assets/ronda/ronda-2.jpg.asset.json";
-// La Paloma villa
-import pal1 from "@/assets/paloma/paloma-1.jpg.asset.json";
-import pal2 from "@/assets/paloma/paloma-2.jpg.asset.json";
-import pal4 from "@/assets/paloma/paloma-4.jpg.asset.json";
-import pal5 from "@/assets/paloma/paloma-5.jpg.asset.json";
-import pal6 from "@/assets/paloma/paloma-6.jpg.asset.json";
-
-
-
-
-
-
-// La Roca de San Diego — for extra variety in the site gallery
-import lrLiving from "@/assets/projects/la-roca/living-room.jpg.asset.json";
-import lrPool from "@/assets/projects/la-roca/view-pool-villa-night.jpg.asset.json";
-import lrTerrace from "@/assets/projects/la-roca/terrace-palms-view.jpg.asset.json";
-import lrMaster from "@/assets/projects/la-roca/master-bed-view-terrace.jpg.asset.json";
 import beforeReno from "@/assets/renovation/before-renovation.png.asset.json";
 import { CurrentProjectsCarousel } from "@/components/CurrentProjectsCarousel";
 import { FeaturedGallery } from "@/components/FeaturedGallery";
@@ -44,7 +38,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-import { CONTACT_EMAIL, PHONE, PHONE_LINK, WA_LINK, WA_SITE_VISIT } from "@/lib/site-contact";
+import { CONTACT_EMAIL, PHONE, PHONE_LINK, whatsappLink } from "@/lib/site-contact";
 
 const NAV = [
   { id: "current-projects", label: "Projects" },
@@ -55,7 +49,6 @@ const NAV = [
 
 /* ---------- Copy dictionary (translation-ready structure) ---------- */
 
-type Lang = "en" | "es" | "de" | "ru";
 const COPY = {
   en: {
     heroSub: "Villa construction and renovations on the Costa del Sol.",
@@ -78,23 +71,33 @@ const COPY = {
 /* ---------- Root ---------- */
 
 function Home() {
-  const [lang, setLang] = useState<Lang>("en");
+  const { lang, setLang, t } = useLanguage();
   useReveal();
   return (
     <div className="min-h-screen bg-background text-ink selection:bg-clay selection:text-ivory">
       <Header lang={lang} setLang={setLang} />
       <main>
         <Hero lang={lang} />
-        <CurrentProjectsTeaser />
         <Services />
-        <WhyStats />
         <Process />
-        <Projects />
         <RondaTeaser />
+        <CurrentProjectsTeaser />
+        <section id="about-projects" className="bg-teal-deep text-ivory">
+          <div className="mx-auto grid max-w-7xl gap-5 px-6 py-12 md:grid-cols-2 md:px-10">
+            <h2 className="font-serif text-4xl">{t("About the projects")}</h2>
+            <p className="leading-relaxed">
+              {t(
+                "La Roca and La Paloma are for sale. Valle Romano, Villa Aileens and Estepona Apartment are private commissions for individual clients.",
+              )}
+            </p>
+          </div>
+        </section>
+        <Projects />
+        <WhyStats />
         <BeforeAfter />
         <Testimonials />
-        <FAQ />
         <ContactCTA />
+        <FAQ />
       </main>
       <Footer />
       <FloatingWhatsApp />
@@ -109,7 +112,9 @@ function useReveal() {
     if (typeof window === "undefined") return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => el.classList.add("is-visible"));
+      document
+        .querySelectorAll<HTMLElement>(".reveal")
+        .forEach((el) => el.classList.add("is-visible"));
       return;
     }
     const io = new IntersectionObserver(
@@ -139,7 +144,9 @@ function useScrollSpy() {
     window.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]) setActive(visible[0].target.id);
       },
       { rootMargin: "-45% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
@@ -148,18 +155,26 @@ function useScrollSpy() {
       const el = document.getElementById(n.id);
       if (el) io.observe(el);
     });
-    return () => { window.removeEventListener("scroll", onScroll); io.disconnect(); };
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
   }, []);
   return { active, scrolled };
 }
 
 function scrollTo(id: string) {
   const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  history.replaceState(null, "", `#${id}`);
+  if (el)
+    el.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
+  history.replaceState(history.state, "", `#${id}`);
 }
 
 function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+  const { t } = useLanguage();
   const { active, scrolled } = useScrollSpy();
   const [open, setOpen] = useState(false);
   const solid = scrolled || open;
@@ -187,7 +202,7 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
           <span className="font-serif text-2xl tracking-tight">RK Topcraft</span>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-9 text-[0.68rem] uppercase tracking-[0.24em]">
+        <nav className="hidden xl:flex items-center gap-6 xl:gap-9 text-[0.68rem] uppercase tracking-[0.24em]">
           {NAV.map((n) => {
             const isActive = active === n.id;
             const base = solid ? "text-ink/70 hover:text-ink" : "text-ivory/85 hover:text-ivory";
@@ -199,8 +214,10 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
                 onClick={(e) => handleClick(e, n.id)}
                 className={`group relative py-2 transition ${isActive ? activeCls : base}`}
               >
-                {n.label}
-                <span className={`absolute left-0 -bottom-0.5 h-px bg-clay transition-all duration-500 ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
+                {t(n.label)}
+                <span
+                  className={`absolute left-0 -bottom-0.5 h-px bg-clay transition-all duration-500 ${isActive ? "w-full" : "w-0 group-hover:w-full"}`}
+                />
               </a>
             );
           })}
@@ -209,8 +226,9 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
         <div className="flex items-center gap-4">
           <LangSwitcher lang={lang} setLang={setLang} solid={solid} />
           <a
-            href={WA_LINK}
-            target="_blank" rel="noreferrer"
+            href={whatsappLink(t("Hello RK Topcraft, I’d like to discuss a project."))}
+            target="_blank"
+            rel="noreferrer"
             className={`hidden shrink-0 whitespace-nowrap md:inline-flex items-center gap-2 border px-4 py-2 text-[0.68rem] uppercase tracking-[0.16em] transition ${
               solid
                 ? "border-ink/30 text-ink hover:bg-clay hover:border-clay hover:text-ivory"
@@ -220,11 +238,11 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
             {PHONE}
           </a>
           <button
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={t(open ? "Close menu" : "Open menu")}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
-            className={`lg:hidden inline-flex h-10 w-10 items-center justify-center transition-colors ${solid ? "text-ink" : "text-ivory"}`}
+            className={`xl:hidden inline-flex h-10 w-10 items-center justify-center transition-colors ${solid ? "text-ink" : "text-ivory"}`}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -232,8 +250,16 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
       </div>
 
       {/* Mobile drawer */}
-      <div id="mobile-menu" inert={!open} className={`lg:hidden overflow-hidden bg-ivory border-t border-border transition-[max-height,opacity] duration-300 ${open ? "max-h-[640px] opacity-100" : "max-h-0 opacity-0"}`}>
+      <div
+        id="mobile-menu"
+        inert={!open}
+        className={`xl:hidden overflow-hidden bg-ivory text-ink border-t border-border transition-[max-height,opacity] duration-300 ${open ? "max-h-[640px] opacity-100" : "max-h-0 opacity-0"}`}
+      >
         <nav className="flex flex-col divide-y divide-border px-6 py-2">
+          <div className="flex items-center justify-between md:hidden">
+            {t("Language")}
+            <LanguageMenu />
+          </div>
           {NAV.map((n) => {
             return (
               <a
@@ -242,12 +268,17 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
                 onClick={(e) => handleClick(e, n.id)}
                 className={`flex items-center justify-between py-4 text-sm uppercase tracking-[0.22em] transition ${active === n.id ? "text-clay" : "text-ink"}`}
               >
-                {n.label}
+                {t(n.label)}
                 <ArrowUpRight className="h-4 w-4 opacity-40" />
               </a>
             );
           })}
-          <a href={WA_LINK} target="_blank" rel="noreferrer" className="mt-4 mb-4 inline-flex items-center justify-center gap-2 bg-clay px-5 py-3 text-xs uppercase tracking-[0.22em] text-ivory">
+          <a
+            href={whatsappLink(t("Hello RK Topcraft, I’d like to discuss a project."))}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 mb-4 inline-flex items-center justify-center gap-2 bg-clay px-5 py-3 text-xs uppercase tracking-[0.22em] text-ivory"
+          >
             <MessageCircle className="h-4 w-4" /> WhatsApp {PHONE}
           </a>
         </nav>
@@ -256,7 +287,16 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   );
 }
 
-function LangSwitcher({ lang, setLang, solid }: { lang: Lang; setLang: (l: Lang) => void; solid: boolean }) {
+function LangSwitcher({
+  lang,
+  setLang,
+  solid,
+}: {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  solid: boolean;
+}) {
+  const { t } = useLanguage();
   const langs: { id: Lang; label: string; flag: string }[] = [
     { id: "en", label: "EN", flag: "🇬🇧" },
     { id: "es", label: "ES", flag: "🇪🇸" },
@@ -264,13 +304,16 @@ function LangSwitcher({ lang, setLang, solid }: { lang: Lang; setLang: (l: Lang)
     { id: "ru", label: "RU", flag: "🇷🇺" },
   ];
   return (
-    <div className={`hidden md:flex items-center gap-1 text-[0.65rem] tracking-[0.2em] ${solid ? "text-ink/70" : "text-ivory/80"}`}>
+    <div
+      className={`hidden md:flex items-center gap-1 text-[0.65rem] tracking-[0.2em] ${solid ? "text-ink/70" : "text-ivory/80"}`}
+    >
       {langs.map((l, i) => (
         <button
           key={l.id}
           onClick={() => setLang(l.id)}
+          aria-pressed={lang === l.id}
           className={`px-1.5 py-1 transition ${lang === l.id ? "text-clay" : "hover:text-clay"}`}
-          aria-label={`Switch to ${l.label}`}
+          aria-label={t("Language") + " " + l.label}
         >
           {l.label}
           {i < langs.length - 1 && <span className="ml-1 opacity-40">/</span>}
@@ -282,19 +325,56 @@ function LangSwitcher({ lang, setLang, solid }: { lang: Lang; setLang: (l: Lang)
 
 /* ---------- Hero ---------- */
 
+const magnetic = {
+  onPointerMove(event: React.PointerEvent<HTMLAnchorElement>) {
+    if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const link = event.currentTarget;
+    const box = link.getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width - 0.5) * 12;
+    const y = ((event.clientY - box.top) / box.height - 0.5) * 8;
+    link.style.translate = x + "px " + y + "px";
+  },
+  onPointerLeave(event: React.PointerEvent<HTMLAnchorElement>) {
+    event.currentTarget.style.translate = "";
+  },
+};
+
 function Hero({ lang }: { lang: Lang }) {
+  const { t } = useLanguage();
   const c = COPY[lang];
   return (
-    <section id="top" className="relative isolate grid min-h-[min(90svh,840px)] w-full place-items-center overflow-hidden bg-teal-deep px-6 pb-14 pt-24 text-center md:px-10">
-      <img src={heroVilla.url} alt="" fetchPriority="high" className="rk-hero-image absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center] sm:object-center" />
+    <section
+      id="top"
+      className="relative isolate grid min-h-[min(90svh,840px)] w-full place-items-center overflow-hidden bg-teal-deep px-6 pb-14 pt-24 text-center md:px-10"
+    >
+      <img
+        src={heroVilla.url}
+        alt=""
+        fetchPriority="high"
+        className="rk-hero-image absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center] sm:object-center"
+      />
       <div aria-hidden className="rk-hero-shade absolute inset-0 -z-10" />
       <div className="mx-auto max-w-4xl text-ivory">
-        <h1 className="rk-hero-wordmark font-serif text-[clamp(3.2rem,10vw,9rem)] leading-[1.05] tracking-[-0.05em]">RK Topcraft</h1>
+        <h1 className="rk-hero-wordmark font-serif text-[clamp(3.2rem,10vw,9rem)] leading-[1.05] tracking-[-0.05em]">
+          RK Topcraft
+        </h1>
         <div className="rk-hero-details">
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ivory/90 md:mt-6 md:text-lg">{c.heroSub}</p>
-          <a href={WA_SITE_VISIT} target="_blank" rel="noreferrer" className="group mt-7 inline-flex min-h-12 items-center justify-center gap-3 bg-clay px-6 py-3 text-xs font-semibold uppercase tracking-[0.13em] text-teal-deep transition-colors hover:bg-clay-soft">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ivory/90 md:mt-6 md:text-lg">
+            {c.heroSub}
+          </p>
+          <a
+            href={whatsappLink(t("Hello RK Topcraft, I’d like to arrange a free site visit."))}
+            {...magnetic}
+            target="_blank"
+            rel="noreferrer"
+            className="group mt-7 inline-flex min-h-12 items-center justify-center gap-3 bg-clay px-6 py-3 text-xs font-semibold uppercase tracking-[0.13em] text-teal-deep transition-colors hover:bg-clay-soft"
+          >
             {c.ctaVisit}
-            <ArrowUpRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+            <ArrowUpRight
+              aria-hidden="true"
+              className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            />
           </a>
         </div>
       </div>
@@ -305,23 +385,52 @@ function Hero({ lang }: { lang: Lang }) {
 /* ---------- Services (expanding panels) ---------- */
 
 const services = [
-  { icon: Building2, title: "Luxury Villa Construction", desc: "Turn-key bespoke villas delivered from technical project to keys — phase control, quality assurance, and a single point of responsibility.", img: v66.url, cta: "Start a build" },
-  { icon: Hammer, title: "Renovations & Upgrades", desc: "Full and partial reforms for villas, apartments and rental properties — structural work, interiors and finishes held to the same standard.", img: v50.url, cta: "Plan a renovation" },
-  { icon: Waves, title: "Pools & Outdoor Living", desc: "Pools, terraces, pergolas and gardens — engineered for the Mediterranean climate and designed for the way you actually live outdoors.", img: v59.url, cta: "Design outdoors" },
-  { icon: ClipboardCheck, title: "Project Management", desc: "Licences, permits, architects, engineers and trades coordinated in one plan — with clear reporting, honest budgeting, and no surprises.", img: v27.url, cta: "Manage my project" },
+  {
+    icon: Building2,
+    title: "Luxury Villa Construction",
+    desc: "Turn-key bespoke villas delivered from technical project to keys — phase control, quality assurance, and a single point of responsibility.",
+    img: v66.url,
+    cta: "Start a build",
+  },
+  {
+    icon: Hammer,
+    title: "Renovations & Upgrades",
+    desc: "Full and partial reforms for villas, apartments and rental properties — structural work, interiors and finishes held to the same standard.",
+    img: v50.url,
+    cta: "Plan a renovation",
+  },
+  {
+    icon: Waves,
+    title: "Pools & Outdoor Living",
+    desc: "Pools, terraces, pergolas and gardens — engineered for the Mediterranean climate and designed for the way you actually live outdoors.",
+    img: v59.url,
+    cta: "Design outdoors",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Project Management",
+    desc: "Licences, permits, architects, engineers and trades coordinated in one plan — with clear reporting, honest budgeting, and no surprises.",
+    img: v27.url,
+    cta: "Manage my project",
+  },
 ];
 
 function Services() {
+  const { t } = useLanguage();
   const [active, setActive] = useState(0);
   return (
     <section id="services" className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20 scroll-mt-24">
       <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end reveal">
         <div>
-          <p className="eyebrow">Core Services</p>
-          <h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">What we build.</h2>
+          <p className="eyebrow">{t("Core Services")}</p>
+          <h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">
+            {t("What we build.")}
+          </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          Four disciplines, one team. Every project is delivered end-to-end so quality, timeline and budget stay in the same hands.
+          {t(
+            "Four disciplines, one team. Every project is delivered end-to-end so quality, timeline and budget stay in the same hands.",
+          )}
         </p>
       </div>
 
@@ -332,26 +441,37 @@ function Services() {
           return (
             <button
               key={s.title}
+              onClick={() => scrollTo("contact")}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               className={`group relative overflow-hidden text-left transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive ? "flex-[3.2]" : "flex-[0.9]"}`}
               aria-expanded={isActive}
             >
-              <img src={s.img} alt="" className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${isActive ? "scale-105 opacity-80" : "scale-110 opacity-40 grayscale"}`} />
-              <div className={`absolute inset-0 transition ${isActive ? "bg-gradient-to-t from-teal-deep/95 via-teal-deep/40 to-transparent" : "bg-teal-deep/80"}`} />
+              <img
+                src={s.img}
+                alt=""
+                className={`absolute inset-0 h-full w-full object-cover transition duration-700 ${isActive ? "scale-105 opacity-80" : "scale-110 opacity-40 grayscale"}`}
+              />
+              <div
+                className={`absolute inset-0 transition ${isActive ? "bg-gradient-to-t from-teal-deep/95 via-teal-deep/40 to-transparent" : "bg-teal-deep/80"}`}
+              />
               <div className="relative z-10 flex h-full flex-col justify-between p-6">
                 <div className="flex items-center justify-between">
                   <s.icon className="h-8 w-8 text-clay-soft" strokeWidth={1.25} />
                   <span className="font-serif text-sm text-ivory/70">0{i + 1}</span>
                 </div>
                 <div>
-                  <h3 className={`font-serif leading-tight text-ivory transition-all duration-500 ${isActive ? "text-3xl" : "text-lg [writing-mode:vertical-rl] [transform:rotate(180deg)] whitespace-nowrap"}`}>
-                    {s.title}
+                  <h3
+                    className={`font-serif leading-tight text-ivory transition-all duration-500 ${isActive ? "text-3xl" : "text-lg [writing-mode:vertical-rl] [transform:rotate(180deg)] whitespace-nowrap"}`}
+                  >
+                    {t(s.title)}
                   </h3>
-                  <div className={`overflow-hidden transition-all duration-500 ${isActive ? "max-h-40 mt-4 opacity-100" : "max-h-0 opacity-0"}`}>
-                    <p className="text-sm leading-relaxed text-ivory/85 max-w-md">{s.desc}</p>
+                  <div
+                    className={`overflow-hidden transition-all duration-500 ${isActive ? "max-h-64 mt-4 opacity-100" : "max-h-0 opacity-0"}`}
+                  >
+                    <p className="text-sm leading-relaxed text-ivory/85 max-w-md">{t(s.desc)}</p>
                     <span className="mt-5 inline-flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.24em] text-clay-soft border-b border-clay-soft/50 pb-1">
-                      {s.cta} <ArrowUpRight className="h-3.5 w-3.5" />
+                      {t(s.cta)} <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
                 </div>
@@ -364,8 +484,15 @@ function Services() {
       {/* Mobile / tablet: stacked cards */}
       <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
         {services.map((s, i) => (
-          <article key={s.title} className="group relative overflow-hidden bg-teal-deep min-h-[340px] reveal">
-            <img src={s.img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45 transition duration-700 group-hover:scale-105 group-hover:opacity-60" />
+          <article
+            key={s.title}
+            className="group relative overflow-hidden bg-teal-deep min-h-[340px] reveal"
+          >
+            <img
+              src={s.img}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover opacity-45 transition duration-700 group-hover:scale-105 group-hover:opacity-60"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-teal-deep via-teal-deep/70 to-transparent" />
             <div className="relative z-10 flex h-full flex-col justify-between p-6">
               <div className="flex items-center justify-between">
@@ -373,8 +500,8 @@ function Services() {
                 <span className="font-serif text-sm text-ivory/70">0{i + 1}</span>
               </div>
               <div>
-                <h3 className="font-serif text-2xl leading-tight text-ivory">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ivory/80">{s.desc}</p>
+                <h3 className="font-serif text-2xl leading-tight text-ivory">{t(s.title)}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ivory/80">{t(s.desc)}</p>
               </div>
             </div>
           </article>
@@ -387,22 +514,57 @@ function Services() {
 /* ---------- Company credentials ---------- */
 
 const pillars = [
-  { icon: Award, num: 13, suffix: "+", label: "Years on the coast", note: "Residential and complex works delivered end-to-end." },
-  { icon: ShieldCheck, num: 100, suffix: "%", label: "Licensed & insured", note: "Full project responsibility. Licence No. B75276881." },
-  { icon: MapPin, num: 5, suffix: "", label: "Costa del Sol areas", note: "Sotogrande · Marbella · Estepona · Mijas · Benalmádena." },
-  { icon: Languages, num: 4, suffix: "", label: "Languages spoken", note: "English · Spanish · German · Russian — full-cycle support." },
+  {
+    icon: Award,
+    num: 13,
+    suffix: "+",
+    label: "Years on the coast",
+    note: "Residential and complex works delivered end-to-end.",
+  },
+  {
+    icon: ShieldCheck,
+    num: 100,
+    suffix: "%",
+    label: "Licensed & insured",
+    note: "Full project responsibility. Licence No. B75276881.",
+  },
+  {
+    icon: MapPin,
+    num: 5,
+    suffix: "",
+    label: "Costa del Sol areas",
+    note: "Sotogrande · Marbella · Estepona · Mijas · Benalmádena.",
+  },
+  {
+    icon: Languages,
+    num: 4,
+    suffix: "",
+    label: "Languages spoken",
+    note: "English · Spanish · German · Russian — full-cycle support.",
+  },
 ];
 
 function WhyStats() {
+  const { t } = useLanguage();
   return (
-    <section id="why" aria-label="About RK Topcraft" className="border-y border-border/60 bg-ivory">
+    <section
+      id="why"
+      aria-label={t("About RK Topcraft")}
+      className="border-y border-border/60 bg-ivory"
+    >
+      <h2 className="mx-auto max-w-7xl px-6 pt-12 font-serif text-4xl md:px-10">
+        {t("About RK Topcraft")}
+      </h2>
       <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-10 md:grid-cols-4 md:gap-8 md:px-10 md:py-14">
         {pillars.map(({ icon: Icon, num, suffix, label, note }) => (
           <li key={label} className="border-t border-border pt-4">
             <Icon aria-hidden="true" className="size-5 text-ink/70" strokeWidth={1.5} />
-            <p className="mt-3 font-serif text-4xl leading-none text-teal">{num}{suffix}</p>
-            <p className="mt-2 text-sm font-medium text-ink">{label}</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{note}</p>
+            <p className="mt-3 font-serif text-4xl leading-none text-teal">
+              {num}
+              {suffix}
+            </p>
+            <p className="mt-2 text-sm font-medium text-ink">{t(label)}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(note)}</p>
           </li>
         ))}
       </ul>
@@ -413,29 +575,54 @@ function WhyStats() {
 /* ---------- Process ---------- */
 
 const phases = [
-  { n: "01", title: "Initial Analysis", desc: "Objectives, needs, budget and plot constraints defined together with the client." },
-  { n: "02", title: "Concept Design", desc: "An architectural and constructive proposal adapted to the site and to how you'll live in it." },
-  { n: "03", title: "Licences & Permits", desc: "Technical project preparation and coordination of administrative processing to open works." },
-  { n: "04", title: "Construction", desc: "Execution with prior planning, quality control and continuous monitoring of progress." },
-  { n: "05", title: "Handover", desc: "Final walkthrough, documentation handover and commissioning of every system in the home." },
-  { n: "06", title: "Aftercare", desc: "Post-completion follow-up to guarantee the correct condition and functioning of the property." },
+  {
+    n: "01",
+    title: "Initial Analysis",
+    desc: "Objectives, needs, budget and plot constraints defined together with the client.",
+  },
+  {
+    n: "02",
+    title: "Concept Design",
+    desc: "An architectural and constructive proposal adapted to the site and to how you'll live in it.",
+  },
+  {
+    n: "03",
+    title: "Licences & Permits",
+    desc: "Technical project preparation and coordination of administrative processing to open works.",
+  },
+  {
+    n: "04",
+    title: "Construction",
+    desc: "Execution with prior planning, quality control and continuous monitoring of progress.",
+  },
+  {
+    n: "05",
+    title: "Handover",
+    desc: "Final walkthrough, documentation handover and commissioning of every system in the home.",
+  },
+  {
+    n: "06",
+    title: "Aftercare",
+    desc: "Post-completion follow-up to guarantee the correct condition and functioning of the property.",
+  },
 ];
 
 function Process() {
+  const { t } = useLanguage();
   return (
     <section id="process" className="scroll-mt-24 bg-teal text-ivory">
       <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
-        <p className="eyebrow text-clay-soft">The Process</p>
+        <p className="eyebrow text-clay-soft">{t("The Process")}</p>
         <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
-          Six phases, one <em className="text-clay-soft">continuous</em> team.
+          {t("Six phases, one")} <em className="text-clay-soft">{t("continuous")}</em> {t("team.")}
         </h2>
         <ol className="mt-9 grid gap-px border border-ivory/15 bg-ivory/15 sm:grid-cols-2 lg:grid-cols-3">
           {phases.map((phase) => (
             <li key={phase.n} className="flex items-start gap-4 bg-teal p-5 md:p-6">
               <span className="font-serif text-2xl leading-none text-clay-soft">{phase.n}</span>
               <div>
-                <h3 className="font-serif text-xl leading-tight">{phase.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ivory/80">{phase.desc}</p>
+                <h3 className="font-serif text-xl leading-tight">{t(phase.title)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ivory/80">{t(phase.desc)}</p>
               </div>
             </li>
           ))}
@@ -448,25 +635,35 @@ function Process() {
 /* ---------- Current Projects — teaser linking to /projects ---------- */
 
 function CurrentProjectsTeaser() {
+  const { t } = useLanguage();
   return (
     <section id="current-projects" className="scroll-mt-24 bg-background py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="eyebrow text-clay">Current Projects</p>
+            <p className="eyebrow text-clay">{t("Current Projects")}</p>
             <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
-              Work across <em>the coast.</em>
+              {t("Work across")} <em>{t("the coast.")}</em>
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <Link to="/projects" className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay">
-              All current projects <ArrowUpRight aria-hidden="true" className="size-4" />
+            <Link
+              to="/projects"
+              className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay"
+            >
+              {t("All current projects")} <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
-            <a href="#projects" className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay">
-              Photo gallery <ArrowUpRight aria-hidden="true" className="size-4" />
+            <a
+              href="#projects"
+              className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay"
+            >
+              {t("Photo gallery")} <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
-            <a href="#ronda" className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay">
-              Ronda preview <ArrowUpRight aria-hidden="true" className="size-4" />
+            <a
+              href="#ronda"
+              className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay"
+            >
+              {t("Ronda preview")} <ArrowUpRight aria-hidden="true" className="size-4" />
             </a>
           </div>
         </div>
@@ -478,163 +675,80 @@ function CurrentProjectsTeaser() {
 
 /* ---------- Projects — filterable masonry + lightbox ---------- */
 
-type ProjectCat = "All" | "Villas" | "Renovations" | "Pools & Outdoor";
-const projects: { img: string; cat: Exclude<ProjectCat, "All">; title: string; loc: string }[] = [
-  { img: lrPool.url, cat: "Villas", title: "La Roca de San Diego", loc: "Sotogrande" },
-  { img: pal1.url, cat: "Villas", title: "La Paloma Villa", loc: "Manilva" },
-  { img: pal2.url, cat: "Villas", title: "La Paloma — Interior", loc: "Manilva" },
-  { img: v66.url, cat: "Villas", title: "Contemporary Villa", loc: "Marbella" },
-  { img: v51.url, cat: "Villas", title: "Villa 51", loc: "Marbella" },
-  { img: v1.url, cat: "Villas", title: "Cliffside Residence", loc: "Marbella" },
-  { img: lrMaster.url, cat: "Villas", title: "Master Suite — La Roca", loc: "Sotogrande" },
-  { img: v65.url, cat: "Villas", title: "Detached Villa", loc: "Benalmádena" },
-  { img: pal4.url, cat: "Villas", title: "La Paloma — Detail", loc: "Manilva" },
-  { img: v88.url, cat: "Villas", title: "Villa Delivery", loc: "Marbella" },
-  { img: v133.url, cat: "Renovations", title: "Vertical Reform", loc: "Marbella" },
-  { img: v27.url, cat: "Renovations", title: "Structural Works", loc: "Marbella" },
-  { img: v50.url, cat: "Renovations", title: "Interior Reform", loc: "Mijas" },
-  { img: lrTerrace.url, cat: "Pools & Outdoor", title: "Terrace & Palms — La Roca", loc: "Sotogrande" },
-  { img: v59.url, cat: "Pools & Outdoor", title: "Terrace & Pool", loc: "Estepona" },
-  { img: v2.url, cat: "Pools & Outdoor", title: "Facade & Pool", loc: "Estepona" },
-  { img: pal5.url, cat: "Pools & Outdoor", title: "La Paloma — Outdoor", loc: "Manilva" },
-  { img: pal6.url, cat: "Pools & Outdoor", title: "La Paloma — Terrace", loc: "Manilva" },
-];
-
 function Projects() {
-  const cats: ProjectCat[] = ["All", "Villas", "Renovations", "Pools & Outdoor"];
-  const [cat, setCat] = useState<ProjectCat>("All");
-  const filtered = useMemo(() => cat === "All" ? projects : projects.filter((p) => p.cat === cat), [cat]);
-  const [lightbox, setLightbox] = useState<number | null>(null);
-  const [archiveOpen, setArchiveOpen] = useState(false);
-
-  useEffect(() => {
-    if (lightbox === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
-      if (e.key === "ArrowRight") setLightbox((i) => (i === null ? 0 : (i + 1) % filtered.length));
-      if (e.key === "ArrowLeft") setLightbox((i) => (i === null ? 0 : (i - 1 + filtered.length) % filtered.length));
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [lightbox, filtered.length]);
-
+  const { t } = useLanguage();
   return (
-    <section id="projects" className="border-y border-border bg-sand py-14 md:py-20 scroll-mt-24">
+    <section id="projects" className="scroll-mt-24 border-y border-border bg-sand py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between reveal">
-          <div>
-            <p className="eyebrow">Selected Work</p>
-            <h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">
-              Projects in <em>pictures.</em>
-            </h2>
-          </div>
-          <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("contact"); }} className="fg-cta inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-ink border-b border-ink pb-1 hover:text-clay hover:border-clay transition self-start">
-            Discuss your project <ArrowUpRight className="fg-cta-arrow h-3.5 w-3.5" />
-          </a>
-        </div>
-
+        <p className="eyebrow">{t("Selected work")}</p>
+        <h2 className="mt-4 font-serif text-5xl md:text-6xl">{t("Details of our work")}</h2>
         <FeaturedGallery />
-
-        <div className="mt-16 border-t border-border pt-8">
-          <button
-            type="button"
-            aria-expanded={archiveOpen}
-            aria-controls="work-archive"
-            onClick={() => setArchiveOpen((o) => !o)}
-            className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 text-left"
-          >
-            <span className="min-w-0">
-              <span className="block font-serif text-2xl text-ink md:text-3xl">Browse more work</span>
-              <span className="mt-1 block text-[0.68rem] uppercase tracking-[0.24em] text-ink/60">
-                {projects.length} more photos · villas, renovations, pools &amp; outdoor
-              </span>
-            </span>
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-ink/25 text-ink">
-              {archiveOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-            </span>
-          </button>
-        </div>
-
-        <div id="work-archive" hidden={!archiveOpen}>
-        <div className="mt-8 flex flex-wrap gap-2">
-          {cats.map((c) => (
-            <button
-              key={c}
-              onClick={() => setCat(c)}
-              aria-pressed={cat === c}
-              className={`px-4 py-2 text-[0.68rem] uppercase tracking-[0.24em] border transition ${cat === c ? "bg-teal border-teal text-ivory" : "border-ink/25 text-ink/70 hover:border-clay hover:text-clay"}`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p, i) => (
-            <button type="button" key={p.title + p.img} className="group block w-full overflow-hidden border border-border bg-ivory text-left" onClick={() => setLightbox(i)}>
-              <img
-                src={p.img}
-                alt={`${p.title} — ${p.loc}`}
-                loading="lazy"
-                className="block aspect-[4/3] w-full object-cover"
-              />
-              <span className="block p-4">
-                <span className="block text-xs text-muted-foreground">{p.cat} · {p.loc}</span>
-                <span className="mt-1 block font-serif text-xl text-ink">{p.title}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-        </div>
       </div>
-
-      {lightbox !== null && (
-        <div className="fixed inset-0 z-[100] bg-teal-deep/95 backdrop-blur-sm flex items-center justify-center p-4 md:p-10" onClick={() => setLightbox(null)}>
-          <button aria-label="Close" className="absolute top-6 right-6 h-11 w-11 flex items-center justify-center text-ivory hover:text-clay-soft" onClick={() => setLightbox(null)}>
-            <X className="h-6 w-6" />
-          </button>
-          <button aria-label="Previous" className="absolute left-4 md:left-8 h-11 w-11 flex items-center justify-center text-ivory hover:text-clay-soft" onClick={(e) => { e.stopPropagation(); setLightbox((i) => (i === null ? 0 : (i - 1 + filtered.length) % filtered.length)); }}>
-            <ChevronLeft className="h-8 w-8" />
-          </button>
-          <button aria-label="Next" className="absolute right-4 md:right-8 h-11 w-11 flex items-center justify-center text-ivory hover:text-clay-soft" onClick={(e) => { e.stopPropagation(); setLightbox((i) => (i === null ? 0 : (i + 1) % filtered.length)); }}>
-            <ChevronRight className="h-8 w-8" />
-          </button>
-          <figure className="max-w-6xl max-h-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
-            <img src={filtered[lightbox].img} alt={filtered[lightbox].title} className="max-h-[80vh] w-auto object-contain" />
-            <figcaption className="mt-4 text-center">
-              <p className="text-[0.62rem] uppercase tracking-[0.28em] text-clay-soft">{filtered[lightbox].cat} · {filtered[lightbox].loc}</p>
-              <h3 className="mt-1 font-serif text-2xl text-ivory">{filtered[lightbox].title}</h3>
-            </figcaption>
-          </figure>
-        </div>
-      )}
     </section>
   );
 }
 
-/* ---------- Before / After ---------- */
-
 function BeforeAfter() {
+  const { t } = useLanguage();
   const [pos, setPos] = useState(50);
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20">
+    <section id="before-after" className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20">
       <div className="grid items-center gap-8 md:grid-cols-[1fr_1.4fr] md:gap-12">
         <div>
-          <h2 className="font-serif text-4xl leading-tight md:text-5xl">Before and <em>after.</em></h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">Drag the slider or use the arrow keys to compare the two views.</p>
+          <h2 className="font-serif text-4xl leading-tight md:text-5xl">
+            {t("Before and")} <em>{t("after.")}</em>
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+            {t("Drag the slider or use the arrow keys to compare the two views.")}
+          </p>
         </div>
         <div className="relative aspect-[4/3] w-full select-none overflow-hidden bg-muted focus-within:ring-2 focus-within:ring-clay">
-          <img src={beforeReno.url} alt="Before renovation" className="absolute inset-0 h-full w-full object-cover" draggable={false} loading="lazy" decoding="async" />
-          <img src={v50.url} alt="After renovation" className="absolute inset-0 h-full w-full object-cover" draggable={false} loading="lazy" decoding="async" style={{ clipPath: "inset(0 0 0 " + pos + "%)" }} />
-          <div aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-ivory" style={{ left: pos + "%" }} />
-          <div aria-hidden className="pointer-events-none absolute top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-clay text-teal-deep shadow-lg" style={{ left: pos + "%" }}>
-            <ChevronLeft className="size-4" /><ChevronRight className="-ml-1 size-4" />
+          <img
+            src={beforeReno.url}
+            alt={t("Before renovation")}
+            className="absolute inset-0 h-full w-full object-cover"
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src={v50.url}
+            alt={t("After renovation")}
+            className="absolute inset-0 h-full w-full object-cover"
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+            style={{ clipPath: "inset(0 0 0 " + pos + "%)" }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 w-px bg-ivory"
+            style={{ left: pos + "%" }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-clay text-teal-deep shadow-lg"
+            style={{ left: pos + "%" }}
+          >
+            <ChevronLeft className="size-4" />
+            <ChevronRight className="-ml-1 size-4" />
           </div>
-          <span className="absolute left-3 top-3 bg-teal-deep px-2 py-1 text-xs text-ivory">Before</span>
-          <span className="absolute right-3 top-3 bg-clay px-2 py-1 text-xs text-teal-deep">After</span>
-          <input type="range" min={0} max={100} value={pos} aria-label="Compare before and after" onChange={(event) => setPos(Number(event.currentTarget.value))} className="absolute inset-0 z-10 m-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0" />
+          <span className="absolute left-3 top-3 bg-teal-deep px-2 py-1 text-xs text-ivory">
+            {t("Before")}
+          </span>
+          <span className="absolute right-3 top-3 bg-clay px-2 py-1 text-xs text-teal-deep">
+            {t("After")}
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={pos}
+            aria-label={t("Compare before and after")}
+            onChange={(event) => setPos(Number(event.currentTarget.value))}
+            className="absolute inset-0 z-10 m-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
+          />
         </div>
       </div>
     </section>
@@ -644,27 +758,49 @@ function BeforeAfter() {
 /* ---------- Testimonials ---------- */
 
 const testimonials = [
-  { q: "Impressive construction work. The finishes and attention to detail exceeded our expectations. Highly recommended for anyone building on the coast.", who: "Laura Martínez", role: "Homeowner · Marbella" },
-  { q: "Great communication throughout, honest budgeting, and unbeatable final results. The project ran on the timeline we agreed at the start.", who: "Javier Rodríguez", role: "Property investor · Estepona" },
-  { q: "They coordinated everything — architects, permits, trades. As an overseas owner, that single point of contact made the difference.", who: "Michael Weber", role: "Overseas client · Mijas" },
+  {
+    q: "Impressive construction work. The finishes and attention to detail exceeded our expectations. Highly recommended for anyone building on the coast.",
+    who: "Laura Martínez",
+    role: "Homeowner · Marbella",
+  },
+  {
+    q: "Great communication throughout, honest budgeting, and unbeatable final results. The project ran on the timeline we agreed at the start.",
+    who: "Javier Rodríguez",
+    role: "Property investor · Estepona",
+  },
+  {
+    q: "They coordinated everything — architects, permits, trades. As an overseas owner, that single point of contact made the difference.",
+    who: "Michael Weber",
+    role: "Overseas client · Mijas",
+  },
 ];
 
 function Testimonials() {
+  const { t } = useLanguage();
   const [i, setI] = useState(0);
   const review = testimonials[i];
   return (
     <section id="voices" className="scroll-mt-24 bg-teal-deep py-14 text-ivory md:py-20">
       <div className="mx-auto max-w-4xl px-6 text-center md:px-10">
-        <h2 className="font-serif text-3xl text-ivory md:text-4xl">Client feedback</h2>
+        <h2 className="font-serif text-3xl text-ivory md:text-4xl">{t("Client feedback")}</h2>
         <blockquote className="mt-6" aria-live="polite">
-          <p className="font-serif text-xl leading-relaxed text-ivory md:text-2xl">“{review.q}”</p>
-          <footer className="mt-5 text-sm text-clay-soft">{review.who} <span className="text-ivory/75">· {review.role}</span></footer>
+          <p className="font-serif text-xl leading-relaxed text-ivory md:text-2xl">
+            “{t(review.q)}”
+          </p>
+          <footer className="mt-5 text-sm text-clay-soft">
+            {review.who} <span className="text-ivory/75">· {t(review.role)}</span>
+          </footer>
         </blockquote>
         <div className="mt-5 flex justify-center gap-1">
           {testimonials.map((item, index) => (
-            <button type="button" key={item.who} aria-label={"Show feedback from " + item.who} aria-pressed={i === index}
+            <button
+              type="button"
+              key={item.who}
+              aria-label={t("Client feedback") + " · " + item.who}
+              aria-pressed={i === index}
               className="grid size-10 place-items-center text-ivory/50 hover:text-clay-soft aria-pressed:text-clay-soft"
-              onClick={() => setI(index)}>
+              onClick={() => setI(index)}
+            >
               <span aria-hidden className="h-px w-5 bg-current" />
             </button>
           ))}
@@ -677,23 +813,42 @@ function Testimonials() {
 /* ---------- FAQ ---------- */
 
 const faqs = [
-  { q: "Where does RK Topcraft operate on the Costa del Sol?", a: "Across the whole Costa del Sol, with concentration in Sotogrande, Marbella, Estepona, Mijas and Benalmádena. We adapt to the conditions of each plot and municipality." },
-  { q: "What types of homes do you build?", a: "Bespoke single-family villas and residential reforms, always from a properly defined technical project — including complex works, structural interventions and full finishing packages." },
-  { q: "Do you handle licences and permits?", a: "Yes. We coordinate the preparation of documentation and the administrative follow-up needed to obtain licences, working with the responsible technicians." },
-  { q: "Do you work with overseas clients remotely?", a: "Regularly. We provide English, Spanish and German communication, weekly written progress reports and video walkthroughs so you can follow the build from abroad." },
-  { q: "How long does a villa build typically take?", a: "From licence in hand to keys, most bespoke villas run 14–20 months depending on scale and finishing level. Reforms range from a few weeks to several months." },
-  { q: "Do I need to already own a plot?", a: "No. We can help you search, evaluate and assess the viability of a plot on the Costa del Sol before the construction project begins." },
+  {
+    q: "Where does RK Topcraft operate on the Costa del Sol?",
+    a: "Across the whole Costa del Sol, with concentration in Sotogrande, Marbella, Estepona, Mijas and Benalmádena. We adapt to the conditions of each plot and municipality.",
+  },
+  {
+    q: "What types of homes do you build?",
+    a: "Bespoke single-family villas and residential reforms, always from a properly defined technical project — including complex works, structural interventions and full finishing packages.",
+  },
+  {
+    q: "Do you handle licences and permits?",
+    a: "Yes. We coordinate the preparation of documentation and the administrative follow-up needed to obtain licences, working with the responsible technicians.",
+  },
+  {
+    q: "Do you work with overseas clients remotely?",
+    a: "Regularly. We provide English, Spanish and German communication, weekly written progress reports and video walkthroughs so you can follow the build from abroad.",
+  },
+  {
+    q: "How long does a villa build typically take?",
+    a: "From licence in hand to keys, most bespoke villas run 14–20 months depending on scale and finishing level. Reforms range from a few weeks to several months.",
+  },
+  {
+    q: "Do I need to already own a plot?",
+    a: "No. We can help you search, evaluate and assess the viability of a plot on the Costa del Sol before the construction project begins.",
+  },
 ];
 
 function FAQ() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="border-t border-border bg-ivory py-14 md:py-20 scroll-mt-24">
       <div className="mx-auto max-w-5xl px-6 md:px-10">
         <div className="max-w-3xl reveal">
-          <p className="eyebrow">Frequently Asked</p>
+          <p className="eyebrow">{t("Frequently Asked")}</p>
           <h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">
-            Building on the coast — <em>answered.</em>
+            {t("Building on the coast —")} <em>{t("answered.")}</em>
           </h2>
         </div>
 
@@ -707,14 +862,20 @@ function FAQ() {
                   className="flex w-full items-start justify-between gap-8 py-6 text-left transition hover:text-clay"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-serif text-xl leading-snug text-ink md:text-2xl">{f.q}</span>
+                  <span className="font-serif text-xl leading-snug text-ink md:text-2xl">
+                    {t(f.q)}
+                  </span>
                   <span className="mt-1 flex-none text-clay">
                     {isOpen ? <Minus className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
                   </span>
                 </button>
-                <div className={`grid transition-all duration-500 ${isOpen ? "grid-rows-[1fr] pb-6 opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                <div
+                  className={`grid transition-all duration-500 ${isOpen ? "grid-rows-[1fr] pb-6 opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                >
                   <div className="overflow-hidden">
-                    <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">{f.a}</p>
+                    <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-base">
+                      {t(f.a)}
+                    </p>
                   </div>
                 </div>
               </li>
@@ -729,7 +890,13 @@ function FAQ() {
 /* ---------- Contact CTA (with form) ---------- */
 
 function ContactCTA() {
-  const [form, setForm] = useState({ name: "", email: "", type: "Villa Construction", message: "" });
+  const { t } = useLanguage();
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    type: "Villa Construction",
+    message: "",
+  });
   const [status, setStatus] = useState<"idle" | "saving" | "sent" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -755,69 +922,126 @@ function ContactCTA() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-teal grain text-ivory scroll-mt-24">
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-teal grain text-ivory scroll-mt-24"
+    >
       <div className="relative mx-auto grid max-w-7xl gap-9 px-6 py-14 md:gap-12 md:grid-cols-[1.1fr_1fr] md:px-10 md:py-20">
         <div className="reveal">
-          <p className="eyebrow text-clay-soft">Start a project</p>
+          <p className="eyebrow text-clay-soft">{t("Start a project")}</p>
           <h2 className="mt-6 font-serif text-4xl leading-tight md:text-5xl text-ivory">
-            Let’s discuss <em className="text-clay-soft">your project.</em>
+            {t("Let’s discuss")} <em className="text-clay-soft">{t("your project.")}</em>
           </h2>
           <p className="mt-8 max-w-lg text-base leading-relaxed text-ivory/80">
-            Request a free site visit or tell us what you’re planning.
+            {t("Request a free site visit or tell us what you’re planning.")}
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <a href={WA_LINK} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-clay px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep hover:bg-clay-soft transition">
-              <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+            <a
+              href={whatsappLink(t("Hello RK Topcraft, I’d like to discuss a project."))}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 bg-clay px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep hover:bg-clay-soft transition"
+            >
+              <MessageCircle className="h-4 w-4" /> {t("Chat on WhatsApp")}
             </a>
-            <a href={PHONE_LINK} className="inline-flex items-center gap-3 border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[0.24em] text-ivory hover:bg-ivory hover:text-teal transition">
-              <Phone className="h-4 w-4" /> Call {PHONE}
+            <a
+              href={PHONE_LINK}
+              className="inline-flex items-center gap-3 border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[0.24em] text-ivory hover:bg-ivory hover:text-teal transition"
+            >
+              <Phone className="h-4 w-4" /> {t("Call")} {PHONE}
             </a>
           </div>
 
           <dl className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm max-w-md">
-            <ContactRow icon={Mail} label="Email" value={CONTACT_EMAIL} />
-            <ContactRow icon={MapPin} label="Coverage" value="Sotogrande · Marbella · Estepona · Mijas · Benalmádena" />
-            <ContactRow icon={Languages} label="Languages" value="English · Spanish · German · Russian" />
-            <ContactRow icon={ShieldCheck} label="Licence" value="B75276881" />
+            <ContactRow icon={Mail} label={t("Email")} value={CONTACT_EMAIL} />
+            <ContactRow
+              icon={MapPin}
+              label={t("Coverage")}
+              value="Sotogrande · Marbella · Estepona · Mijas · Benalmádena"
+            />
+            <ContactRow
+              icon={Languages}
+              label={t("Languages")}
+              value={t("English · Spanish · German · Russian")}
+            />
+            <ContactRow icon={ShieldCheck} label={t("Licence")} value="B75276881" />
           </dl>
         </div>
 
         <form onSubmit={submit} className="relative bg-ivory text-ink p-8 md:p-10 reveal">
-          <h3 className="font-serif text-2xl">Tell us about your project</h3>
+          <h3 className="font-serif text-2xl">{t("Tell us about your project")}</h3>
 
           <div className="mt-8 space-y-5">
-            <Field id="enquiry-name" label="Name" value={form.name} onChange={(v) => setForm((f) => ({ ...f, name: v }))} required />
-            <Field id="enquiry-email" label="Email" type="email" value={form.email} onChange={(v) => setForm((f) => ({ ...f, email: v }))} required />
+            <Field
+              id="enquiry-name"
+              label={t("Name")}
+              value={form.name}
+              onChange={(v) => setForm((f) => ({ ...f, name: v }))}
+              required
+            />
+            <Field
+              id="enquiry-email"
+              label={t("Email")}
+              type="email"
+              value={form.email}
+              onChange={(v) => setForm((f) => ({ ...f, email: v }))}
+              required
+            />
             <div>
-              <label htmlFor="enquiry-project-type" className="text-sm font-medium text-ink">Project type</label>
-              <select id="enquiry-project-type"
+              <label htmlFor="enquiry-project-type" className="text-sm font-medium text-ink">
+                {t("Project type")}
+              </label>
+              <select
+                id="enquiry-project-type"
                 value={form.type}
                 onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}
                 className="mt-2 w-full border border-border bg-ivory px-3 py-3 text-sm focus:border-clay focus:outline-none"
               >
-                <option>Villa Construction</option>
-                <option>Renovation</option>
-                <option>Pool & Outdoor</option>
-                <option>Project Management</option>
-                <option>Plot search & feasibility</option>
+                <option value="Villa Construction">{t("Villa Construction")}</option>
+                <option value="Renovation">{t("Renovation")}</option>
+                <option value="Pool & Outdoor">{t("Pool & Outdoor")}</option>
+                <option value="Project Management">{t("Project Management")}</option>
+                <option value="Plot search & feasibility">{t("Plot search & feasibility")}</option>
               </select>
             </div>
             <div>
-              <label htmlFor="enquiry-message" className="text-sm font-medium text-ink">Message</label>
-              <textarea id="enquiry-message"
+              <label htmlFor="enquiry-message" className="text-sm font-medium text-ink">
+                {t("Message")}
+              </label>
+              <textarea
+                id="enquiry-message"
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                 rows={4}
                 className="mt-2 w-full border border-border bg-ivory px-3 py-3 text-sm focus:border-clay focus:outline-none resize-none"
-                placeholder="Location, timeline, plot info…"
+                placeholder={t("Location, timeline, plot info…")}
               />
             </div>
-            <button type="submit" disabled={status === "saving"} className="w-full inline-flex items-center justify-center gap-2 bg-clay px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep hover:bg-clay-soft transition disabled:opacity-60">
-              {status === "saving" ? "Sending…" : status === "sent" ? "Sent — thanks!" : "Send enquiry"} <ArrowUpRight className="h-4 w-4" />
+            <button
+              type="submit"
+              disabled={status === "saving"}
+              className="w-full inline-flex items-center justify-center gap-2 bg-clay px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep hover:bg-clay-soft transition disabled:opacity-60"
+            >
+              {t(
+                status === "saving"
+                  ? "Sending…"
+                  : status === "sent"
+                    ? "Sent — thanks!"
+                    : "Send enquiry",
+              )}{" "}
+              <ArrowUpRight className="h-4 w-4" />
             </button>
-            {errorMsg && <p role="alert" className="text-sm text-destructive">{errorMsg}</p>}
-            {status === "sent" && <p role="status" className="text-sm text-ink">Thanks. Your enquiry was sent.</p>}
+            {errorMsg && (
+              <p role="alert" className="text-sm text-destructive">
+                {t(errorMsg)}
+              </p>
+            )}
+            {status === "sent" && (
+              <p role="status" className="text-sm text-ink">
+                {t("Thanks. Your enquiry was sent.")}
+              </p>
+            )}
           </div>
         </form>
       </div>
@@ -825,12 +1049,34 @@ function ContactCTA() {
   );
 }
 
-function Field({ id, label, value, onChange, required, type = "text" }: { id: string; label: string; value: string; onChange: (v: string) => void; required?: boolean; type?: string }) {
+function Field({
+  id,
+  label,
+  value,
+  onChange,
+  required,
+  type = "text",
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  required?: boolean;
+  type?: string;
+}) {
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-medium text-ink">{label}{required && <span className="text-clay">*</span>}</label>
-      <input id={id} autoComplete={type === "email" ? "email" : "name"}
-        type={type} value={value} required={required} maxLength={200}
+      <label htmlFor={id} className="text-sm font-medium text-ink">
+        {label}
+        {required && <span className="text-clay">*</span>}
+      </label>
+      <input
+        id={id}
+        autoComplete={type === "email" ? "email" : "name"}
+        type={type}
+        value={value}
+        required={required}
+        maxLength={200}
         onChange={(e) => onChange(e.target.value)}
         className="mt-2 w-full border border-border bg-ivory px-3 py-3 text-sm focus:border-clay focus:outline-none"
       />
@@ -838,7 +1084,15 @@ function Field({ id, label, value, onChange, required, type = "text" }: { id: st
   );
 }
 
-function ContactRow({ icon: Icon, label, value }: { icon: typeof Phone; label: string; value: string }) {
+function ContactRow({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: typeof Phone;
+  label: string;
+  value: string;
+}) {
   return (
     <div className="flex items-start gap-4">
       <Icon className="mt-1 h-4 w-4 flex-none text-clay-soft" strokeWidth={1.5} />
@@ -853,39 +1107,67 @@ function ContactRow({ icon: Icon, label, value }: { icon: typeof Phone; label: s
 /* ---------- Footer ---------- */
 
 function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-teal-deep text-ivory">
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-4 md:px-10">
         <div className="md:col-span-2">
           <div className="flex flex-col leading-none">
             <span className="font-serif text-3xl">RK Topcraft</span>
-            <span className="text-[0.6rem] tracking-[0.36em] uppercase mt-1 opacity-70">Construction · Costa del Sol</span>
+            <span className="text-[0.6rem] tracking-[0.36em] uppercase mt-1 opacity-70">
+              {t("Construction · Costa del Sol")}
+            </span>
           </div>
           <p className="mt-6 text-sm text-ivory/70 max-w-md leading-relaxed">
-            Villa construction and renovations on the Costa del Sol.
+            {t("Villa construction and renovations on the Costa del Sol.")}
           </p>
         </div>
 
         <div>
-          <p className="text-[0.65rem] uppercase tracking-[0.28em] text-clay-soft">Areas</p>
+          <p className="text-[0.65rem] uppercase tracking-[0.28em] text-clay-soft">{t("Areas")}</p>
           <ul className="mt-4 space-y-2 text-sm text-ivory/80">
-            <li>Sotogrande</li><li>Marbella</li><li>Estepona</li><li>Mijas</li><li>Benalmádena</li>
+            <li>Sotogrande</li>
+            <li>Marbella</li>
+            <li>Estepona</li>
+            <li>Mijas</li>
+            <li>Benalmádena</li>
           </ul>
         </div>
 
         <div>
-          <p className="text-[0.65rem] uppercase tracking-[0.28em] text-clay-soft">Contact</p>
+          <p className="text-[0.65rem] uppercase tracking-[0.28em] text-clay-soft">
+            {t("Contact")}
+          </p>
           <ul className="mt-4 space-y-2 text-sm text-ivory/80">
-            <li><a href={PHONE_LINK} className="hover:text-clay-soft transition">{PHONE}</a></li>
-            <li><a href={WA_LINK} target="_blank" rel="noreferrer" className="hover:text-clay-soft transition">WhatsApp</a></li>
-            <li><a href={"mailto:" + CONTACT_EMAIL} className="hover:text-clay-soft transition">{CONTACT_EMAIL}</a></li>
+            <li>
+              <a href={PHONE_LINK} className="hover:text-clay-soft transition">
+                {PHONE}
+              </a>
+            </li>
+            <li>
+              <a
+                href={whatsappLink(t("Hello RK Topcraft, I’d like to discuss a project."))}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-clay-soft transition"
+              >
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href={"mailto:" + CONTACT_EMAIL} className="hover:text-clay-soft transition">
+                {CONTACT_EMAIL}
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-ivory/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 md:flex-row md:items-center md:justify-between md:px-10 text-[0.68rem] uppercase tracking-[0.22em] text-ivory/50">
-          <span>© {new Date().getFullYear()} RK Topcraft Construction · Licence No. B75276881</span>
+          <span>
+            © {new Date().getFullYear()} RK Topcraft Construction · {t("Licence")} B75276881
+          </span>
         </div>
       </div>
     </footer>
@@ -895,6 +1177,7 @@ function Footer() {
 /* ---------- Floating WhatsApp ---------- */
 
 function FloatingWhatsApp() {
+  const { t } = useLanguage();
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 600);
@@ -904,10 +1187,10 @@ function FloatingWhatsApp() {
   }, []);
   return (
     <a
-      href={WA_LINK}
+      href={whatsappLink(t("Hello RK Topcraft, I’d like to discuss a project."))}
       target="_blank"
       rel="noreferrer"
-      aria-label="Chat on WhatsApp"
+      aria-label={t("Chat on WhatsApp")}
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
       className={`fixed bottom-4 right-4 z-40 h-11 w-11 sm:bottom-6 sm:right-6 sm:h-12 sm:w-12 rounded-full bg-clay text-teal-deep flex items-center justify-center shadow-lg transition-all duration-300 hover:bg-clay-soft ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}
@@ -920,6 +1203,7 @@ function FloatingWhatsApp() {
 /* ---------- Ronda — mysterious upcoming project teaser ---------- */
 
 function RondaTeaser() {
+  const { t } = useLanguage();
   const [reveal, setReveal] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
@@ -931,7 +1215,12 @@ function RondaTeaser() {
   useEffect(() => {
     if (!ref.current) return;
     const io = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setReveal(true); io.disconnect(); } },
+      ([e]) => {
+        if (e.isIntersecting) {
+          setReveal(true);
+          io.disconnect();
+        }
+      },
       { threshold: 0.25 },
     );
     io.observe(ref.current);
@@ -964,8 +1253,12 @@ function RondaTeaser() {
     });
   };
 
-  useEffect(() => () => { if (rafRef.current != null) cancelAnimationFrame(rafRef.current); }, []);
-
+  useEffect(
+    () => () => {
+      if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
+    },
+    [],
+  );
 
   // Front/back pair — click cycles them while the layered design stays identical
   const back = swap ? ronda1 : ronda2;
@@ -1004,52 +1297,77 @@ function RondaTeaser() {
           ref={spotRef}
           className="pointer-events-none absolute inset-0 transition-opacity duration-700"
           style={{
-            background: "radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(197,160,89,0.18), transparent 60%)",
+            background:
+              "radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(197,160,89,0.18), transparent 60%)",
             opacity: reveal ? 1 : 0,
           }}
         />
-
       </div>
-
 
       <div className="relative mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-40">
         <div className="grid gap-14 md:grid-cols-[1fr_1.1fr] md:gap-20 items-center">
           {/* LEFT — copy */}
           <div>
-            <div className={`flex items-center gap-3 transition-all duration-1000 ${reveal ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"}`}>
+            <div
+              className={`flex items-center gap-3 transition-all duration-1000 ${reveal ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"}`}
+            >
               <span className="h-px w-10 bg-clay" />
-              <span className="text-[0.65rem] uppercase tracking-[0.4em] text-clay-soft">Classified · In Concept</span>
+              <span className="text-[0.65rem] uppercase tracking-[0.4em] text-clay-soft">
+                {t("Classified · In Concept")}
+              </span>
             </div>
 
-            <h2 className={`mt-8 font-serif text-6xl leading-[1.02] md:text-8xl text-ivory transition-all duration-1000 delay-100 ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
-              Something<br />
-              <em className="text-clay-soft">unseen,</em><br />
-              near <span className="relative inline-block">
-                Ronda.
-                <span className={`absolute -bottom-2 left-0 h-px bg-clay transition-all duration-[1400ms] delay-700 ${reveal ? "w-full" : "w-0"}`} />
+            <h2
+              className={`mt-8 font-serif text-[clamp(2.2rem,5.4vw,6rem)] leading-[1.02] text-ivory transition-all duration-1000 delay-100 ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+            >
+              {t("Something")}
+              <br />
+              <em className="text-clay-soft">{t("unseen,")}</em>
+              <br />
+              {t("near")}{" "}
+              <span className="relative inline-block">
+                {t("Ronda.")}
+                <span
+                  className={`absolute -bottom-2 left-0 h-px bg-clay transition-all duration-[1400ms] delay-700 ${reveal ? "w-full" : "w-0"}`}
+                />
               </span>
             </h2>
 
-            <p className={`mt-10 max-w-lg text-base leading-relaxed text-ivory/80 md:text-lg transition-all duration-1000 delay-300 ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
-              A private residence hidden above the gorge. Bougainvillea against dusk stone, water that catches the last of the sierra light, glass that dissolves into cliff.
+            <p
+              className={`mt-10 max-w-lg text-base leading-relaxed text-ivory/80 md:text-lg transition-all duration-1000 delay-300 ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+            >
+              {t(
+                "A private residence hidden above the gorge. Bougainvillea against dusk stone, water that catches the last of the sierra light, glass that dissolves into cliff.",
+              )}
             </p>
-            <p className={`mt-6 max-w-lg text-base leading-relaxed text-ivory/70 transition-all duration-1000 delay-500 ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
-              Something the Costa del Sol has <em className="text-clay-soft not-italic font-medium">not yet seen.</em> Renderings are held in-studio; these paintings are the only glimpse released.
+            <p
+              className={`mt-6 max-w-lg text-base leading-relaxed text-ivory/70 transition-all duration-1000 delay-500 ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+            >
+              {t("Something the Costa del Sol has")}{" "}
+              <em className="text-clay-soft not-italic font-medium">{t("not yet seen.")}</em>{" "}
+              {t("Renderings are held in-studio; these paintings are the only glimpse released.")}
             </p>
 
-            <dl className={`mt-12 grid grid-cols-3 gap-6 border-t border-ivory/15 pt-8 max-w-md transition-all duration-1000 delay-700 ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
-              <RondaMeta k="Location" v="Serranía de Ronda" />
-              <RondaMeta k="Phase" v="Concept" />
-              <RondaMeta k="Reveal" v="2026" />
+            <dl
+              className={`mt-12 grid grid-cols-3 gap-6 border-t border-ivory/15 pt-8 max-w-md transition-all duration-1000 delay-700 ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+            >
+              <RondaMeta k={t("Location")} v="Serranía de Ronda" />
+              <RondaMeta k={t("Phase")} v={t("Concept")} />
+              <RondaMeta k={t("Reveal")} v="2026" />
             </dl>
 
-            <div className={`mt-12 transition-all duration-1000 delay-[900ms] ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+            <div
+              className={`mt-12 transition-all duration-1000 delay-[900ms] ${reveal ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+            >
               <a
-                href={`${WA_LINK.split("?")[0]}?text=${encodeURIComponent("Hello RK Topcraft, I'd like to be on the private list for the Ronda project.")}`}
-                target="_blank" rel="noreferrer"
-                className="group inline-flex items-center gap-3 border border-clay-soft/60 px-7 py-4 text-xs uppercase tracking-[0.28em] text-clay-soft hover:bg-clay hover:border-clay hover:text-ivory transition"
+                href={whatsappLink(
+                  t("Hello RK Topcraft, please add me to the private Ronda preview list."),
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-3 border border-clay-soft/60 px-5 py-4 text-xs uppercase tracking-[0.16em] text-clay-soft hover:bg-clay hover:border-clay hover:text-ivory transition"
               >
-                Request private preview
+                {t("Request private preview")}
                 <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
@@ -1059,18 +1377,20 @@ function RondaTeaser() {
           <button
             type="button"
             onClick={() => setSwap((s) => !s)}
-            aria-label="Reveal the other concept study"
+            aria-label={t("Reveal the other concept study")}
             className="group relative aspect-[4/5] w-full cursor-pointer text-left"
           >
             {/* Back card */}
-            <div ref={backRef} className={`absolute inset-0 will-change-transform transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${reveal ? "opacity-100 translate-y-0 rotate-[-2deg]" : "opacity-0 translate-y-10 rotate-[-6deg]"}`}
-                 style={reveal ? { transform: "translate(-4%, 6%) rotate(-3deg)" } : undefined}>
-
+            <div
+              ref={backRef}
+              className={`absolute inset-0 will-change-transform transition-all duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${reveal ? "opacity-100 translate-y-0 rotate-[-2deg]" : "opacity-0 translate-y-10 rotate-[-6deg]"}`}
+              style={reveal ? { transform: "translate(-4%, 6%) rotate(-3deg)" } : undefined}
+            >
               <div className="relative h-full w-full shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
                 <img
                   key={`back-${swap}`}
                   src={back.url}
-                  alt="Ronda concept painting"
+                  alt={t("Ronda concept painting")}
                   width={800}
                   height={1000}
                   loading="lazy"
@@ -1079,18 +1399,22 @@ function RondaTeaser() {
                   className="h-full w-full object-cover animate-in fade-in duration-700"
                 />
                 <div className="absolute inset-0 ring-1 ring-ivory/20" />
-                <span className="absolute bottom-3 left-3 bg-teal-deep/70 backdrop-blur px-2 py-1 text-[0.55rem] uppercase tracking-[0.3em] text-ivory/80">{backLabel}</span>
+                <span className="absolute bottom-3 left-3 bg-teal-deep/70 backdrop-blur px-2 py-1 text-[0.55rem] uppercase tracking-[0.3em] text-ivory/80">
+                  {t(backLabel)}
+                </span>
               </div>
             </div>
             {/* Front card */}
-            <div ref={frontRef} className={`absolute inset-0 will-change-transform transition-all duration-[900ms] delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] ${reveal ? "opacity-100 translate-y-0 rotate-[2deg]" : "opacity-0 translate-y-10 rotate-[6deg]"}`}
-                 style={reveal ? { transform: "translate(4%, -4%) rotate(2.5deg)" } : undefined}>
-
+            <div
+              ref={frontRef}
+              className={`absolute inset-0 will-change-transform transition-all duration-[900ms] delay-100 ease-[cubic-bezier(0.22,1,0.36,1)] ${reveal ? "opacity-100 translate-y-0 rotate-[2deg]" : "opacity-0 translate-y-10 rotate-[6deg]"}`}
+              style={reveal ? { transform: "translate(4%, -4%) rotate(2.5deg)" } : undefined}
+            >
               <div className="relative h-full w-full shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.015]">
                 <img
                   key={`front-${swap}`}
                   src={front.url}
-                  alt="Ronda concept painting"
+                  alt={t("Ronda concept painting")}
                   width={800}
                   height={1000}
                   loading="lazy"
@@ -1099,24 +1423,31 @@ function RondaTeaser() {
                   className="h-full w-full object-cover animate-in fade-in duration-700"
                 />
                 <div className="absolute inset-0 ring-1 ring-ivory/20" />
-                <span className="absolute bottom-3 left-3 bg-clay/85 px-2 py-1 text-[0.55rem] uppercase tracking-[0.3em] text-ivory">{frontLabel}</span>
+                <span className="absolute bottom-3 left-3 bg-clay/85 px-2 py-1 text-[0.55rem] uppercase tracking-[0.3em] text-ivory">
+                  {t(frontLabel)}
+                </span>
               </div>
             </div>
 
             {/* Tap hint */}
-            <span className={`pointer-events-none absolute bottom-2 right-2 z-10 border border-ivory/25 bg-teal-deep/60 backdrop-blur px-3 py-1.5 text-[0.55rem] uppercase tracking-[0.3em] text-ivory/80 transition-opacity duration-700 delay-[1200ms] ${reveal ? "opacity-100" : "opacity-0"} group-hover:bg-clay group-hover:text-ivory group-hover:border-clay`}>
-              Tap to reveal
+            <span
+              className={`pointer-events-none absolute bottom-2 right-2 z-10 border border-ivory/25 bg-teal-deep/60 backdrop-blur px-3 py-1.5 text-[0.55rem] uppercase tracking-[0.3em] text-ivory/80 transition-opacity duration-700 delay-[1200ms] ${reveal ? "opacity-100" : "opacity-0"} group-hover:bg-clay group-hover:text-ivory group-hover:border-clay`}
+            >
+              {t("Tap to reveal")}
             </span>
 
             {/* Wax seal */}
-            <div className={`absolute -top-4 -right-4 h-20 w-20 rounded-full border border-clay-soft/50 flex items-center justify-center rotate-[8deg] backdrop-blur-sm bg-teal-deep/40 transition-all duration-1000 delay-[1100ms] ${reveal ? "opacity-100 scale-100" : "opacity-0 scale-75"}`}>
+            <div
+              className={`absolute -top-4 -right-4 h-20 w-20 rounded-full border border-clay-soft/50 flex items-center justify-center rotate-[8deg] backdrop-blur-sm bg-teal-deep/40 transition-all duration-1000 delay-[1100ms] ${reveal ? "opacity-100 scale-100" : "opacity-0 scale-75"}`}
+            >
               <div className="text-center leading-tight">
                 <div className="font-serif italic text-clay-soft text-lg">RK</div>
-                <div className="text-[0.5rem] tracking-[0.28em] text-ivory/70 uppercase">Private</div>
+                <div className="text-[0.5rem] tracking-[0.28em] text-ivory/70 uppercase">
+                  {t("Private")}
+                </div>
               </div>
             </div>
           </button>
-
         </div>
       </div>
 
@@ -1124,8 +1455,11 @@ function RondaTeaser() {
       <div className="relative border-t border-ivory/10 py-3 overflow-hidden">
         <div className="flex whitespace-nowrap animate-marquee">
           {Array.from({ length: 8 }).map((_, i) => (
-            <span key={i} className="mx-6 inline-flex items-center gap-6 text-[0.6rem] uppercase tracking-[0.4em] text-ivory/40">
-              Ronda 2026 · By invitation
+            <span
+              key={i}
+              className="mx-6 inline-flex items-center gap-6 text-[0.6rem] uppercase tracking-[0.4em] text-ivory/40"
+            >
+              {t("Ronda 2026 · By invitation")}
               <span className="h-1 w-1 rounded-full bg-clay/60" />
             </span>
           ))}

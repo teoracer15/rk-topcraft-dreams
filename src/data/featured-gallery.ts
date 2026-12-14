@@ -293,7 +293,7 @@ const collections: FeaturedProject[] = [
       { id: "img_4133", kind: "Construction progress", caption: "Foundation reinforcement in formwork", alt: "Steel reinforcement laid inside yellow formwork at Valle Romano", large: img4133L.url, small: img4133S.url, width: 1800, height: 1350 },
       { id: "img_4166", kind: "Construction progress", caption: "Reinforcement detail", alt: "Close view of reinforcement bars along the formwork edge at Valle Romano", large: img4166L.url, small: img4166S.url, width: 1350, height: 1800 },
       { id: "img_4164", kind: "Construction progress", caption: "Crew working on the foundation", alt: "Workers at the excavated foundation at Valle Romano", large: img4164L.url, small: img4164S.url, width: 1800, height: 1350 },
-      { id: "n007", kind: "Construction progress", caption: "Earlier groundworks (date unspecified)", alt: "Excavated plot with blinding layer during earlier groundworks at Valle Romano", large: n007L.url, small: n007S.url, width: 1800, height: 1350 },
+      { id: "n007", kind: "Construction progress", caption: "Earlier groundworks", alt: "Excavated plot with blinding layer during earlier groundworks at Valle Romano", large: n007L.url, small: n007S.url, width: 1800, height: 1350 },
       { id: "valle-site-bracing", kind: "Construction progress", caption: "Temporary bracing along the excavation", alt: "Construction progress at Valle Romano. Temporary bracing along the excavation", large: valle_site_bracingLarge.url, small: valle_site_bracingSmall.url, width: 1350, height: 1800 },
       { id: "valle-site-sign", kind: "Construction progress", caption: "Project signage at the site boundary", alt: "Construction progress at Valle Romano. Project signage at the site boundary", large: valle_site_signLarge.url, small: valle_site_signSmall.url, width: 1800, height: 1350 },
       { id: "valle-site-visit", kind: "Construction progress", caption: "Site visit by the project signage", alt: "Construction progress at Valle Romano. Site visit by the project signage", large: valle_site_visitLarge.url, small: valle_site_visitSmall.url, width: 1800, height: 1013 },
@@ -317,10 +317,23 @@ const collections: FeaturedProject[] = [
   },
 ];
 
+// Original camera dates. These are photo dates, not projected completion dates.
+export const photoDates: Record<string, string> = {
+  r097: "2026-01-22", r027: "2026-01-22", r085: "2025-09-27",
+  r079: "2025-08-06", r062: "2025-08-06", r149: "2025-08-06",
+  n034: "2026-07-07", n026: "2026-07-07", n043: "2026-11-07",
+  n007: "2026-11-07", img_4133: "2026-12-10", img_4164: "2026-12-11",
+  img_4166: "2026-12-11", "aileens-excavation-wide": "2026-11-18",
+  "estepona-roof-terrace": "2026-07-03",
+  "estepona-kitchen": "2026-11-12", "estepona-tile-detail": "2026-11-12",
+};
+
 // Keep the project page, gallery covers and full-screen navigation in the same order.
 export const FEATURED_PROJECTS = collections.map((project) => ({
   ...project,
   photos: Object.keys(photoHeadings).flatMap((kind) =>
-    project.photos.filter((photo) => photo.kind === kind),
+    project.photos
+      .filter((photo) => photo.kind === kind)
+      .sort((a, b) => (photoDates[b.id] ?? "").localeCompare(photoDates[a.id] ?? "")),
   ),
 }));
