@@ -28,6 +28,7 @@ export function CurrentProjectCard({ project }: { project: CurrentProject }) {
       params={{ slug: project.slug }}
       className="group flex flex-col bg-card border border-border/70 overflow-hidden transition-all duration-500 hover:border-clay hover:shadow-[0_30px_60px_-30px_rgba(20,27,45,0.35)] hover:-translate-y-1"
     >
+      {cover && (
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
         {cover?.src ? (
           <img
@@ -47,6 +48,7 @@ export function CurrentProjectCard({ project }: { project: CurrentProject }) {
           )}
         </div>
       </div>
+      )}
 
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <p className="eyebrow text-clay">{project.type}</p>

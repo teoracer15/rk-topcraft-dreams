@@ -269,9 +269,9 @@ export const PROJECTS: CurrentProject[] = [
     type: "Apartment renovation",
     summary: "Renovation progress inside the apartment and on its covered terrace.",
     description:
-      "The photos show interior strip-out, wall preparation and the covered terrace during renovation.",
+      "Renovation work included interior strip-out, wall preparation and the covered terrace.",
     facts: { location: "Estepona" },
-    gallery: collectedPhotos("estepona-apartment"),
+    gallery: [],
   },
 ];
 

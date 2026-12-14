@@ -59,7 +59,7 @@ export function CurrentProjectsCarousel() {
                 aria-hidden={!selected}
                 className="min-w-0 shrink-0 grow-0 basis-full pl-4 sm:basis-[72%] sm:pl-5 lg:basis-[64%]"
               >
-                <div className={selected ? "relative aspect-[4/3] overflow-hidden bg-muted sm:aspect-[2/1] motion-safe:transition" : "relative aspect-[4/3] overflow-hidden bg-muted opacity-65 sm:aspect-[2/1] motion-safe:scale-95 motion-safe:transition"}>
+                <div className={selected ? "relative aspect-[4/3] overflow-hidden bg-teal-deep sm:aspect-[2/1] motion-safe:transition" : "relative aspect-[4/3] overflow-hidden bg-teal-deep opacity-65 sm:aspect-[2/1] motion-safe:scale-95 motion-safe:transition"}>
                   {cover?.src && (
                     <img
                       src={cover.src}
@@ -70,8 +70,8 @@ export function CurrentProjectsCarousel() {
                       className="h-full w-full object-cover"
                     />
                   )}
-                  <div className="absolute inset-x-0 bottom-0 flex min-h-24 flex-col justify-end gap-2 bg-gradient-to-t from-teal-deep/95 to-transparent p-4 sm:p-6">
-                    {cover?.kind && <span className="text-xs font-medium text-ivory">{cover.kind}</span>}
+                  <div className={cover?.src ? "absolute inset-x-0 bottom-0 flex min-h-24 flex-col justify-end gap-2 bg-gradient-to-t from-teal-deep/95 to-transparent p-4 sm:p-6" : "absolute inset-0 flex flex-col justify-center gap-2 p-6 sm:p-10"}>
+                    <span className="text-xs font-medium text-ivory">{cover?.kind ?? project.type}</span>
                     <h3 className="font-serif text-2xl leading-tight text-ivory sm:text-4xl">{project.name}</h3>
                   </div>
                 </div>

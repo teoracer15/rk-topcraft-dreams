@@ -22,7 +22,6 @@ import ronda2 from "@/assets/ronda/ronda-2.jpg.asset.json";
 // La Paloma villa
 import pal1 from "@/assets/paloma/paloma-1.jpg.asset.json";
 import pal2 from "@/assets/paloma/paloma-2.jpg.asset.json";
-import pal3 from "@/assets/paloma/paloma-3.jpg.asset.json";
 import pal4 from "@/assets/paloma/paloma-4.jpg.asset.json";
 import pal5 from "@/assets/paloma/paloma-5.jpg.asset.json";
 import pal6 from "@/assets/paloma/paloma-6.jpg.asset.json";
@@ -578,7 +577,6 @@ const projects: { img: string; cat: Exclude<ProjectCat, "All">; title: string; l
   { img: pal2.url, cat: "Villas", title: "La Paloma — Interior", loc: "Manilva" },
   { img: v66.url, cat: "Villas", title: "Contemporary Villa", loc: "Marbella" },
   { img: v51.url, cat: "Villas", title: "Villa 51", loc: "Marbella" },
-  { img: pal3.url, cat: "Villas", title: "La Paloma — Living", loc: "Manilva" },
   { img: v1.url, cat: "Villas", title: "Cliffside Residence", loc: "Marbella" },
   { img: lrMaster.url, cat: "Villas", title: "Master Suite — La Roca", loc: "Sotogrande" },
   { img: v65.url, cat: "Villas", title: "Detached Villa", loc: "Benalmádena" },

@@ -1,9 +1,3 @@
-import est1 from "@/assets/estepona/estepona-1.jpg.asset.json";
-import est2 from "@/assets/estepona/estepona-2.jpg.asset.json";
-import est3 from "@/assets/estepona/estepona-3.jpg.asset.json";
-import est4 from "@/assets/estepona/estepona-4.jpg.asset.json";
-import est5 from "@/assets/estepona/estepona-5.jpg.asset.json";
-import est6 from "@/assets/estepona/estepona-6.jpg.asset.json";
 /**
  * Featured gallery on the home page (#projects).
  * Each photo has a large and an 800px variant under src/assets/gallery/.
@@ -125,18 +119,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     name: "Villa Aileens",
     photos: [
       { id: "n003", kind: "Construction progress", caption: "Earthworks", alt: "Excavator carrying out earthworks on the Villa Aileens plot", large: n003L.url, small: n003S.url, width: 1800, height: 1350 },
-    ],
-  },
-  {
-    slug: "estepona-apartment",
-    name: "Estepona Apartment",
-    photos: [
-      { id: "est4", kind: "Construction progress", caption: "Covered terrace", alt: "View along the covered terrace with construction materials stacked by the wall", large: est4.url },
-      { id: "est6", kind: "Construction progress", caption: "Interior beside the balcony", alt: "Apartment room with exposed floor and removed window frames stacked beside the balcony", large: est6.url },
-      { id: "est1", kind: "Construction progress", caption: "Exposed brickwork", alt: "Unfinished room with exposed brickwork, a ladder and tools", large: est1.url },
-      { id: "est2", kind: "Construction progress", caption: "Interior strip-out", alt: "Room with a stripped floor and rubble bags beside the terrace opening", large: est2.url },
-      { id: "est5", kind: "Construction progress", caption: "Wall and floor preparation", alt: "Small room with unfinished walls and an exposed floor", large: est5.url },
-      { id: "est3", kind: "Construction progress", caption: "Terrace detail", alt: "Side angle of the terrace with retractable awnings and stored materials", large: est3.url },
     ],
   },
 ];
