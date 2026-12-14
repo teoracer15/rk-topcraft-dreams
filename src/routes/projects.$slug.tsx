@@ -1,10 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ProjectViewer } from "@/components/FeaturedGallery";
-import { FEATURED_PROJECTS, type FeaturedProject } from "@/data/featured-gallery";
-import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, MapPin, X } from "lucide-react";
-import { getProjectBySlug, PROJECTS, type GalleryImage } from "@/data/current-projects";
-import { PlaceholderImage, StatusBadge } from "@/components/CurrentProjectCard";
+import { FEATURED_PROJECTS, photoHeadings, type FeaturedPhoto, type FeaturedProject } from "@/data/featured-gallery";
+import { ArrowUpRight, ChevronLeft, Expand, MessageCircle, MapPin } from "lucide-react";
+import { getProjectBySlug, PROJECTS } from "@/data/current-projects";
+import { StatusBadge } from "@/components/CurrentProjectCard";
 
 import { whatsappLink } from "@/lib/site-contact";
 
@@ -58,6 +58,17 @@ function ProjectNotFound() {
 function ProjectDetail() {
   const { project } = Route.useLoaderData();
   const collection = FEATURED_PROJECTS.find(({ slug }) => slug === project.slug);
+  const lead = collection?.photos[0];
+  const hero = lead?.kind === "Architectural render" ? lead : undefined;
+  const [index, setIndex] = useState<number | null>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+
+  function openPhoto(photo: FeaturedPhoto, button: HTMLButtonElement) {
+    if (!collection) return;
+    opener.current = button;
+    setIndex(collection.photos.indexOf(photo));
+  }
+
   const facts = Object.entries({
     Location: project.facts.location,
     "Plot size": project.facts.plotSize,
@@ -84,10 +95,34 @@ function ProjectDetail() {
         </div>
       </div>
 
-      {/* Header */}
-      <section className="mx-auto max-w-7xl px-6 pt-16 pb-10 md:px-10 md:pt-24">
+      {hero && (
+        <div className="mx-auto max-w-7xl md:px-10 md:pt-6">
+          <button
+            type="button"
+            aria-label={"Open architectural render, " + hero.caption}
+            onClick={(event) => openPhoto(hero, event.currentTarget)}
+            className="group relative block aspect-[3/2] w-full cursor-zoom-in overflow-hidden bg-muted focus-visible:outline-2 focus-visible:outline-clay sm:aspect-video lg:aspect-[2/1]"
+          >
+            <img
+              src={hero.large}
+              srcSet={hero.small ? hero.small + " 800w, " + hero.large + " " + hero.width + "w" : undefined}
+              sizes="(min-width: 1280px) 1200px, (min-width: 768px) calc(100vw - 80px), 100vw"
+              width={hero.width}
+              height={hero.height}
+              alt={hero.alt}
+              fetchPriority="high"
+              className="h-full w-full object-cover object-[50%_35%] motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.02]"
+            />
+            <span className="absolute bottom-4 right-4 grid size-10 place-items-center bg-ink/70 text-ivory group-hover:bg-ink">
+              <Expand aria-hidden="true" className="size-4" />
+            </span>
+          </button>
+        </div>
+      )}
+
+      <section className={`mx-auto max-w-7xl px-6 pb-10 md:px-10 ${hero ? "pt-7 md:pt-10" : "pt-16 md:pt-24"}`}>
         {project.status && <StatusBadge status={project.status} />}
-        <h1 className="mt-6 font-serif text-5xl md:text-7xl leading-[1.02] text-ink max-w-4xl">
+        <h1 className="font-serif text-5xl md:text-7xl leading-[1.02] text-ink max-w-4xl [&:not(:first-child)]:mt-5">
           {project.name}
         </h1>
         <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-ink/80">{project.summary}</p>
@@ -128,14 +163,17 @@ function ProjectDetail() {
 
       {collection && (
         <section className="mx-auto max-w-7xl px-6 pb-16 md:px-10 md:pb-24">
-          <h2 className="mb-8 border-t border-border pt-10 font-serif text-4xl">{project.slug === "valle-romano" ? "Project imagery" : "Project photographs"}</h2>
-          <CaseStudyPhotos collection={collection} />
-          {project.status && (
-            <details className="mt-10 border-y border-border py-5">
-              <summary className="cursor-pointer font-serif text-xl">Additional project images</summary>
-              <div className="mt-6"><Gallery images={project.gallery} /></div>
-            </details>
-          )}
+          <h2 className="mb-8 border-t border-border pt-10 font-serif text-4xl">
+            {hero ? "Project gallery" : "Project photographs"}
+          </h2>
+          <CaseStudyPhotos collection={collection} hero={hero} onOpen={openPhoto} />
+          <ProjectViewer
+            project={index === null ? undefined : collection}
+            index={index ?? 0}
+            onIndex={setIndex}
+            onClose={() => setIndex(null)}
+            onRestoreFocus={() => opener.current?.focus({ preventScroll: true })}
+          />
         </section>
       )}
 
@@ -210,52 +248,17 @@ function Fact({ k, v }: { k: string; v: string }) {
   );
 }
 
-function LazyImg({
-  src,
-  alt,
-  className = "",
-  sizes,
-  eager = false,
-  priority = false,
+function CaseStudyPhotos({
+  collection,
+  hero,
+  onOpen,
 }: {
-  src: string;
-  alt: string;
-  className?: string;
-  sizes?: string;
-  eager?: boolean;
-  priority?: boolean;
+  collection: FeaturedProject;
+  hero?: FeaturedPhoto;
+  onOpen: (photo: FeaturedPhoto, button: HTMLButtonElement) => void;
 }) {
-  const [loaded, setLoaded] = useState(false);
-  return (
-    <img
-      src={src}
-      alt={alt}
-      sizes={sizes}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      // @ts-expect-error - fetchpriority is a valid HTML attr, not yet in React types on all versions
-      fetchpriority={priority ? "high" : "auto"}
-      onLoad={() => setLoaded(true)}
-      className={`${className} transition-[opacity,filter,transform] duration-500 ease-out ${
-        loaded ? "opacity-100 blur-0" : "opacity-0 blur-md scale-[1.02]"
-      }`}
-    />
-  );
-}
-
-const photoGroups = [
-  ["Site photograph", "Site photography"],
-  ["Construction progress", "Construction progress"],
-  ["Architectural render", "Architectural renders"],
-] as const;
-
-function CaseStudyPhotos({ collection }: { collection: FeaturedProject }) {
-  const [index, setIndex] = useState<number | null>(null);
-  const opener = useRef<HTMLButtonElement>(null);
-  const isValle = collection.slug === "valle-romano";
-  const ordered = isValle ? [photoGroups[2], photoGroups[1], photoGroups[0]] : photoGroups;
-  const groups = ordered.flatMap(([kind, heading], groupIndex) => {
-    const photos = collection.photos.filter((photo) => photo.kind === kind);
+  const groups = Object.entries(photoHeadings).flatMap(([kind, heading], groupIndex) => {
+    const photos = collection.photos.filter((photo) => photo !== hero && photo.kind === kind);
     return photos.length ? [{ id: "project-photo-group-" + groupIndex, kind, heading, photos }] : [];
   });
 
@@ -266,10 +269,7 @@ function CaseStudyPhotos({ collection }: { collection: FeaturedProject }) {
           <li key={photo.id}>
             <button type="button" className="group h-full w-full border border-border bg-ivory text-left focus-visible:outline-2 focus-visible:outline-clay"
               aria-label={"Open photo, " + photo.caption}
-              onClick={(event) => {
-                opener.current = event.currentTarget;
-                setIndex(collection.photos.indexOf(photo));
-              }}>
+              onClick={(event) => onOpen(photo, event.currentTarget)}>
               <img src={photo.small ?? photo.large} alt={photo.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-muted object-cover" />
               <span className="block p-3 text-xs leading-snug text-ink group-hover:text-teal sm:text-sm">{photo.caption}</span>
             </button>
@@ -291,7 +291,7 @@ function CaseStudyPhotos({ collection }: { collection: FeaturedProject }) {
         </nav>
       )}
       {groups.map(({ id, kind, heading, photos }) => {
-        const featured = isValle && kind === "Architectural render" ? photos.slice(0, 6) : photos;
+        const featured = kind === "Architectural render" ? photos.slice(0, 6) : photos;
         const remaining = photos.slice(featured.length);
         return (
           <section key={kind} id={id} aria-label={heading} className="scroll-mt-24">
@@ -306,174 +306,6 @@ function CaseStudyPhotos({ collection }: { collection: FeaturedProject }) {
           </section>
         );
       })}
-      <ProjectViewer
-        project={index === null ? undefined : collection}
-        index={index ?? 0}
-        onIndex={setIndex}
-        onClose={() => setIndex(null)}
-        onRestoreFocus={() => opener.current?.focus({ preventScroll: true })}
-      />
-    </div>
-  );
-}
-
-function Gallery({
-  images,
-}: {
-  images: GalleryImage[];
-}) {
-  const [lightbox, setLightbox] = useState<number | null>(null);
-  const [entering, setEntering] = useState(false);
-  const total = images.length;
-
-  const open = (i: number) => {
-    setLightbox(i);
-    setEntering(true);
-    requestAnimationFrame(() => setEntering(false));
-  };
-
-  useEffect(() => {
-    if (lightbox === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
-      if (e.key === "ArrowRight")
-        setLightbox((i) => (i === null ? 0 : (i + 1) % total));
-      if (e.key === "ArrowLeft")
-        setLightbox((i) => (i === null ? 0 : (i - 1 + total) % total));
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [lightbox, total]);
-
-  // Prefetch neighbors of active lightbox image for instant next/prev
-  useEffect(() => {
-    if (lightbox === null) return;
-    const neighbors = [
-      images[(lightbox + 1) % total],
-      images[(lightbox - 1 + total) % total],
-    ];
-    neighbors.forEach((n) => {
-      if (n?.src) {
-        const img = new Image();
-        img.decoding = "async";
-        img.src = n.src;
-      }
-    });
-  }, [lightbox, images, total]);
-
-  return (
-    <div>
-      {/* Masonry grid — all photos labelled */}
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [column-fill:_balance]">
-        {images.map((img, i) => (
-          <figure
-            key={i}
-            onClick={() => open(i)}
-            className="group relative mb-4 block break-inside-avoid overflow-hidden bg-secondary cursor-pointer"
-          >
-            {img.src ? (
-              <LazyImg
-                src={img.src}
-                alt={img.alt ?? img.label}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                eager={i < 3}
-                className="block w-full h-auto object-cover group-hover:scale-[1.05]"
-              />
-            ) : (
-              <div className="aspect-[4/3]">
-                <PlaceholderImage label={img.label} />
-              </div>
-            )}
-            <div className="absolute top-3 left-3 bg-ink/80 text-ivory px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.28em]">
-              {img.kind ?? (String(i + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0"))}
-            </div>
-            <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 opacity-0 bg-gradient-to-t from-teal-deep/95 via-teal-deep/50 to-transparent p-5 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-              <p className="text-[0.6rem] uppercase tracking-[0.28em] text-clay-soft">
-                Photo {i + 1}
-              </p>
-              <h3 className="mt-1 font-serif text-lg text-ivory">
-                {img.label}
-              </h3>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-
-
-      {/* Lightbox */}
-      {lightbox !== null && images[lightbox] && (
-        <div
-          className={`fixed inset-0 z-[100] bg-teal-deep/95 backdrop-blur-sm flex items-center justify-center p-4 md:p-10 transition-opacity duration-300 ${
-            entering ? "opacity-0" : "opacity-100"
-          }`}
-          onClick={() => setLightbox(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={images[lightbox].label}
-        >
-          <button
-            aria-label="Close"
-            className="absolute top-6 right-6 h-11 w-11 flex items-center justify-center text-ivory hover:text-clay-soft"
-            onClick={() => setLightbox(null)}
-          >
-            <X className="h-6 w-6" />
-          </button>
-          <button
-            aria-label="Previous"
-            className="absolute left-4 md:left-8 h-11 w-11 flex items-center justify-center text-ivory hover:text-clay-soft"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightbox((i) => (i === null ? 0 : (i - 1 + total) % total));
-            }}
-          >
-            <ChevronLeft className="h-8 w-8" />
-          </button>
-          <button
-            aria-label="Next"
-            className="absolute right-4 md:right-8 h-11 w-11 flex items-center justify-center text-ivory hover:text-clay-soft"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightbox((i) => (i === null ? 0 : (i + 1) % total));
-            }}
-          >
-            <ChevronRight className="h-8 w-8" />
-          </button>
-          <figure
-            className={`max-w-6xl max-h-full flex flex-col items-center transition-all duration-300 ease-out ${
-              entering ? "opacity-0 scale-95" : "opacity-100 scale-100"
-            }`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {images[lightbox].src ? (
-              <LazyImg
-                key={images[lightbox].src}
-                src={images[lightbox].src!}
-                alt={images[lightbox].alt ?? images[lightbox].label}
-                eager
-                priority
-                className="max-h-[80vh] w-auto object-contain"
-              />
-            ) : (
-              <div className="w-[min(90vw,900px)] aspect-[16/10]">
-                <PlaceholderImage label={images[lightbox].label} />
-              </div>
-            )}
-            <figcaption className="mt-4 text-center">
-              <p className="text-[0.62rem] uppercase tracking-[0.28em] text-clay-soft">
-                {String(lightbox + 1).padStart(2, "0")} /{" "}
-                {String(total).padStart(2, "0")}
-              </p>
-              <h3 className="mt-1 font-serif text-2xl text-ivory">
-                {images[lightbox].label}
-              </h3>
-            </figcaption>
-          </figure>
-        </div>
-      )}
     </div>
   );
 }

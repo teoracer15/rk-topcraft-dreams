@@ -97,7 +97,71 @@ import estepona_tile_detailSmall from "@/assets/gallery-approved/estepona-tile-d
 import estepona_roof_terraceLarge from "@/assets/gallery-approved/estepona-roof-terrace.jpg.asset.json";
 import estepona_roof_terraceSmall from "@/assets/gallery-approved/estepona-roof-terrace-800.jpg.asset.json";
 
-export type PhotoKind = "Site photograph" | "Construction progress" | "Architectural render";
+// La Roca de San Diego — photos from Google Drive
+import viewVillaNight from "@/assets/projects/la-roca/view-villa-night.jpg.asset.json";
+import outsideViewPoolPlants from "@/assets/projects/la-roca/outside-view-pool-plants.jpg.asset.json";
+import terracePalmsView from "@/assets/projects/la-roca/terrace-palms-view.jpg.asset.json";
+import plantsViewFromTerrace from "@/assets/projects/la-roca/plants-view-from-terrace.jpg.asset.json";
+import outsideStairsEntrance from "@/assets/projects/la-roca/outside-stairs-entrance.jpg.asset.json";
+import stairWalkDown from "@/assets/projects/la-roca/stair-walk-down-outside-entrance.jpg.asset.json";
+import topStairs from "@/assets/projects/la-roca/top-stairs.jpg.asset.json";
+import mainStairsInside from "@/assets/projects/la-roca/main-stairs-inside.jpg.asset.json";
+import livingRoom from "@/assets/projects/la-roca/living-room.jpg.asset.json";
+import kitchenCloseUp from "@/assets/projects/la-roca/kitchen-close-up.jpg.asset.json";
+import hallwayMaster from "@/assets/projects/la-roca/hallway-master.jpg.asset.json";
+import masterView from "@/assets/projects/la-roca/master-view.jpg.asset.json";
+import bedroom1 from "@/assets/projects/la-roca/bedroom-1.jpg.asset.json";
+import bed2 from "@/assets/projects/la-roca/bed-2.jpg.asset.json";
+import bathroom from "@/assets/projects/la-roca/bathroom.jpg.asset.json";
+import basement from "@/assets/projects/la-roca/basement.jpg.asset.json";
+import basementV1 from "@/assets/projects/la-roca/basement-v1.jpg.asset.json";
+import basementV2 from "@/assets/projects/la-roca/basement-v2.jpg.asset.json";
+import garage from "@/assets/projects/la-roca/garage.jpg.asset.json";
+
+// La Paloma — photos from Google Drive
+import paloma01 from "@/assets/projects/la-paloma/paloma-01.jpg.asset.json";
+import paloma02 from "@/assets/projects/la-paloma/paloma-02.jpg.asset.json";
+import paloma03 from "@/assets/projects/la-paloma/paloma-03.jpg.asset.json";
+import paloma04 from "@/assets/projects/la-paloma/paloma-04.jpg.asset.json";
+import paloma05 from "@/assets/projects/la-paloma/paloma-05.jpg.asset.json";
+import paloma06 from "@/assets/projects/la-paloma/paloma-06.jpg.asset.json";
+import paloma07 from "@/assets/projects/la-paloma/paloma-07.jpg.asset.json";
+import paloma08 from "@/assets/projects/la-paloma/paloma-08.jpg.asset.json";
+import paloma10 from "@/assets/projects/la-paloma/paloma-10.jpg.asset.json";
+import paloma11 from "@/assets/projects/la-paloma/paloma-11.jpg.asset.json";
+import paloma12 from "@/assets/projects/la-paloma/paloma-12.jpg.asset.json";
+import paloma13 from "@/assets/projects/la-paloma/paloma-13.jpg.asset.json";
+import paloma14 from "@/assets/projects/la-paloma/paloma-14.jpg.asset.json";
+import paloma15 from "@/assets/projects/la-paloma/paloma-15.jpg.asset.json";
+import paloma16 from "@/assets/projects/la-paloma/paloma-16.jpg.asset.json";
+import paloma17 from "@/assets/projects/la-paloma/paloma-17.jpg.asset.json";
+import paloma18 from "@/assets/projects/la-paloma/paloma-18.jpg.asset.json";
+import paloma19 from "@/assets/projects/la-paloma/paloma-19.jpg.asset.json";
+import paloma20 from "@/assets/projects/la-paloma/paloma-20.jpg.asset.json";
+import paloma21 from "@/assets/projects/la-paloma/paloma-21.jpg.asset.json";
+import paloma22 from "@/assets/projects/la-paloma/paloma-22.jpg.asset.json";
+import paloma23 from "@/assets/projects/la-paloma/paloma-23.jpg.asset.json";
+import paloma24 from "@/assets/projects/la-paloma/paloma-24.jpg.asset.json";
+import paloma25 from "@/assets/projects/la-paloma/paloma-25.jpg.asset.json";
+import paloma26 from "@/assets/projects/la-paloma/paloma-26.jpg.asset.json";
+import paloma27 from "@/assets/projects/la-paloma/paloma-27.jpg.asset.json";
+import paloma28 from "@/assets/projects/la-paloma/paloma-28.jpg.asset.json";
+import paloma29 from "@/assets/projects/la-paloma/paloma-29.jpg.asset.json";
+import paloma30 from "@/assets/projects/la-paloma/paloma-30.jpg.asset.json";
+import paloma32 from "@/assets/projects/la-paloma/paloma-32.jpg.asset.json";
+import paloma33 from "@/assets/projects/la-paloma/paloma-33.jpg.asset.json";
+import paloma36 from "@/assets/projects/la-paloma/paloma-36.jpg.asset.json";
+import paloma40 from "@/assets/projects/la-paloma/paloma-40.jpg.asset.json";
+import paloma43 from "@/assets/projects/la-paloma/paloma-43.jpg.asset.json";
+
+export const photoHeadings = {
+  "Architectural render": "Architectural renders",
+  "Site plan": "Site plans",
+  "Site photograph": "Site photography",
+  "Construction progress": "Construction progress",
+} as const;
+
+export type PhotoKind = keyof typeof photoHeadings;
 
 export type FeaturedPhoto = {
   id: string;
@@ -117,11 +181,37 @@ export type FeaturedProject = {
   photos: FeaturedPhoto[];
 };
 
-export const FEATURED_PROJECTS: FeaturedProject[] = [
+function render(url: string, caption: string): FeaturedPhoto {
+  return { id: url, kind: "Architectural render", caption, alt: "Architectural render — " + caption, large: url };
+}
+
+const collections: FeaturedProject[] = [
   {
     slug: "la-roca-de-san-diego",
     name: "La Roca",
     photos: [
+      { id: "r019", kind: "Architectural render", caption: "Pool at dusk", alt: "Architectural render of the La Roca villa and illuminated pool at dusk", large: r019L.url, small: r019S.url, width: 1537, height: 1023 },
+      { id: "r020", kind: "Architectural render", caption: "Villa at sunset", alt: "Architectural render of the La Roca villa above the sea at sunset", large: r020L.url, small: r020S.url, width: 1600, height: 896 },
+      { id: "r011", kind: "Architectural render", caption: "Seaside bedroom", alt: "Architectural render of a La Roca bedroom with full-height glazing facing the sea", large: r011L.url, small: r011S.url, width: 1448, height: 1086 },
+      render(viewVillaNight.url, "Villa overlooking the coast at twilight"),
+      render(livingRoom.url, "Living room and dining area"),
+      render(kitchenCloseUp.url, "Kitchen island and timber cabinetry"),
+      render(outsideViewPoolPlants.url, "Pool and landscaped garden"),
+      render(terracePalmsView.url, "Terrace lined with palms"),
+      render(plantsViewFromTerrace.url, "Garden from the terrace"),
+      render(outsideStairsEntrance.url, "Exterior entrance stairs"),
+      render(stairWalkDown.url, "Approach to the entrance"),
+      render(topStairs.url, "Upper staircase"),
+      render(mainStairsInside.url, "Main interior staircase"),
+      render(hallwayMaster.url, "Hallway to the primary suite"),
+      render(masterView.url, "Sea view from the primary suite"),
+      render(bedroom1.url, "Guest bedroom"),
+      render(bed2.url, "Bedroom and en suite"),
+      render(bathroom.url, "Freestanding bath and shower"),
+      render(basement.url, "Indoor pool and spa"),
+      render(basementV1.url, "Lower lounge with fireplace"),
+      render(basementV2.url, "Lower lounge with dark seating"),
+      render(garage.url, "Garage"),
       { id: "r097", kind: "Site photograph", caption: "Villa seen from the hillside below", alt: "La Roca villa with stone façade and palms seen from the hillside below", large: r097L.url, small: r097S.url, width: 1600, height: 1200 },
       { id: "r149", kind: "Site photograph", caption: "Stone terrace with sea view", alt: "Travertine-clad terrace at La Roca looking out to the sea", large: r149L.url, small: r149S.url, width: 1200, height: 675 },
       { id: "r027", kind: "Site photograph", caption: "Terrace, stone walls and palms", alt: "Stone-clad terrace walls and palm trees at La Roca in bright sun", large: r027L.url, small: r027S.url, width: 1600, height: 1200 },
@@ -132,18 +222,49 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       { id: "r033", kind: "Construction progress", caption: "Site overview with tower crane", alt: "La Roca site on the hillside with a tower crane and the sea beyond", large: r033L.url, small: r033S.url, width: 1200, height: 675 },
       { id: "r330", kind: "Construction progress", caption: "Slab reinforcement", alt: "Worker tying steel reinforcement on a slab at La Roca", large: r330L.url, small: r330S.url, width: 1600, height: 900 },
       { id: "r243", kind: "Construction progress", caption: "Wall formwork", alt: "Timber and steel wall formwork being set up at La Roca", large: r243L.url, small: r243S.url, width: 1600, height: 900 },
-      { id: "r019", kind: "Architectural render", caption: "Pool at dusk", alt: "Architectural render of the La Roca villa and illuminated pool at dusk", large: r019L.url, small: r019S.url, width: 1537, height: 1023 },
-      { id: "r020", kind: "Architectural render", caption: "Villa at sunset", alt: "Architectural render of the La Roca villa above the sea at sunset", large: r020L.url, small: r020S.url, width: 1600, height: 896 },
-      { id: "r011", kind: "Architectural render", caption: "Seaside bedroom", alt: "Architectural render of a La Roca bedroom with full-height glazing facing the sea", large: r011L.url, small: r011S.url, width: 1448, height: 1086 },
     ],
   },
   {
     slug: "la-paloma",
     name: "La Paloma 10",
     photos: [
+      { id: "n101", kind: "Architectural render", caption: "Villa, garden and pool", alt: "Architectural render of a La Paloma 10 villa seen across the garden and pool", large: n101L.url, small: n101S.url, width: 1600, height: 900 },
       { id: "n095", kind: "Architectural render", caption: "Villa and pool", alt: "Architectural render of a La Paloma 10 villa with pool and garden", large: n095L.url, small: n095S.url, width: 1600, height: 900 },
       { id: "n090", kind: "Architectural render", caption: "Covered dining terrace", alt: "Architectural render of a covered dining terrace at La Paloma 10", large: n090L.url, small: n090S.url, width: 1600, height: 900 },
-      { id: "n101", kind: "Architectural render", caption: "Villa, garden and pool", alt: "Architectural render of a La Paloma 10 villa seen across the garden and pool", large: n101L.url, small: n101S.url, width: 1600, height: 900 },
+      render(paloma21.url, "Villa and landscaped gardens"),
+      render(paloma05.url, "Open-plan living area"),
+      render(paloma01.url, "Kitchen and breakfast bar"),
+      render(paloma12.url, "Bedroom facing the terrace"),
+      render(paloma13.url, "Swimming pool and garden pavilion"),
+      render(paloma07.url, "Villa from the street"),
+      render(paloma03.url, "Living room from the terrace"),
+      render(paloma04.url, "Covered lounge and sea view"),
+      render(paloma06.url, "Dining terrace and living space"),
+      render(paloma08.url, "Lounge seating and staircase"),
+      render(paloma10.url, "Garden entrance"),
+      render(paloma11.url, "Glass doors to the bedroom terrace"),
+      render(paloma14.url, "Upper landing and bedroom"),
+      render(paloma15.url, "Outdoor dining area"),
+      render(paloma16.url, "Upper floor and terrace"),
+      render(paloma17.url, "Shaded garden passage"),
+      render(paloma18.url, "Timber-clad upper floor"),
+      render(paloma19.url, "Street approach"),
+      render(paloma20.url, "Front gardens and driveway"),
+      render(paloma22.url, "Living area and kitchen"),
+      render(paloma23.url, "Garden windows"),
+      render(paloma24.url, "Main entrance"),
+      render(paloma25.url, "Garden seating area"),
+      render(paloma26.url, "Bedroom balcony"),
+      render(paloma27.url, "Driveway and boundary wall"),
+      render(paloma28.url, "Upper terrace from the garden"),
+      render(paloma29.url, "Aerial view of the villas"),
+      render(paloma30.url, "Villas along the street"),
+      render(paloma32.url, "Street elevation with planted terraces"),
+      render(paloma33.url, "Upper gallery"),
+      render(paloma36.url, "Front elevation and garage"),
+      render(paloma40.url, "Covered terrace seating"),
+      render(paloma43.url, "Villa across the lawn"),
+      { id: "paloma-plan", kind: "Site plan", caption: "La Paloma plot layout", alt: "Site plan showing the layout of the ten villa plots", large: paloma02.url },
       { id: "n034", kind: "Construction progress", caption: "Slab concrete pour", alt: "Crew pouring and levelling a concrete slab at La Paloma 10", large: n034L.url, small: n034S.url, width: 1800, height: 1350 },
       { id: "n043", kind: "Construction progress", caption: "Reinforcement and formwork", alt: "Steel reinforcement and formwork on site at La Paloma 10", large: n043L.url, small: n043S.url, width: 1800, height: 1350 },
       { id: "n026", kind: "Construction progress", caption: "Poured slab with column starter bars", alt: "Poured concrete slab with column starter bars at La Paloma 10", large: n026L.url, small: n026S.url, width: 1800, height: 1350 },
@@ -195,3 +316,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
   },
 ];
+
+// Keep the project page, gallery covers and full-screen navigation in the same order.
+export const FEATURED_PROJECTS = collections.map((project) => ({
+  ...project,
+  photos: Object.keys(photoHeadings).flatMap((kind) =>
+    project.photos.filter((photo) => photo.kind === kind),
+  ),
+}));
