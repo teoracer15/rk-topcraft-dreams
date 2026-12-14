@@ -159,7 +159,7 @@ export function ProjectViewer({
               </div>
               <figcaption className="flex flex-wrap items-center justify-center gap-3 px-4 pt-4 text-center md:px-8">
                 <span className="border border-ivory/35 px-3 py-1.5 text-xs text-ivory">{photo.kind}</span>
-                <span className="font-serif-alt text-lg text-ivory/90">{photo.caption}</span>
+                <span className="text-sm text-ivory/90 md:text-base">{photo.caption}</span>
               </figcaption>
             </figure>
 

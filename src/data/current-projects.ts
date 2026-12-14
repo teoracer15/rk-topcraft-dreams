@@ -97,6 +97,7 @@ export type CurrentProject = {
   location?: string;
   type: string;
   status?: ProjectStatus;
+  coverPhotoId?: string;
   /** 1-line teaser shown on the card. */
   summary: string;
   /** 2–3 sentence description shown on both card + detail. */
@@ -115,10 +116,11 @@ export type CurrentProject = {
   gallery: GalleryImage[];
 };
 
-export function getProjectCover(project: CurrentProject) {
-  const photo = FEATURED_PROJECTS.find(({ slug }) => slug === project.slug)?.photos[0];
+export function getProjectCover(project: CurrentProject): (GalleryImage & { largeSrc?: string }) | undefined {
+  const photos = FEATURED_PROJECTS.find(({ slug }) => slug === project.slug)?.photos;
+  const photo = photos?.find(({ id }) => id === project.coverPhotoId) ?? photos?.[0];
   return photo
-    ? { src: photo.small ?? photo.large, label: photo.caption, alt: photo.alt, kind: photo.kind }
+    ? { src: photo.small ?? photo.large, largeSrc: photo.large, label: photo.caption, alt: photo.alt, kind: photo.kind }
     : project.gallery[0];
 }
 
@@ -131,6 +133,7 @@ function collectedPhotos(slug: string): GalleryImage[] {
 export const PROJECTS: CurrentProject[] = [
   {
     slug: "la-roca-de-san-diego",
+    coverPhotoId: "r019",
     name: "La Roca de San Diego",
     location: "Sotogrande, Costa del Sol, Spain",
     type: "Luxury villa — new-build construction",
@@ -264,6 +267,7 @@ export const PROJECTS: CurrentProject[] = [
   },
   {
     slug: "estepona-apartment",
+    coverPhotoId: "estepona-kitchen",
     name: "Estepona Apartment",
     location: "Estepona",
     type: "Apartment renovation",

@@ -44,8 +44,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const PHONE = "699 757 950";
-const WA_LINK = "https://wa.me/34699757950?text=Hello%20RK%20Topcraft%2C%20I%27d%20like%20to%20discuss%20a%20project.";
+import { CONTACT_EMAIL, PHONE, PHONE_LINK, WA_LINK, WA_SITE_VISIT } from "@/lib/site-contact";
 
 const NAV = [
   { id: "current-projects", label: "Projects" },
@@ -59,28 +58,20 @@ const NAV = [
 type Lang = "en" | "es" | "de" | "ru";
 const COPY = {
   en: {
-    heroEyebrow: "Construction · Renovation · Costa del Sol",
-    heroSub: "Refined construction, renovation and project execution for international homeowners across Sotogrande, Marbella, Estepona, Mijas and Benalmádena.",
+    heroSub: "Villa construction and renovations on the Costa del Sol.",
     ctaVisit: "Request a free site visit",
-    ctaWork: "View our work",
   },
   es: {
-    heroEyebrow: "Construcción · Reformas · Costa del Sol",
-    heroSub: "Construcción, reformas y ejecución de proyectos de alta gama para propietarios internacionales en Sotogrande, Marbella, Estepona, Mijas y Benalmádena.",
+    heroSub: "Construcción de villas y reformas en la Costa del Sol.",
     ctaVisit: "Solicite una visita gratuita",
-    ctaWork: "Ver nuestros proyectos",
   },
   de: {
-    heroEyebrow: "Bau · Renovierung · Costa del Sol",
-    heroSub: "Erlesene Bau- und Renovierungsarbeiten sowie Projektsteuerung für internationale Eigentümer in Sotogrande, Marbella, Estepona, Mijas und Benalmádena.",
+    heroSub: "Villenbau und Renovierungen an der Costa del Sol.",
     ctaVisit: "Kostenlosen Besichtigungstermin anfragen",
-    ctaWork: "Referenzen ansehen",
   },
   ru: {
-    heroEyebrow: "Строительство · Реновация · Коста-дель-Соль",
-    heroSub: "Строительство, реновация и ведение проектов премиум-класса для международных владельцев в Сотогранде, Марбелье, Эстепоне, Михасе и Бенальмадене.",
+    heroSub: "Строительство вилл и ремонт на Коста-дель-Соль.",
     ctaVisit: "Заказать бесплатный выезд",
-    ctaWork: "Наши работы",
   },
 } as const;
 
@@ -194,7 +185,6 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
           className={`flex flex-col leading-none py-3 transition-colors ${solid ? "text-ink" : "text-ivory"}`}
         >
           <span className="font-serif text-2xl tracking-tight">RK Topcraft</span>
-          <span className="text-[0.58rem] tracking-[0.36em] uppercase mt-1 opacity-80">Construction · Est. Costa del Sol</span>
         </a>
 
         <nav className="hidden lg:flex items-center gap-6 xl:gap-9 text-[0.68rem] uppercase tracking-[0.24em]">
@@ -295,19 +285,17 @@ function LangSwitcher({ lang, setLang, solid }: { lang: Lang; setLang: (l: Lang)
 function Hero({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   return (
-    <section id="top" className="relative isolate grid min-h-[min(100svh,940px)] w-full place-items-center overflow-hidden bg-teal-deep px-6 pb-16 pt-28 text-center md:px-10">
+    <section id="top" className="relative isolate grid min-h-[min(90svh,840px)] w-full place-items-center overflow-hidden bg-teal-deep px-6 pb-14 pt-24 text-center md:px-10">
       <img src={heroVilla.url} alt="" fetchPriority="high" className="rk-hero-image absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center] sm:object-center" />
       <div aria-hidden className="rk-hero-shade absolute inset-0 -z-10" />
-      <div className="rk-hero-content mx-auto max-w-4xl text-ivory">
-        <p className="eyebrow text-clay-soft">{c.heroEyebrow}</p>
-        <h1 className="mt-5 font-serif text-[clamp(3.2rem,10vw,9rem)] leading-[0.98] tracking-[-0.055em]">RK Topcraft</h1>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ivory/90 md:mt-8 md:text-lg">{c.heroSub}</p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 md:mt-10">
-          <a href={WA_LINK} target="_blank" rel="noreferrer" className="group inline-flex min-h-12 items-center justify-center gap-3 bg-clay px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep transition-colors hover:bg-clay-soft">
+      <div className="mx-auto max-w-4xl text-ivory">
+        <h1 className="rk-hero-wordmark font-serif text-[clamp(3.2rem,10vw,9rem)] leading-[1.05] tracking-[-0.05em]">RK Topcraft</h1>
+        <div className="rk-hero-details">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ivory/90 md:mt-6 md:text-lg">{c.heroSub}</p>
+          <a href={WA_SITE_VISIT} target="_blank" rel="noreferrer" className="group mt-7 inline-flex min-h-12 items-center justify-center gap-3 bg-clay px-6 py-3 text-xs font-semibold uppercase tracking-[0.13em] text-teal-deep transition-colors hover:bg-clay-soft">
             {c.ctaVisit}
             <ArrowUpRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
           </a>
-          <a href="#current-projects" className="inline-flex min-h-11 items-center border-b border-ivory/60 text-xs uppercase tracking-[0.16em] text-ivory transition-colors hover:border-clay-soft hover:text-clay-soft">{c.ctaWork}</a>
         </div>
       </div>
     </section>
@@ -326,7 +314,7 @@ const services = [
 function Services() {
   const [active, setActive] = useState(0);
   return (
-    <section id="services" className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32 scroll-mt-24">
+    <section id="services" className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20 scroll-mt-24">
       <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end reveal">
         <div>
           <p className="eyebrow">Core Services</p>
@@ -396,26 +384,7 @@ function Services() {
   );
 }
 
-/* ---------- Why Us — animated stat strip ---------- */
-
-function useCounter(target: number, active: boolean, duration = 1600) {
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    if (!active) return;
-    const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { setVal(target); return; }
-    let raf = 0; const start = performance.now();
-    const step = (t: number) => {
-      const p = Math.min(1, (t - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(Math.round(target * eased));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [target, active, duration]);
-  return val;
-}
+/* ---------- Company credentials ---------- */
 
 const pillars = [
   { icon: Award, num: 13, suffix: "+", label: "Years on the coast", note: "Residential and complex works delivered end-to-end." },
@@ -425,34 +394,18 @@ const pillars = [
 ];
 
 function WhyStats() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    if (!ref.current) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.3 });
-    io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <section id="why" className="border-y border-border/60 bg-ivory">
-      <div ref={ref} className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-24">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-          {pillars.map((p, i) => {
-            const v = useCounter(p.num, inView, 1400 + i * 150);
-            return (
-              <div key={p.label} className="reveal flex flex-col gap-4 border-t border-clay/30 pt-6">
-                <p.icon className="h-6 w-6 text-clay" strokeWidth={1.25} />
-                <div className="font-serif text-6xl leading-none text-teal">
-                  {v}<span className="text-clay">{p.suffix}</span>
-                </div>
-                <p className="text-[0.7rem] uppercase tracking-[0.24em] text-ink">{p.label}</p>
-                <p className="text-sm leading-relaxed text-muted-foreground">{p.note}</p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+    <section id="why" aria-label="About RK Topcraft" className="border-y border-border/60 bg-ivory">
+      <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-10 md:grid-cols-4 md:gap-8 md:px-10 md:py-14">
+        {pillars.map(({ icon: Icon, num, suffix, label, note }) => (
+          <li key={label} className="border-t border-border pt-4">
+            <Icon aria-hidden="true" className="size-5 text-ink/70" strokeWidth={1.5} />
+            <p className="mt-3 font-serif text-4xl leading-none text-teal">{num}{suffix}</p>
+            <p className="mt-2 text-sm font-medium text-ink">{label}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{note}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -567,7 +520,7 @@ function Projects() {
   }, [lightbox, filtered.length]);
 
   return (
-    <section id="projects" className="border-y border-border bg-sand py-24 md:py-32 scroll-mt-24">
+    <section id="projects" className="border-y border-border bg-sand py-14 md:py-20 scroll-mt-24">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between reveal">
           <div>
@@ -664,62 +617,24 @@ function Projects() {
 
 function BeforeAfter() {
   const [pos, setPos] = useState(50);
-  const wrap = useRef<HTMLDivElement | null>(null);
-  const dragging = useRef(false);
-
-  const move = (clientX: number) => {
-    if (!wrap.current) return;
-    const rect = wrap.current.getBoundingClientRect();
-    const p = ((clientX - rect.left) / rect.width) * 100;
-    setPos(Math.max(0, Math.min(100, p)));
-  };
-
-  useEffect(() => {
-    const up = () => (dragging.current = false);
-    const mv = (e: MouseEvent) => dragging.current && move(e.clientX);
-    const tv = (e: TouchEvent) => dragging.current && e.touches[0] && move(e.touches[0].clientX);
-    window.addEventListener("mouseup", up);
-    window.addEventListener("touchend", up);
-    window.addEventListener("mousemove", mv);
-    window.addEventListener("touchmove", tv);
-    return () => {
-      window.removeEventListener("mouseup", up);
-      window.removeEventListener("touchend", up);
-      window.removeEventListener("mousemove", mv);
-      window.removeEventListener("touchmove", tv);
-    };
-  }, []);
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
-      <div className="grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20 items-center">
-        <div className="reveal">
-          <p className="eyebrow">Before · After</p>
-          <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
-            A renovation, <em>as it changed.</em>
-          </h2>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground md:text-base">
-            Drag the divider to compare the same interior before and after a full RK Topcraft reform — structure preserved, spatial logic reset, finishes brought forward two decades.
-          </p>
-          <p className="mt-6 text-[0.68rem] uppercase tracking-[0.24em] text-clay">Drag to compare →</p>
+    <section className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20">
+      <div className="grid items-center gap-8 md:grid-cols-[1fr_1.4fr] md:gap-12">
+        <div>
+          <h2 className="font-serif text-4xl leading-tight md:text-5xl">Before and <em>after.</em></h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">Drag the slider or use the arrow keys to compare the two views.</p>
         </div>
-
-        <div
-          ref={wrap}
-          className="relative aspect-[4/3] w-full overflow-hidden bg-muted select-none touch-none reveal"
-          onMouseDown={(e) => { dragging.current = true; move(e.clientX); }}
-          onTouchStart={(e) => { dragging.current = true; if (e.touches[0]) move(e.touches[0].clientX); }}
-        >
+        <div className="relative aspect-[4/3] w-full select-none overflow-hidden bg-muted focus-within:ring-2 focus-within:ring-clay">
           <img src={beforeReno.url} alt="Before renovation" className="absolute inset-0 h-full w-full object-cover" draggable={false} loading="lazy" decoding="async" />
-          <img src={v50.url} alt="After renovation" className="absolute inset-0 h-full w-full object-cover" draggable={false} style={{ clipPath: `inset(0 0 0 ${pos}%)` }} />
-          {/* Divider */}
-          <div className="absolute inset-y-0 w-px bg-ivory pointer-events-none" style={{ left: `${pos}%` }} />
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-12 w-12 bg-clay flex items-center justify-center text-ivory shadow-lg cursor-ew-resize" style={{ left: `${pos}%` }}>
-            <ChevronLeft className="h-4 w-4" />
-            <ChevronRight className="h-4 w-4 -ml-1" />
+          <img src={v50.url} alt="After renovation" className="absolute inset-0 h-full w-full object-cover" draggable={false} loading="lazy" decoding="async" style={{ clipPath: "inset(0 0 0 " + pos + "%)" }} />
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-ivory" style={{ left: pos + "%" }} />
+          <div aria-hidden className="pointer-events-none absolute top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-clay text-teal-deep shadow-lg" style={{ left: pos + "%" }}>
+            <ChevronLeft className="size-4" /><ChevronRight className="-ml-1 size-4" />
           </div>
-          <span className="absolute top-3 left-3 bg-teal-deep/70 text-ivory px-2 py-1 text-[0.6rem] uppercase tracking-[0.24em]">Before</span>
-          <span className="absolute top-3 right-3 bg-clay text-ivory px-2 py-1 text-[0.6rem] uppercase tracking-[0.24em]">After</span>
+          <span className="absolute left-3 top-3 bg-teal-deep px-2 py-1 text-xs text-ivory">Before</span>
+          <span className="absolute right-3 top-3 bg-clay px-2 py-1 text-xs text-teal-deep">After</span>
+          <input type="range" min={0} max={100} value={pos} aria-label="Compare before and after" onChange={(event) => setPos(Number(event.currentTarget.value))} className="absolute inset-0 z-10 m-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0" />
         </div>
       </div>
     </section>
@@ -736,37 +651,22 @@ const testimonials = [
 
 function Testimonials() {
   const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((v) => (v + 1) % testimonials.length), 6500);
-    return () => clearInterval(id);
-  }, []);
+  const review = testimonials[i];
   return (
-    <section id="voices" className="relative bg-teal-deep grain text-ivory py-24 md:py-32 scroll-mt-24 overflow-hidden">
-      <div className="mx-auto max-w-5xl px-6 md:px-10 text-center reveal">
-        <p className="eyebrow text-clay-soft">Voices</p>
-        <div className="relative mt-10 min-h-[240px]">
-          {testimonials.map((t, idx) => (
-            <blockquote
-              key={t.who}
-              className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${idx === i ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}
-            >
-              <p className="font-serif text-2xl leading-snug md:text-4xl italic">
-                “{t.q}”
-              </p>
-              <footer className="mt-8 text-[0.7rem] uppercase tracking-[0.28em] text-clay-soft">
-                {t.who} <span className="text-ivory/50">— {t.role}</span>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
-        <div className="mt-16 flex items-center justify-center gap-3">
-          {testimonials.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setI(idx)}
-              className={`h-1 transition-all ${idx === i ? "w-10 bg-clay" : "w-4 bg-ivory/30 hover:bg-ivory/60"}`}
-              aria-label={`Testimonial ${idx + 1}`}
-            />
+    <section id="voices" className="scroll-mt-24 bg-teal-deep py-14 text-ivory md:py-20">
+      <div className="mx-auto max-w-4xl px-6 text-center md:px-10">
+        <h2 className="font-serif text-3xl text-ivory md:text-4xl">Client feedback</h2>
+        <blockquote className="mt-6" aria-live="polite">
+          <p className="font-serif text-xl leading-relaxed text-ivory md:text-2xl">“{review.q}”</p>
+          <footer className="mt-5 text-sm text-clay-soft">{review.who} <span className="text-ivory/75">· {review.role}</span></footer>
+        </blockquote>
+        <div className="mt-5 flex justify-center gap-1">
+          {testimonials.map((item, index) => (
+            <button type="button" key={item.who} aria-label={"Show feedback from " + item.who} aria-pressed={i === index}
+              className="grid size-10 place-items-center text-ivory/50 hover:text-clay-soft aria-pressed:text-clay-soft"
+              onClick={() => setI(index)}>
+              <span aria-hidden className="h-px w-5 bg-current" />
+            </button>
           ))}
         </div>
       </div>
@@ -788,7 +688,7 @@ const faqs = [
 function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="border-t border-border bg-ivory py-24 md:py-32 scroll-mt-24">
+    <section id="faq" className="border-t border-border bg-ivory py-14 md:py-20 scroll-mt-24">
       <div className="mx-auto max-w-5xl px-6 md:px-10">
         <div className="max-w-3xl reveal">
           <p className="eyebrow">Frequently Asked</p>
@@ -847,10 +747,6 @@ function ContactCTA() {
       });
       if (error) throw error;
       setStatus("sent");
-      const text = encodeURIComponent(
-        `Hello RK Topcraft,\n\nName: ${form.name}\nEmail: ${form.email}\nProject: ${form.type}\n\n${form.message}`
-      );
-      window.open(`https://wa.me/34699757950?text=${text}`, "_blank");
     } catch (err) {
       console.error("Lead submission failed", err);
       setErrorMsg("Something went wrong. Please try WhatsApp or email us directly.");
@@ -860,32 +756,27 @@ function ContactCTA() {
 
   return (
     <section id="contact" className="relative overflow-hidden bg-teal grain text-ivory scroll-mt-24">
-      {/* Palm-frond graphic */}
-      <svg className="absolute -right-20 -top-20 h-[500px] w-[500px] text-clay/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden>
-        <path d="M100 20 C 110 60, 140 90, 180 100 C 140 100, 110 130, 100 180 C 90 130, 60 100, 20 100 C 60 90, 90 60, 100 20 Z" />
-      </svg>
-
-      <div className="relative mx-auto grid max-w-7xl gap-16 px-6 py-24 md:grid-cols-[1.2fr_1fr] md:px-10 md:py-32">
+      <div className="relative mx-auto grid max-w-7xl gap-9 px-6 py-14 md:gap-12 md:grid-cols-[1.1fr_1fr] md:px-10 md:py-20">
         <div className="reveal">
           <p className="eyebrow text-clay-soft">Start a project</p>
-          <h2 className="mt-6 font-serif text-5xl leading-[1.05] md:text-7xl text-ivory">
-            Planning a build or renovation on the <em className="text-clay-soft">Costa del Sol?</em>
+          <h2 className="mt-6 font-serif text-4xl leading-tight md:text-5xl text-ivory">
+            Let’s discuss <em className="text-clay-soft">your project.</em>
           </h2>
           <p className="mt-8 max-w-lg text-base leading-relaxed text-ivory/80">
-            Request a free site visit. We'll walk the property, understand your intent, and come back with a clear scope and an honest indicative budget.
+            Request a free site visit or tell us what you’re planning.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <a href={WA_LINK} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-clay px-7 py-4 text-xs uppercase tracking-[0.24em] text-ivory hover:bg-clay-soft transition">
-              <MessageCircle className="h-4 w-4" /> WhatsApp {PHONE}
+            <a href={WA_LINK} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 bg-clay px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep hover:bg-clay-soft transition">
+              <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
             </a>
-            <a href={`tel:+34${PHONE.replace(/\s/g, "")}`} className="inline-flex items-center gap-3 border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[0.24em] text-ivory hover:bg-ivory hover:text-teal transition">
+            <a href={PHONE_LINK} className="inline-flex items-center gap-3 border border-ivory/40 px-7 py-4 text-xs uppercase tracking-[0.24em] text-ivory hover:bg-ivory hover:text-teal transition">
               <Phone className="h-4 w-4" /> Call {PHONE}
             </a>
           </div>
 
           <dl className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm max-w-md">
-            <ContactRow icon={Mail} label="Email" value="rktopcraft@gmail.com" />
+            <ContactRow icon={Mail} label="Email" value={CONTACT_EMAIL} />
             <ContactRow icon={MapPin} label="Coverage" value="Sotogrande · Marbella · Estepona · Mijas · Benalmádena" />
             <ContactRow icon={Languages} label="Languages" value="English · Spanish · German · Russian" />
             <ContactRow icon={ShieldCheck} label="Licence" value="B75276881" />
@@ -894,14 +785,13 @@ function ContactCTA() {
 
         <form onSubmit={submit} className="relative bg-ivory text-ink p-8 md:p-10 reveal">
           <h3 className="font-serif text-2xl">Tell us about your project</h3>
-          <p className="mt-2 text-sm text-muted-foreground">We reply within one working day.</p>
 
           <div className="mt-8 space-y-5">
-            <Field label="Name" value={form.name} onChange={(v) => setForm((f) => ({ ...f, name: v }))} required />
-            <Field label="Email" type="email" value={form.email} onChange={(v) => setForm((f) => ({ ...f, email: v }))} required />
+            <Field id="enquiry-name" label="Name" value={form.name} onChange={(v) => setForm((f) => ({ ...f, name: v }))} required />
+            <Field id="enquiry-email" label="Email" type="email" value={form.email} onChange={(v) => setForm((f) => ({ ...f, email: v }))} required />
             <div>
-              <label className="text-[0.65rem] uppercase tracking-[0.24em] text-ink/70">Project type</label>
-              <select
+              <label htmlFor="enquiry-project-type" className="text-sm font-medium text-ink">Project type</label>
+              <select id="enquiry-project-type"
                 value={form.type}
                 onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}
                 className="mt-2 w-full border border-border bg-ivory px-3 py-3 text-sm focus:border-clay focus:outline-none"
@@ -914,8 +804,8 @@ function ContactCTA() {
               </select>
             </div>
             <div>
-              <label className="text-[0.65rem] uppercase tracking-[0.24em] text-ink/70">Message</label>
-              <textarea
+              <label htmlFor="enquiry-message" className="text-sm font-medium text-ink">Message</label>
+              <textarea id="enquiry-message"
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                 rows={4}
@@ -923,11 +813,11 @@ function ContactCTA() {
                 placeholder="Location, timeline, plot info…"
               />
             </div>
-            <button type="submit" disabled={status === "saving"} className="w-full inline-flex items-center justify-center gap-2 bg-clay px-6 py-4 text-xs uppercase tracking-[0.24em] text-ivory hover:bg-teal transition disabled:opacity-60">
+            <button type="submit" disabled={status === "saving"} className="w-full inline-flex items-center justify-center gap-2 bg-clay px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep hover:bg-clay-soft transition disabled:opacity-60">
               {status === "saving" ? "Sending…" : status === "sent" ? "Sent — thanks!" : "Send enquiry"} <ArrowUpRight className="h-4 w-4" />
             </button>
-            {errorMsg && <p className="text-[0.7rem] text-red-600 text-center">{errorMsg}</p>}
-            <p className="text-[0.65rem] text-muted-foreground text-center">We store your enquiry securely and also open WhatsApp with your details.</p>
+            {errorMsg && <p role="alert" className="text-sm text-destructive">{errorMsg}</p>}
+            {status === "sent" && <p role="status" className="text-sm text-ink">Thanks. Your enquiry was sent.</p>}
           </div>
         </form>
       </div>
@@ -935,11 +825,11 @@ function ContactCTA() {
   );
 }
 
-function Field({ label, value, onChange, required, type = "text" }: { label: string; value: string; onChange: (v: string) => void; required?: boolean; type?: string }) {
+function Field({ id, label, value, onChange, required, type = "text" }: { id: string; label: string; value: string; onChange: (v: string) => void; required?: boolean; type?: string }) {
   return (
     <div>
-      <label className="text-[0.65rem] uppercase tracking-[0.24em] text-ink/70">{label}{required && <span className="text-clay">*</span>}</label>
-      <input
+      <label htmlFor={id} className="text-sm font-medium text-ink">{label}{required && <span className="text-clay">*</span>}</label>
+      <input id={id} autoComplete={type === "email" ? "email" : "name"}
         type={type} value={value} required={required} maxLength={200}
         onChange={(e) => onChange(e.target.value)}
         className="mt-2 w-full border border-border bg-ivory px-3 py-3 text-sm focus:border-clay focus:outline-none"
@@ -965,20 +855,15 @@ function ContactRow({ icon: Icon, label, value }: { icon: typeof Phone; label: s
 function Footer() {
   return (
     <footer className="bg-teal-deep text-ivory">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-4 md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-4 md:px-10">
         <div className="md:col-span-2">
           <div className="flex flex-col leading-none">
             <span className="font-serif text-3xl">RK Topcraft</span>
             <span className="text-[0.6rem] tracking-[0.36em] uppercase mt-1 opacity-70">Construction · Costa del Sol</span>
           </div>
           <p className="mt-6 text-sm text-ivory/70 max-w-md leading-relaxed">
-            Refined construction and renovation for international homeowners across the Costa del Sol. Twenty years of quiet, precise delivery.
+            Villa construction and renovations on the Costa del Sol.
           </p>
-          <div className="mt-6 flex items-center gap-3 text-lg">
-            <span title="English">🇬🇧</span>
-            <span title="Español">🇪🇸</span>
-            <span title="Deutsch">🇩🇪</span>
-          </div>
         </div>
 
         <div>
@@ -991,9 +876,9 @@ function Footer() {
         <div>
           <p className="text-[0.65rem] uppercase tracking-[0.28em] text-clay-soft">Contact</p>
           <ul className="mt-4 space-y-2 text-sm text-ivory/80">
-            <li><a href={`tel:+34${PHONE.replace(/\s/g, "")}`} className="hover:text-clay-soft transition">{PHONE}</a></li>
+            <li><a href={PHONE_LINK} className="hover:text-clay-soft transition">{PHONE}</a></li>
             <li><a href={WA_LINK} target="_blank" rel="noreferrer" className="hover:text-clay-soft transition">WhatsApp</a></li>
-            <li><a href="mailto:rktopcraft@gmail.com" className="hover:text-clay-soft transition">rktopcraft@gmail.com</a></li>
+            <li><a href={"mailto:" + CONTACT_EMAIL} className="hover:text-clay-soft transition">{CONTACT_EMAIL}</a></li>
           </ul>
         </div>
       </div>
@@ -1001,11 +886,6 @@ function Footer() {
       <div className="border-t border-ivory/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 md:flex-row md:items-center md:justify-between md:px-10 text-[0.68rem] uppercase tracking-[0.22em] text-ivory/50">
           <span>© {new Date().getFullYear()} RK Topcraft Construction · Licence No. B75276881</span>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-clay-soft">Legal</a>
-            <a href="#" className="hover:text-clay-soft">Privacy</a>
-            <a href="#" className="hover:text-clay-soft">Cookies</a>
-          </div>
         </div>
       </div>
     </footer>
@@ -1028,7 +908,9 @@ function FloatingWhatsApp() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      className={`fixed bottom-6 right-6 z-40 h-14 w-14 rounded-full bg-clay text-ivory flex items-center justify-center shadow-lg animate-softpulse transition-all duration-500 ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}
+      tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
+      className={`fixed bottom-4 right-4 z-40 h-11 w-11 sm:bottom-6 sm:right-6 sm:h-12 sm:w-12 rounded-full bg-clay text-teal-deep flex items-center justify-center shadow-lg transition-all duration-300 hover:bg-clay-soft ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}
     >
       <MessageCircle className="h-6 w-6" />
     </a>

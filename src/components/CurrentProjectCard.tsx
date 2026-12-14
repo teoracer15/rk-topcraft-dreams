@@ -26,7 +26,7 @@ export function CurrentProjectCard({ project }: { project: CurrentProject }) {
     <Link
       to="/projects/$slug"
       params={{ slug: project.slug }}
-      className="group flex flex-col bg-card border border-border/70 overflow-hidden transition-all duration-500 hover:border-clay hover:shadow-[0_30px_60px_-30px_rgba(20,27,45,0.35)] hover:-translate-y-1"
+      className="group flex flex-col bg-card border border-border/70 overflow-hidden transition-all duration-500 hover:border-clay hover:shadow-[0_30px_60px_-30px_rgba(20,27,45,0.35)] motion-safe:hover:-translate-y-1"
     >
       {cover && (
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
@@ -36,7 +36,7 @@ export function CurrentProjectCard({ project }: { project: CurrentProject }) {
             alt={cover.alt ?? cover.label}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+            className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.04]"
           />
         ) : (
           <PlaceholderImage label={cover?.label ?? "Cover image"} />
@@ -61,7 +61,7 @@ export function CurrentProjectCard({ project }: { project: CurrentProject }) {
             {project.location}
           </p>
         )}
-        <p className="mb-6 mt-6 font-serif-alt text-lg leading-relaxed text-ink/80">
+        <p className="mb-6 mt-6 font-sans text-sm leading-relaxed text-ink/80">
           {project.summary}
         </p>
 

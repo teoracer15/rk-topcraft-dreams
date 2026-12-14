@@ -6,8 +6,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, MapPin, X } fro
 import { getProjectBySlug, PROJECTS, type GalleryImage } from "@/data/current-projects";
 import { PlaceholderImage, StatusBadge } from "@/components/CurrentProjectCard";
 
-const WA_LINK =
-  "https://wa.me/34699757950?text=Hello%20RK%20Topcraft%2C%20I%27d%20like%20to%20discuss%20a%20project.";
+import { whatsappLink } from "@/lib/site-contact";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -91,7 +90,7 @@ function ProjectDetail() {
         <h1 className="mt-6 font-serif text-5xl md:text-7xl leading-[1.02] text-ink max-w-4xl">
           {project.name}
         </h1>
-        <p className="mt-4 max-w-2xl font-serif-alt text-xl leading-relaxed text-ink/80">{project.summary}</p>
+        <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-ink/80">{project.summary}</p>
         {project.location && (
           <p className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">
           <MapPin className="h-4 w-4" />
@@ -108,7 +107,7 @@ function ProjectDetail() {
         <div className="grid gap-16 md:grid-cols-12">
           <div className="md:col-span-7">
             <h2 className="font-serif text-3xl text-ink">Project scope</h2>
-            <div className="mt-6 space-y-6 font-serif-alt text-xl leading-relaxed text-ink/85">
+            <div className="mt-6 space-y-6 font-sans text-base leading-relaxed text-ink/85">
               <p>{project.description}</p>
               {project.longDescription && <p>{project.longDescription}</p>}
             </div>
@@ -142,20 +141,20 @@ function ProjectDetail() {
 
       {/* CTA */}
       <section className="border-t border-border/70 bg-teal-deep text-ivory">
-        <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32 text-center">
+        <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20 text-center">
           <p className="eyebrow text-clay-soft">Enquire</p>
           <h2 className="mt-6 font-serif text-4xl md:text-6xl">
             {project.status ? "Interested in this " : "Want to discuss a "}
             <em className="text-clay-soft">{project.status ? "property" : "similar project"}</em>?
           </h2>
-          <p className="mx-auto mt-6 max-w-xl font-serif-alt text-lg text-ivory/80">
+          <p className="mx-auto mt-6 max-w-xl font-sans text-base text-ivory/80">
             {project.status
               ? "Arrange a private viewing or request full specifications, plans and availability."
               : "Tell us what you are planning and where you are in the process."}
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
-              href={WA_LINK}
+              href={whatsappLink("Hello RK Topcraft, I’d like to ask about " + project.name + ".")}
               target="_blank"
               rel="noreferrer"
               className="group inline-flex items-center gap-3 bg-clay px-7 py-4 text-xs font-medium uppercase tracking-[0.24em] text-ivory hover:bg-clay-soft transition"

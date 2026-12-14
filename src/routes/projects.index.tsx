@@ -6,8 +6,7 @@ import { CurrentProjectCard } from "@/components/CurrentProjectCard";
 import headerBg from "@/assets/projects/la-roca/view-villa-day.jpg.asset.json";
 
 
-const WA_LINK =
-  "https://wa.me/34699757950?text=Hello%20RK%20Topcraft%2C%20I%27d%20like%20to%20discuss%20a%20project.";
+import { WA_LINK } from "@/lib/site-contact";
 
 export const Route = createFileRoute("/projects/")({
   head: () => ({
@@ -74,7 +73,7 @@ function PageHeader() {
         <h1 className="mt-6 font-serif text-6xl leading-[1.02] md:text-8xl max-w-4xl drop-shadow-[0_2px_20px_rgba(0,0,0,0.35)]">
           Current <em className="text-clay-soft">Projects</em>
         </h1>
-        <p className="mt-8 max-w-2xl font-serif-alt text-xl leading-relaxed text-ivory/90 md:text-2xl">
+        <p className="mt-8 max-w-2xl font-sans text-base leading-relaxed text-ivory/90 md:text-lg">
           Villa construction, work on site and apartment renovation by RK Topcraft.
         </p>
       </div>
@@ -86,12 +85,12 @@ function PageHeader() {
 function ClosingCTA() {
   return (
     <section className="border-t border-border/70 bg-secondary/40">
-      <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32 text-center">
+      <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20 text-center">
         <p className="eyebrow text-clay">Get in touch</p>
         <h2 className="mt-6 font-serif text-4xl md:text-5xl text-ink">
           Interested in one of our <em>projects</em>?
         </h2>
-        <p className="mx-auto mt-6 max-w-xl font-serif-alt text-lg text-ink/70">
+        <p className="mx-auto mt-6 max-w-xl font-sans text-base text-ink/70">
           Ask about the work shown here or get in touch about your own project.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
