@@ -49,8 +49,53 @@ import img4164L from "@/assets/gallery/img_4164.jpg.asset.json";
 import img4164S from "@/assets/gallery/img_4164-800.jpg.asset.json";
 import n007L from "@/assets/gallery/n007.jpg.asset.json";
 import n007S from "@/assets/gallery/n007-800.jpg.asset.json";
-import n003L from "@/assets/gallery/n003.jpg.asset.json";
-import n003S from "@/assets/gallery/n003-800.jpg.asset.json";
+
+import valle_poolsideLarge from "@/assets/gallery-approved/valle-poolside.jpg.asset.json";
+import valle_poolsideSmall from "@/assets/gallery-approved/valle-poolside-800.jpg.asset.json";
+import valle_drivewayLarge from "@/assets/gallery-approved/valle-driveway.jpg.asset.json";
+import valle_drivewaySmall from "@/assets/gallery-approved/valle-driveway-800.jpg.asset.json";
+import valle_stone_facadeLarge from "@/assets/gallery-approved/valle-stone-facade.jpg.asset.json";
+import valle_stone_facadeSmall from "@/assets/gallery-approved/valle-stone-facade-800.jpg.asset.json";
+import valle_livingLarge from "@/assets/gallery-approved/valle-living.jpg.asset.json";
+import valle_livingSmall from "@/assets/gallery-approved/valle-living-800.jpg.asset.json";
+import valle_kitchenLarge from "@/assets/gallery-approved/valle-kitchen.jpg.asset.json";
+import valle_kitchenSmall from "@/assets/gallery-approved/valle-kitchen-800.jpg.asset.json";
+import valle_diningLarge from "@/assets/gallery-approved/valle-dining.jpg.asset.json";
+import valle_diningSmall from "@/assets/gallery-approved/valle-dining-800.jpg.asset.json";
+import valle_open_planLarge from "@/assets/gallery-approved/valle-open-plan.jpg.asset.json";
+import valle_open_planSmall from "@/assets/gallery-approved/valle-open-plan-800.jpg.asset.json";
+import valle_stairLarge from "@/assets/gallery-approved/valle-stair.jpg.asset.json";
+import valle_stairSmall from "@/assets/gallery-approved/valle-stair-800.jpg.asset.json";
+import valle_main_bedroomLarge from "@/assets/gallery-approved/valle-main-bedroom.jpg.asset.json";
+import valle_main_bedroomSmall from "@/assets/gallery-approved/valle-main-bedroom-800.jpg.asset.json";
+import valle_main_bedroom_sideLarge from "@/assets/gallery-approved/valle-main-bedroom-side.jpg.asset.json";
+import valle_main_bedroom_sideSmall from "@/assets/gallery-approved/valle-main-bedroom-side-800.jpg.asset.json";
+import valle_green_bedroomLarge from "@/assets/gallery-approved/valle-green-bedroom.jpg.asset.json";
+import valle_green_bedroomSmall from "@/assets/gallery-approved/valle-green-bedroom-800.jpg.asset.json";
+import valle_green_bedroom_sideLarge from "@/assets/gallery-approved/valle-green-bedroom-side.jpg.asset.json";
+import valle_green_bedroom_sideSmall from "@/assets/gallery-approved/valle-green-bedroom-side-800.jpg.asset.json";
+import valle_desk_bedroomLarge from "@/assets/gallery-approved/valle-desk-bedroom.jpg.asset.json";
+import valle_desk_bedroomSmall from "@/assets/gallery-approved/valle-desk-bedroom-800.jpg.asset.json";
+import valle_desk_bedroom_sideLarge from "@/assets/gallery-approved/valle-desk-bedroom-side.jpg.asset.json";
+import valle_desk_bedroom_sideSmall from "@/assets/gallery-approved/valle-desk-bedroom-side-800.jpg.asset.json";
+import valle_bath_wallLarge from "@/assets/gallery-approved/valle-bath-wall.jpg.asset.json";
+import valle_bath_wallSmall from "@/assets/gallery-approved/valle-bath-wall-800.jpg.asset.json";
+import valle_bath_windowLarge from "@/assets/gallery-approved/valle-bath-window.jpg.asset.json";
+import valle_bath_windowSmall from "@/assets/gallery-approved/valle-bath-window-800.jpg.asset.json";
+import valle_site_bracingLarge from "@/assets/gallery-approved/valle-site-bracing.jpg.asset.json";
+import valle_site_bracingSmall from "@/assets/gallery-approved/valle-site-bracing-800.jpg.asset.json";
+import valle_site_signLarge from "@/assets/gallery-approved/valle-site-sign.jpg.asset.json";
+import valle_site_signSmall from "@/assets/gallery-approved/valle-site-sign-800.jpg.asset.json";
+import valle_site_visitLarge from "@/assets/gallery-approved/valle-site-visit.jpg.asset.json";
+import valle_site_visitSmall from "@/assets/gallery-approved/valle-site-visit-800.jpg.asset.json";
+import aileens_excavation_wideLarge from "@/assets/gallery-approved/aileens-excavation-wide.jpg.asset.json";
+import aileens_excavation_wideSmall from "@/assets/gallery-approved/aileens-excavation-wide-800.jpg.asset.json";
+import estepona_kitchenLarge from "@/assets/gallery-approved/estepona-kitchen.jpg.asset.json";
+import estepona_kitchenSmall from "@/assets/gallery-approved/estepona-kitchen-800.jpg.asset.json";
+import estepona_tile_detailLarge from "@/assets/gallery-approved/estepona-tile-detail.jpg.asset.json";
+import estepona_tile_detailSmall from "@/assets/gallery-approved/estepona-tile-detail-800.jpg.asset.json";
+import estepona_roof_terraceLarge from "@/assets/gallery-approved/estepona-roof-terrace.jpg.asset.json";
+import estepona_roof_terraceSmall from "@/assets/gallery-approved/estepona-roof-terrace-800.jpg.asset.json";
 
 export type PhotoKind = "Site photograph" | "Construction progress" | "Architectural render";
 
@@ -108,17 +153,45 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     slug: "valle-romano",
     name: "Valle Romano",
     photos: [
+      { id: "valle-poolside", kind: "Architectural render", caption: "Poolside exterior", alt: "Architectural render at Valle Romano. Poolside exterior", large: valle_poolsideLarge.url, small: valle_poolsideSmall.url, width: 1800, height: 1014 },
+      { id: "valle-driveway", kind: "Architectural render", caption: "Driveway and hillside view", alt: "Architectural render at Valle Romano. Driveway and hillside view", large: valle_drivewayLarge.url, small: valle_drivewaySmall.url, width: 1800, height: 1014 },
+      { id: "valle-stone-facade", kind: "Architectural render", caption: "Stone and timber side elevation", alt: "Architectural render at Valle Romano. Stone and timber side elevation", large: valle_stone_facadeLarge.url, small: valle_stone_facadeSmall.url, width: 1800, height: 1014 },
+      { id: "valle-living", kind: "Architectural render", caption: "Living area overlooking the terrace", alt: "Architectural render at Valle Romano. Living area overlooking the terrace", large: valle_livingLarge.url, small: valle_livingSmall.url, width: 1800, height: 1012 },
+      { id: "valle-kitchen", kind: "Architectural render", caption: "View from the kitchen island", alt: "Architectural render at Valle Romano. View from the kitchen island", large: valle_kitchenLarge.url, small: valle_kitchenSmall.url, width: 1800, height: 1012 },
+      { id: "valle-dining", kind: "Architectural render", caption: "Dining area facing the kitchen", alt: "Architectural render at Valle Romano. Dining area facing the kitchen", large: valle_diningLarge.url, small: valle_diningSmall.url, width: 1800, height: 1012 },
+      { id: "valle-open-plan", kind: "Architectural render", caption: "Open-plan dining and stair", alt: "Architectural render at Valle Romano. Open-plan dining and stair", large: valle_open_planLarge.url, small: valle_open_planSmall.url, width: 1800, height: 1012 },
+      { id: "valle-stair", kind: "Architectural render", caption: "Staircase and living area", alt: "Architectural render at Valle Romano. Staircase and living area", large: valle_stairLarge.url, small: valle_stairSmall.url, width: 1800, height: 1012 },
+      { id: "valle-main-bedroom", kind: "Architectural render", caption: "Primary bedroom, window side", alt: "Architectural render at Valle Romano. Primary bedroom, window side", large: valle_main_bedroomLarge.url, small: valle_main_bedroomSmall.url, width: 1800, height: 1012 },
+      { id: "valle-main-bedroom-side", kind: "Architectural render", caption: "Primary bedroom, side view", alt: "Architectural render at Valle Romano. Primary bedroom, side view", large: valle_main_bedroom_sideLarge.url, small: valle_main_bedroom_sideSmall.url, width: 1800, height: 1012 },
+      { id: "valle-green-bedroom", kind: "Architectural render", caption: "Bedroom with green accents, window view", alt: "Architectural render at Valle Romano. Bedroom with green accents, window view", large: valle_green_bedroomLarge.url, small: valle_green_bedroomSmall.url, width: 1800, height: 1012 },
+      { id: "valle-green-bedroom-side", kind: "Architectural render", caption: "Bedroom with green accents, desk view", alt: "Architectural render at Valle Romano. Bedroom with green accents, desk view", large: valle_green_bedroom_sideLarge.url, small: valle_green_bedroom_sideSmall.url, width: 1800, height: 1012 },
+      { id: "valle-desk-bedroom", kind: "Architectural render", caption: "Bedroom with built-in desk, front view", alt: "Architectural render at Valle Romano. Bedroom with built-in desk, front view", large: valle_desk_bedroomLarge.url, small: valle_desk_bedroomSmall.url, width: 1800, height: 1012 },
+      { id: "valle-desk-bedroom-side", kind: "Architectural render", caption: "Bedroom with built-in desk, side view", alt: "Architectural render at Valle Romano. Bedroom with built-in desk, side view", large: valle_desk_bedroom_sideLarge.url, small: valle_desk_bedroom_sideSmall.url, width: 1800, height: 1012 },
+      { id: "valle-bath-wall", kind: "Architectural render", caption: "Bathroom vanity and shower", alt: "Architectural render at Valle Romano. Bathroom vanity and shower", large: valle_bath_wallLarge.url, small: valle_bath_wallSmall.url, width: 1800, height: 1012 },
+      { id: "valle-bath-window", kind: "Architectural render", caption: "Bathroom shower and window", alt: "Architectural render at Valle Romano. Bathroom shower and window", large: valle_bath_windowLarge.url, small: valle_bath_windowSmall.url, width: 1800, height: 1012 },
       { id: "img_4133", kind: "Construction progress", caption: "Foundation reinforcement in formwork", alt: "Steel reinforcement laid inside yellow formwork at Valle Romano", large: img4133L.url, small: img4133S.url, width: 1800, height: 1350 },
       { id: "img_4166", kind: "Construction progress", caption: "Reinforcement detail", alt: "Close view of reinforcement bars along the formwork edge at Valle Romano", large: img4166L.url, small: img4166S.url, width: 1350, height: 1800 },
       { id: "img_4164", kind: "Construction progress", caption: "Crew working on the foundation", alt: "Workers at the excavated foundation at Valle Romano", large: img4164L.url, small: img4164S.url, width: 1800, height: 1350 },
       { id: "n007", kind: "Construction progress", caption: "Earlier groundworks (date unspecified)", alt: "Excavated plot with blinding layer during earlier groundworks at Valle Romano", large: n007L.url, small: n007S.url, width: 1800, height: 1350 },
+      { id: "valle-site-bracing", kind: "Construction progress", caption: "Temporary bracing along the excavation", alt: "Construction progress at Valle Romano. Temporary bracing along the excavation", large: valle_site_bracingLarge.url, small: valle_site_bracingSmall.url, width: 1350, height: 1800 },
+      { id: "valle-site-sign", kind: "Construction progress", caption: "Project signage at the site boundary", alt: "Construction progress at Valle Romano. Project signage at the site boundary", large: valle_site_signLarge.url, small: valle_site_signSmall.url, width: 1800, height: 1350 },
+      { id: "valle-site-visit", kind: "Construction progress", caption: "Site visit by the project signage", alt: "Construction progress at Valle Romano. Site visit by the project signage", large: valle_site_visitLarge.url, small: valle_site_visitSmall.url, width: 1800, height: 1013 },
     ],
   },
   {
     slug: "villa-aileens",
     name: "Villa Aileens",
     photos: [
-      { id: "n003", kind: "Construction progress", caption: "Earthworks", alt: "Excavator carrying out earthworks on the Villa Aileens plot", large: n003L.url, small: n003S.url, width: 1800, height: 1350 },
+      { id: "aileens-excavation-wide", kind: "Construction progress", caption: "Excavation and site layout markings", alt: "Construction progress at Villa Aileens. Excavation and site layout markings", large: aileens_excavation_wideLarge.url, small: aileens_excavation_wideSmall.url, width: 1800, height: 1350 },
+    ],
+  },
+  {
+    slug: "estepona-apartment",
+    name: "Estepona Apartment",
+    photos: [
+      { id: "estepona-kitchen", kind: "Construction progress", caption: "Kitchen renovation (retouched)", alt: "Construction progress at Estepona Apartment. Kitchen renovation", large: estepona_kitchenLarge.url, small: estepona_kitchenSmall.url, width: 1086, height: 1448 },
+      { id: "estepona-tile-detail", kind: "Construction progress", caption: "Scalloped tile installation detail (retouched)", alt: "Construction progress at Estepona Apartment. Scalloped tile installation detail", large: estepona_tile_detailLarge.url, small: estepona_tile_detailSmall.url, width: 1086, height: 1448 },
+      { id: "estepona-roof-terrace", kind: "Construction progress", caption: "Roof terrace during renovation (retouched)", alt: "Construction progress at Estepona Apartment. Roof terrace during renovation", large: estepona_roof_terraceLarge.url, small: estepona_roof_terraceSmall.url, width: 1448, height: 1086 },
     ],
   },
 ];

@@ -97,6 +97,7 @@ export type CurrentProject = {
   location?: string;
   type: string;
   status?: ProjectStatus;
+  photoCover?: false;
   /** 1-line teaser shown on the card. */
   summary: string;
   /** 2–3 sentence description shown on both card + detail. */
@@ -116,6 +117,7 @@ export type CurrentProject = {
 };
 
 export function getProjectCover(project: CurrentProject) {
+  if (project.photoCover === false) return undefined;
   const photo = FEATURED_PROJECTS.find(({ slug }) => slug === project.slug)?.photos[0];
   return photo
     ? { src: photo.small ?? photo.large, label: photo.caption, alt: photo.alt, kind: photo.kind }
@@ -246,9 +248,9 @@ export const PROJECTS: CurrentProject[] = [
     name: "Valle Romano",
     location: "Valle Romano",
     type: "Groundworks & foundations",
-    summary: "Ground preparation, foundation reinforcement and formwork.",
+    summary: "Architectural renders and on-site progress from ground preparation to formwork.",
     description:
-      "This photo collection shows ground preparation and foundation work at Valle Romano, including the reinforcement and formwork before the pour.",
+      "The renders show the villa design, pool and interiors. The progress photographs document ground preparation, bracing, reinforcement and formwork at Valle Romano.",
     facts: { location: "Valle Romano" },
     gallery: collectedPhotos("valle-romano"),
   },
@@ -267,11 +269,12 @@ export const PROJECTS: CurrentProject[] = [
     name: "Estepona Apartment",
     location: "Estepona",
     type: "Apartment renovation",
+    photoCover: false,
     summary: "Renovation progress inside the apartment and on its covered terrace.",
     description:
-      "Renovation work included interior strip-out, wall preparation and the covered terrace.",
+      "Renovation work included interior strip-out, wall preparation and terrace work.",
     facts: { location: "Estepona" },
-    gallery: [],
+    gallery: collectedPhotos("estepona-apartment"),
   },
 ];
 
