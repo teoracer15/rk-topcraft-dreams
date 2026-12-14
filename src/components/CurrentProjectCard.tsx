@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import type { CurrentProject, ProjectStatus } from "@/data/current-projects";
+import { getProjectCover, type CurrentProject, type ProjectStatus } from "@/data/current-projects";
 
 const STATUS_STYLES: Record<ProjectStatus, string> = {
   "In Progress": "bg-teal-deep text-ivory",
@@ -21,7 +21,7 @@ export function StatusBadge({ status }: { status: ProjectStatus }) {
 }
 
 export function CurrentProjectCard({ project }: { project: CurrentProject }) {
-  const cover = project.gallery[0];
+  const cover = getProjectCover(project);
   return (
     <Link
       to="/projects/$slug"
@@ -32,7 +32,7 @@ export function CurrentProjectCard({ project }: { project: CurrentProject }) {
         {cover?.src ? (
           <img
             src={cover.src}
-            alt={cover.label}
+            alt={cover.alt ?? cover.label}
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
@@ -40,25 +40,30 @@ export function CurrentProjectCard({ project }: { project: CurrentProject }) {
         ) : (
           <PlaceholderImage label={cover?.label ?? "Cover image"} />
         )}
-        <div className="absolute top-4 left-4">
-          <StatusBadge status={project.status} />
+        <div className="absolute inset-x-4 top-4 flex flex-wrap items-start gap-2">
+          {project.status && <StatusBadge status={project.status} />}
+          {cover?.kind && (!project.status || cover.kind === "Architectural render") && (
+            <span className="bg-teal-deep px-3 py-1.5 text-xs text-ivory">{cover.kind}</span>
+          )}
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-8">
+      <div className="flex flex-1 flex-col p-5 md:p-6">
         <p className="eyebrow text-clay">{project.type}</p>
         <h3 className="mt-4 font-serif text-3xl leading-tight text-ink">
           {project.name}
         </h3>
-        <p className="mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-muted-foreground">
-          <MapPin className="h-3.5 w-3.5" />
-          {project.location}
-        </p>
-        <p className="mt-6 font-serif-alt text-lg leading-relaxed text-ink/80">
+        {project.location && (
+          <p className="mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-muted-foreground">
+            <MapPin aria-hidden="true" className="h-3.5 w-3.5" />
+            {project.location}
+          </p>
+        )}
+        <p className="mb-6 mt-6 font-serif-alt text-lg leading-relaxed text-ink/80">
           {project.summary}
         </p>
 
-        <div className="mt-8 flex items-center justify-between border-t border-border/70 pt-6">
+        <div className="mt-auto flex items-center justify-between border-t border-border/70 pt-5">
           <span className="text-[0.68rem] uppercase tracking-[0.24em] text-ink/60">
             View project
           </span>

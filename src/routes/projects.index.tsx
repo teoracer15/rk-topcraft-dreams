@@ -15,13 +15,13 @@ export const Route = createFileRoute("/projects/")({
       {
         name: "description",
         content:
-          "Ongoing luxury villa construction and investment projects delivered by RK Topcraft across Sotogrande, Marbella, Estepona, Mijas and Benalmádena.",
+          "Explore RK Topcraft villa construction, site progress and renovation projects along the Costa del Sol.",
       },
       { property: "og:title", content: "Current Projects — RK Topcraft" },
       {
         property: "og:description",
         content:
-          "A live look at the villas and complex works currently being delivered by RK Topcraft on the Costa del Sol.",
+          "A look at villa construction, foundations and renovation across the Costa del Sol.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -34,19 +34,12 @@ function CurrentProjectsPage() {
     <div className="min-h-screen bg-background text-ink">
       <PageHeader />
       <main>
-        <section className="mx-auto max-w-7xl px-6 pb-32 md:px-10">
-          <div className="grid gap-10 md:grid-cols-2">
+        <section className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-20">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.map((project) => (
               <CurrentProjectCard key={project.slug} project={project} />
             ))}
           </div>
-
-          {PROJECTS.length === 1 && (
-            <p className="mt-16 max-w-xl font-serif-alt text-lg italic text-ink/60">
-              More current projects will be published here as they enter
-              construction.
-            </p>
-          )}
         </section>
 
         <ClosingCTA />
@@ -74,15 +67,12 @@ function PageHeader() {
         >
           ← RK Topcraft
         </Link>
-        <p className="eyebrow mt-10 text-clay-soft">
-          Live · Costa del Sol
-        </p>
+        <p className="eyebrow mt-10 text-clay-soft">Costa del Sol</p>
         <h1 className="mt-6 font-serif text-6xl leading-[1.02] md:text-8xl max-w-4xl drop-shadow-[0_2px_20px_rgba(0,0,0,0.35)]">
           Current <em className="text-clay-soft">Projects</em>
         </h1>
         <p className="mt-8 max-w-2xl font-serif-alt text-xl leading-relaxed text-ivory/90 md:text-2xl">
-          Ongoing villa construction and investment projects being delivered
-          by RK Topcraft along the Costa del Sol.
+          Villa construction, work on site and apartment renovation by RK Topcraft.
         </p>
       </div>
     </section>
@@ -99,8 +89,7 @@ function ClosingCTA() {
           Interested in one of our <em>projects</em>?
         </h2>
         <p className="mx-auto mt-6 max-w-xl font-serif-alt text-lg text-ink/70">
-          We're happy to arrange a private viewing or share more information
-          about availability, specifications and timelines.
+          Ask about the work shown here or get in touch about your own project.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <a

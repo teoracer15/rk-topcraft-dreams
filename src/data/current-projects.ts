@@ -1,3 +1,4 @@
+import { FEATURED_PROJECTS, type PhotoKind } from "@/data/featured-gallery";
 /**
  * Current Projects data source.
  *
@@ -86,14 +87,16 @@ export type GalleryImage = {
   src: string | null;
   /** Short label shown on placeholders + used as alt text. */
   label: string;
+  alt?: string;
+  kind?: PhotoKind;
 };
 
 export type CurrentProject = {
   slug: string;
   name: string;
-  location: string;
+  location?: string;
   type: string;
-  status: ProjectStatus;
+  status?: ProjectStatus;
   /** 1-line teaser shown on the card. */
   summary: string;
   /** 2–3 sentence description shown on both card + detail. */
@@ -101,16 +104,29 @@ export type CurrentProject = {
   /** Longer description shown only on the detail page. */
   longDescription?: string;
   facts: {
-    location: string;
-    plotSize: string;
-    buildSize: string;
-    bedrooms: string;
-    bathrooms: string;
-    status: string;
+    location?: string;
+    plotSize?: string;
+    buildSize?: string;
+    bedrooms?: string;
+    bathrooms?: string;
+    status?: string;
   };
   /** First image is used as the card cover. */
   gallery: GalleryImage[];
 };
+
+export function getProjectCover(project: CurrentProject) {
+  const photo = FEATURED_PROJECTS.find(({ slug }) => slug === project.slug)?.photos[0];
+  return photo
+    ? { src: photo.small ?? photo.large, label: photo.caption, alt: photo.alt, kind: photo.kind }
+    : project.gallery[0];
+}
+
+function collectedPhotos(slug: string): GalleryImage[] {
+  return (FEATURED_PROJECTS.find((item) => item.slug === slug)?.photos ?? []).map(
+    ({ large, caption, kind, alt }) => ({ src: large, label: caption, kind, alt }),
+  );
+}
 
 export const PROJECTS: CurrentProject[] = [
   {
@@ -224,6 +240,38 @@ export const PROJECTS: CurrentProject[] = [
       { src: paloma40.url, label: "La Paloma — exterior view 34" },
       { src: paloma43.url, label: "La Paloma — exterior view 35" },
     ],
+  },
+  {
+    slug: "valle-romano",
+    name: "Valle Romano",
+    location: "Valle Romano",
+    type: "Groundworks & foundations",
+    summary: "Ground preparation, foundation reinforcement and formwork.",
+    description:
+      "This photo collection shows ground preparation and foundation work at Valle Romano, including the reinforcement and formwork before the pour.",
+    facts: { location: "Valle Romano" },
+    gallery: collectedPhotos("valle-romano"),
+  },
+  {
+    slug: "villa-aileens",
+    name: "Villa Aileens",
+    type: "Villa construction",
+    summary: "Earthworks shown from the excavation stage.",
+    description:
+      "The available site photograph shows excavation work at Villa Aileens.",
+    facts: {},
+    gallery: collectedPhotos("villa-aileens"),
+  },
+  {
+    slug: "estepona-apartment",
+    name: "Estepona Apartment",
+    location: "Estepona",
+    type: "Apartment renovation",
+    summary: "Renovation progress inside the apartment and on its covered terrace.",
+    description:
+      "The photos show interior strip-out, wall preparation and the covered terrace during renovation.",
+    facts: { location: "Estepona" },
+    gallery: collectedPhotos("estepona-apartment"),
   },
 ];
 

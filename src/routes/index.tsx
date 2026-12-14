@@ -26,21 +26,19 @@ import pal3 from "@/assets/paloma/paloma-3.jpg.asset.json";
 import pal4 from "@/assets/paloma/paloma-4.jpg.asset.json";
 import pal5 from "@/assets/paloma/paloma-5.jpg.asset.json";
 import pal6 from "@/assets/paloma/paloma-6.jpg.asset.json";
-// Estepona apartment renovation
-import est1 from "@/assets/estepona/estepona-1.jpg.asset.json";
-import est2 from "@/assets/estepona/estepona-2.jpg.asset.json";
-import est3 from "@/assets/estepona/estepona-3.jpg.asset.json";
-import est4 from "@/assets/estepona/estepona-4.jpg.asset.json";
-import est5 from "@/assets/estepona/estepona-5.jpg.asset.json";
-import est6 from "@/assets/estepona/estepona-6.jpg.asset.json";
+
+
+
+
+
+
 // La Roca de San Diego — for extra variety in the site gallery
 import lrLiving from "@/assets/projects/la-roca/living-room.jpg.asset.json";
 import lrPool from "@/assets/projects/la-roca/view-pool-villa-night.jpg.asset.json";
 import lrTerrace from "@/assets/projects/la-roca/terrace-palms-view.jpg.asset.json";
 import lrMaster from "@/assets/projects/la-roca/master-bed-view-terrace.jpg.asset.json";
 import beforeReno from "@/assets/renovation/before-renovation.png.asset.json";
-import costaMap from "@/assets/map/costa-del-sol-map.jpg.asset.json";
-import { PROJECTS as CURRENT_PROJECTS } from "@/data/current-projects";
+import { getProjectCover, PROJECTS as CURRENT_PROJECTS } from "@/data/current-projects";
 import { FeaturedGallery } from "@/components/FeaturedGallery";
 
 export const Route = createFileRoute("/")({
@@ -58,7 +56,6 @@ const NAV: NavItem[] = [
   { id: "projects", label: "Gallery" },
   { id: "current-projects", label: "Current Projects", to: "/projects" },
   { id: "ronda", label: "Ronda" },
-  { id: "areas", label: "Areas" },
   { id: "voices", label: "Voices" },
   { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
@@ -120,7 +117,6 @@ function Home() {
         <Projects />
         <RondaTeaser />
         <BeforeAfter />
-        <AreasMap />
         <Testimonials />
         <FAQ />
         <ContactCTA />
@@ -665,11 +661,11 @@ function CurrentProjectsTeaser() {
           <div>
             <p className="eyebrow text-clay">Current Projects</p>
             <h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">
-              On site <em>right now.</em>
+              Work across <em>the coast.</em>
             </h2>
             <p className="mt-6 max-w-xl font-serif-alt text-lg text-ink/70">
-              A live look at the villas and developments RK Topcraft is currently
-              building along the Costa del Sol.
+              Explore villa construction, site progress and apartment renovation
+              along the Costa del Sol.
             </p>
           </div>
           <Link
@@ -680,9 +676,9 @@ function CurrentProjectsTeaser() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-2 reveal">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 reveal">
           {CURRENT_PROJECTS.map((project) => {
-            const cover = project.gallery.find((g) => g.src)?.src ?? null;
+            const cover = getProjectCover(project);
             return (
               <Link
                 key={project.slug}
@@ -690,28 +686,31 @@ function CurrentProjectsTeaser() {
                 params={{ slug: project.slug }}
                 className="group relative block overflow-hidden bg-muted"
               >
-                {cover && (
+                {cover?.src && (
                   <img
-                    src={cover}
-                    alt={project.name}
+                    src={cover.src}
+                    alt={cover.alt ?? project.name}
                     loading="lazy"
-                    className="block h-[420px] w-full object-cover transition duration-[900ms] group-hover:scale-[1.05]"
+                    className="block h-72 w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-teal-deep/95 via-teal-deep/30 to-transparent" />
-                <div className="absolute top-5 left-5">
-                  <span className="inline-flex items-center bg-clay/95 px-3 py-1 text-[0.6rem] uppercase tracking-[0.24em] text-ivory">
-                    {project.status}
-                  </span>
+                <div className="absolute inset-x-5 top-5 flex flex-wrap gap-2">
+                  {project.status && (
+                    <span className="bg-clay px-3 py-1.5 text-xs text-teal-deep">{project.status}</span>
+                  )}
+                  {cover?.kind && (!project.status || cover.kind === "Architectural render") && (
+                    <span className="bg-teal-deep px-3 py-1.5 text-xs text-ivory">{cover.kind}</span>
+                  )}
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                   <p className="text-[0.62rem] uppercase tracking-[0.28em] text-clay-soft">
-                    {project.location}
+                    {project.location ?? project.type}
                   </p>
                   <h3 className="mt-2 font-serif text-3xl text-ivory md:text-4xl">
                     {project.name}
                   </h3>
-                  <p className="mt-3 max-w-md font-serif-alt text-base text-ivory/85">
+                  <p className="mt-3 max-w-md font-serif-alt text-sm text-ivory/90">
                     {project.summary}
                   </p>
                   <span className="mt-5 inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.24em] text-ivory border-b border-ivory/60 pb-1 group-hover:text-clay-soft group-hover:border-clay-soft transition">
@@ -742,15 +741,9 @@ const projects: { img: string; cat: Exclude<ProjectCat, "All">; title: string; l
   { img: v65.url, cat: "Villas", title: "Detached Villa", loc: "Benalmádena" },
   { img: pal4.url, cat: "Villas", title: "La Paloma — Detail", loc: "Manilva" },
   { img: v88.url, cat: "Villas", title: "Villa Delivery", loc: "Marbella" },
-  { img: est1.url, cat: "Renovations", title: "Estepona Apartment", loc: "Estepona" },
-  { img: est2.url, cat: "Renovations", title: "Estepona Apt — Kitchen", loc: "Estepona" },
-  { img: est3.url, cat: "Renovations", title: "Estepona Apt — Living", loc: "Estepona" },
   { img: v133.url, cat: "Renovations", title: "Vertical Reform", loc: "Marbella" },
-  { img: est4.url, cat: "Renovations", title: "Estepona Apt — Bath", loc: "Estepona" },
   { img: v27.url, cat: "Renovations", title: "Structural Works", loc: "Marbella" },
-  { img: est5.url, cat: "Renovations", title: "Estepona Apt — Detail", loc: "Estepona" },
   { img: v50.url, cat: "Renovations", title: "Interior Reform", loc: "Mijas" },
-  { img: est6.url, cat: "Renovations", title: "Estepona Apt — Bedroom", loc: "Estepona" },
   { img: lrTerrace.url, cat: "Pools & Outdoor", title: "Terrace & Palms — La Roca", loc: "Sotogrande" },
   { img: v59.url, cat: "Pools & Outdoor", title: "Terrace & Pool", loc: "Estepona" },
   { img: v2.url, cat: "Pools & Outdoor", title: "Facade & Pool", loc: "Estepona" },
@@ -784,7 +777,7 @@ function Projects() {
           <div>
             <p className="eyebrow">Selected Work</p>
             <h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">
-              Homes across the <em>Costa del Sol.</em>
+              Projects in <em>pictures.</em>
             </h2>
           </div>
           <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("contact"); }} className="fg-cta inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-ink border-b border-ink pb-1 hover:text-clay hover:border-clay transition self-start">
@@ -828,20 +821,20 @@ function Projects() {
           ))}
         </div>
 
-        <div className="mt-12 columns-1 gap-4 sm:columns-2 lg:columns-3 [column-fill:_balance]">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p, i) => (
-            <figure key={p.title + p.img} className="group relative mb-4 block break-inside-avoid overflow-hidden bg-muted cursor-pointer" onClick={() => setLightbox(i)}>
+            <button type="button" key={p.title + p.img} className="group block w-full overflow-hidden border border-border bg-ivory text-left" onClick={() => setLightbox(i)}>
               <img
                 src={p.img}
                 alt={`${p.title} — ${p.loc}`}
                 loading="lazy"
-                className="block w-full h-auto object-cover transition duration-[900ms] group-hover:scale-[1.05]"
+                className="block aspect-[4/3] w-full object-cover"
               />
-              <figcaption className="absolute inset-x-0 bottom-0 translate-y-4 opacity-0 bg-gradient-to-t from-teal-deep/95 via-teal-deep/40 to-transparent p-5 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                <p className="text-[0.62rem] uppercase tracking-[0.28em] text-clay-soft">{p.cat} · {p.loc}</p>
-                <h3 className="mt-1 font-serif text-xl text-ivory">{p.title}</h3>
-              </figcaption>
-            </figure>
+              <span className="block p-4">
+                <span className="block text-xs text-muted-foreground">{p.cat} · {p.loc}</span>
+                <span className="mt-1 block font-serif text-xl text-ink">{p.title}</span>
+              </span>
+            </button>
           ))}
         </div>
         </div>
@@ -932,73 +925,6 @@ function BeforeAfter() {
           <span className="absolute top-3 left-3 bg-teal-deep/70 text-ivory px-2 py-1 text-[0.6rem] uppercase tracking-[0.24em]">Before</span>
           <span className="absolute top-3 right-3 bg-clay text-ivory px-2 py-1 text-[0.6rem] uppercase tracking-[0.24em]">After</span>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Areas Map ---------- */
-
-const areas = [
-  { id: "sotogrande", name: "Sotogrande", x: 6, y: 68, note: "Gated coastal estates & polo-country residences." },
-  { id: "estepona", name: "Estepona", x: 20, y: 60, note: "Beachfront villas & new builds." },
-  { id: "marbella", name: "Marbella", x: 40, y: 55, note: "Luxury residences & reforms." },
-  { id: "mijas", name: "Mijas", x: 60, y: 50, note: "Hillside villas & interiors." },
-  { id: "benalmadena", name: "Benalmádena", x: 78, y: 52, note: "Detached homes & pools." },
-];
-
-function AreasMap() {
-  const [hover, setHover] = useState<string | null>(null);
-  return (
-    <section id="areas" className="bg-ivory border-y border-border/60 py-24 md:py-32 scroll-mt-24">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <div className="max-w-3xl reveal">
-          <p className="eyebrow">Where we build</p>
-          <h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">
-            The <em>Costa del Sol,</em> end to end.
-          </h2>
-          <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-            Four municipalities, one coastline. Local relationships with technicians, town halls and suppliers keep licences, logistics and site work moving.
-          </p>
-        </div>
-
-        <div className="relative mt-14 aspect-[16/9] w-full border border-border bg-sand overflow-hidden reveal">
-          {/* Illustrated Costa del Sol map — full coastline from Estepona to Málaga */}
-          <img
-            src={costaMap.url}
-            alt="Illustrated map of the Costa del Sol showing Estepona, Marbella, Mijas, Fuengirola, Benalmádena, Torremolinos and Málaga"
-            width={1792}
-            height={1024}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          {/* soft ivory vignette so the map sits inside the editorial palette */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ivory/10 via-transparent to-ivory/25 mix-blend-multiply" />
-
-
-
-
-        </div>
-
-        {/* Legend / municipality strip — visible on all viewports */}
-        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5 reveal">
-          {areas.map((a) => (
-            <div
-              key={a.id}
-              onMouseEnter={() => setHover(a.id)}
-              onMouseLeave={() => setHover(null)}
-              className={`border p-4 transition-colors ${hover === a.id ? "border-clay bg-sand" : "border-border bg-card"}`}
-            >
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-clay" />
-                <span className="font-serif text-lg">{a.name}</span>
-              </div>
-              <p className="mt-1 text-[0.72rem] leading-relaxed text-muted-foreground">{a.note}</p>
-            </div>
-          ))}
-        </div>
-
       </div>
     </section>
   );

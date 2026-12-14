@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, MapPin, X } from "lucide-react";
-import { getProjectBySlug, PROJECTS } from "@/data/current-projects";
+import { getProjectBySlug, PROJECTS, type GalleryImage } from "@/data/current-projects";
 import { PlaceholderImage, StatusBadge } from "@/components/CurrentProjectCard";
 
 const WA_LINK =
@@ -56,6 +56,14 @@ function ProjectNotFound() {
 
 function ProjectDetail() {
   const { project } = Route.useLoaderData();
+  const facts = Object.entries({
+    Location: project.facts.location,
+    "Plot size": project.facts.plotSize,
+    "Build size": project.facts.buildSize,
+    Bedrooms: project.facts.bedrooms,
+    Bathrooms: project.facts.bathrooms,
+    Status: project.facts.status,
+  }).filter((entry): entry is [string, string] => Boolean(entry[1]));
 
   return (
     <div className="min-h-screen bg-background text-ink">
@@ -76,14 +84,16 @@ function ProjectDetail() {
 
       {/* Header */}
       <section className="mx-auto max-w-7xl px-6 pt-16 pb-10 md:px-10 md:pt-24">
-        <StatusBadge status={project.status} />
+        {project.status && <StatusBadge status={project.status} />}
         <h1 className="mt-6 font-serif text-5xl md:text-7xl leading-[1.02] text-ink max-w-4xl">
           {project.name}
         </h1>
-        <p className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">
+        {project.location && (
+          <p className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">
           <MapPin className="h-4 w-4" />
           {project.location}
         </p>
+        )}
         <p className="mt-4 text-xs uppercase tracking-[0.24em] text-clay">
           {project.type}
         </p>
@@ -105,19 +115,16 @@ function ProjectDetail() {
             </div>
           </div>
 
+          {facts.length > 0 && (
           <aside className="md:col-span-5">
             <div className="bg-card border border-border/70 p-8">
               <p className="eyebrow text-clay">Key facts</p>
               <dl className="mt-6 divide-y divide-border/70">
-                <Fact k="Location" v={project.facts.location} />
-                <Fact k="Plot size" v={project.facts.plotSize} />
-                <Fact k="Build size" v={project.facts.buildSize} />
-                <Fact k="Bedrooms" v={project.facts.bedrooms} />
-                <Fact k="Bathrooms" v={project.facts.bathrooms} />
-                <Fact k="Status" v={project.facts.status} />
+                {facts.map(([label, value]) => <Fact key={label} k={label} v={value} />)}
               </dl>
             </div>
           </aside>
+          )}
         </div>
       </section>
 
@@ -126,11 +133,13 @@ function ProjectDetail() {
         <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32 text-center">
           <p className="eyebrow text-clay-soft">Enquire</p>
           <h2 className="mt-6 font-serif text-4xl md:text-6xl">
-            Interested in this <em className="text-clay-soft">property</em>?
+            {project.status ? "Interested in this " : "Want to discuss a "}
+            <em className="text-clay-soft">{project.status ? "property" : "similar project"}</em>?
           </h2>
           <p className="mx-auto mt-6 max-w-xl font-serif-alt text-lg text-ivory/80">
-            Arrange a private viewing or request full specifications, plans
-            and availability.
+            {project.status
+              ? "Arrange a private viewing or request full specifications, plans and availability."
+              : "Tell us what you are planning and where you are in the process."}
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
@@ -167,7 +176,7 @@ function ProjectDetail() {
                 className="border border-border/70 p-6 hover:border-clay transition"
               >
                 <p className="text-[0.6rem] uppercase tracking-[0.28em] text-ink/60">
-                  {p.location}
+                  {p.location ?? p.type}
                 </p>
                 <p className="mt-3 font-serif text-2xl text-ink">{p.name}</p>
               </Link>
@@ -226,7 +235,7 @@ function LazyImg({
 function Gallery({
   images,
 }: {
-  images: { src: string | null; label: string }[];
+  images: GalleryImage[];
 }) {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [entering, setEntering] = useState(false);
@@ -284,7 +293,7 @@ function Gallery({
             {img.src ? (
               <LazyImg
                 src={img.src}
-                alt={img.label}
+                alt={img.alt ?? img.label}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 eager={i < 3}
                 className="block w-full h-auto object-cover group-hover:scale-[1.05]"
@@ -295,7 +304,7 @@ function Gallery({
               </div>
             )}
             <div className="absolute top-3 left-3 bg-ink/80 text-ivory px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.28em]">
-              {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              {img.kind ?? (String(i + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0"))}
             </div>
             <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 opacity-0 bg-gradient-to-t from-teal-deep/95 via-teal-deep/50 to-transparent p-5 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
               <p className="text-[0.6rem] uppercase tracking-[0.28em] text-clay-soft">
@@ -391,7 +400,7 @@ function Gallery({
               <LazyImg
                 key={images[lightbox].src}
                 src={images[lightbox].src!}
-                alt={images[lightbox].label}
+                alt={images[lightbox].alt ?? images[lightbox].label}
                 eager
                 priority
                 className="max-h-[80vh] w-auto object-contain"

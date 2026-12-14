@@ -1,205 +1,90 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 import {
   FEATURED_PROJECTS,
   type FeaturedPhoto,
   type FeaturedProject,
-  type PhotoKind,
 } from "@/data/featured-gallery";
 
-type Pos = "active" | "prev" | "next" | "far";
-
-function posOf(i: number, active: number, n: number): Pos {
-  const d = (i - active + n) % n;
-  if (d === 0) return "active";
-  if (d === 1) return "next";
-  if (d === n - 1) return "prev";
-  return "far";
-}
-
-/** The small variant is 800px on its longest side. */
-const smallWidth = (p: FeaturedPhoto) =>
-  p.width >= p.height ? 800 : Math.round((800 * p.width) / p.height);
-
-const pad = (n: number) => String(n).padStart(2, "0");
-
-function KindBadge({ kind, className = "" }: { kind: PhotoKind; className?: string }) {
-  const tone = kind === "Architectural render" ? "bg-clay text-teal-deep" : "bg-teal-deep/90 text-ivory";
-  return (
-    <span
-      className={`inline-flex items-center gap-2 px-3 py-1.5 text-[0.6rem] font-medium uppercase tracking-[0.24em] ${tone} ${className}`}
-    >
-      {kind}
-    </span>
-  );
+function responsiveSources(photo: FeaturedPhoto) {
+  if (!photo.small || !photo.width || !photo.height) return undefined;
+  const smallWidth = Math.round((800 * photo.width) / Math.max(photo.width, photo.height));
+  return photo.small + " " + smallWidth + "w, " + photo.large + " " + photo.width + "w";
 }
 
 const roundBtn =
   "inline-flex h-12 w-12 shrink-0 items-center justify-center border transition disabled:opacity-40";
 
 export function FeaturedGallery() {
-  const total = FEATURED_PROJECTS.length;
-  const [active, setActive] = useState(0);
-  const [viewer, setViewer] = useState<{ project: number; photo: number } | null>(null);
-  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const drag = useRef<{ x: number; y: number } | null>(null);
-  const swiped = useRef(false);
-  const opener = useRef<HTMLElement | null>(null);
-
-  const openViewer = (project: number, from: HTMLElement) => {
-    opener.current = from;
-    setViewer({ project, photo: 0 });
-  };
-
-  const go = useCallback((delta: number) => setActive((a) => (a + delta + total) % total), [total]);
-
-  // Keep keyboard focus on the visible active card when it changes.
-  useEffect(() => {
-    const focused = document.activeElement;
-    if (focused && cardRefs.current.some((el) => el === focused)) {
-      cardRefs.current[active]?.focus({ preventScroll: true });
-    }
-  }, [active]);
-
-  const current = FEATURED_PROJECTS[active];
-  const cover = current?.photos[0];
-  if (!current || !cover) return null;
+  const [project, setProject] = useState<FeaturedProject | undefined>();
+  const [index, setIndex] = useState(0);
+  const opener = useRef<HTMLButtonElement>(null);
 
   return (
-    <div
-      className="mt-12"
-      role="group"
-      aria-roledescription="carousel"
-      aria-label="Featured projects"
-      onKeyDown={(e) => {
-        // Keys pressed inside the photo viewer bubble here through React; ignore them.
-        if (!e.currentTarget.contains(e.target as Node)) return;
-        if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-        if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-      }}
-    >
-      <div
-        className="fg-stage"
-        onPointerDown={(e) => { drag.current = { x: e.clientX, y: e.clientY }; swiped.current = false; }}
-        onPointerUp={(e) => {
-          const start = drag.current;
-          drag.current = null;
-          if (!start) return;
-          const dx = e.clientX - start.x;
-          const dy = e.clientY - start.y;
-          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-            swiped.current = true;
-            go(dx < 0 ? 1 : -1);
-          }
-        }}
-        onPointerCancel={() => { drag.current = null; }}
-      >
-        {FEATURED_PROJECTS.map((project, i) => {
-          const photo = project.photos[0];
-          if (!photo) return null;
-          const pos = posOf(i, active, total);
+    <div className="mt-10">
+      <ul aria-label="Project photo collections" className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {FEATURED_PROJECTS.map((item, position) => {
+          const cover = item.photos[0];
+          const lead = position === 0;
           return (
-            <button
-              key={project.slug}
-              type="button"
-              ref={(el) => { cardRefs.current[i] = el; }}
-              data-pos={pos}
-              className="fg-card"
-              aria-label={
-                pos === "active"
-                  ? `Open ${project.name} photos (${project.photos.length}). Cover: ${photo.kind}`
-                  : `Show ${project.name}. Cover: ${photo.kind}`
-              }
-              onClick={(e) => {
-                if (swiped.current) { swiped.current = false; return; }
-                if (pos === "active") openViewer(i, e.currentTarget);
-                else setActive(i);
-              }}
-            >
-              <img
-                src={photo.small}
-                srcSet={`${photo.small} ${smallWidth(photo)}w, ${photo.large} ${photo.width}w`}
-                sizes="(min-width: 1280px) 780px, (min-width: 768px) 64vw, 100vw"
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className="fg-card-img absolute inset-0 h-full w-full object-cover"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-teal-deep/90 via-teal-deep/10 to-transparent" aria-hidden="true" />
-              <span className="fg-dim" aria-hidden="true" />
-              <KindBadge kind={photo.kind} className="absolute left-4 top-4 md:left-5 md:top-5" />
-              <span className="absolute inset-x-0 bottom-0 block p-5 md:p-7">
-                <span className="block font-serif text-2xl leading-tight text-ivory md:text-4xl">{project.name}</span>
-                <span className="mt-2 block text-[0.62rem] uppercase tracking-[0.26em] text-clay-soft">
-                  {photo.kind} · {photo.caption}
-                </span>
-              </span>
-            </button>
+            <li key={item.slug} className={lead ? "sm:col-span-2" : ""}>
+              <article className="flex h-full flex-col overflow-hidden border border-border bg-ivory">
+                <button
+                  type="button"
+                  aria-label={"Open " + item.name + " photos"}
+                  className="group relative block h-56 w-full shrink-0 overflow-hidden bg-muted text-left focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-clay lg:h-64"
+                  onClick={(event) => {
+                    opener.current = event.currentTarget;
+                    setIndex(0);
+                    setProject(item);
+                  }}
+                >
+                  <img
+                    src={cover.large}
+                    srcSet={responsiveSources(cover)}
+                    sizes={lead ? "(min-width: 1280px) 800px, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+                    width={cover.width}
+                    height={cover.height}
+                    alt={cover.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className={"h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.035]" + (lead ? " object-[center_70%]" : "")}
+                  />
+                  <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] bg-teal-deep px-3 py-1.5 text-[0.66rem] font-medium text-ivory">
+                    {cover.kind}
+                  </span>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 bg-ivory px-3 py-2 text-xs font-medium text-ink">
+                    <Images aria-hidden="true" className="h-4 w-4" /> View photos
+                  </span>
+                </button>
+                <div className="flex flex-1 items-start justify-between gap-4 px-5 py-5">
+                  <div>
+                    <h3 className="font-serif text-2xl leading-tight text-ink">{item.name}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {item.photos.length} {item.photos.length === 1 ? "photo" : "photos"}
+                    </p>
+                  </div>
+                  <Link
+                    to="/projects/$slug"
+                    params={{ slug: item.slug }}
+                    aria-label={"View " + item.name + " project"}
+                    className="inline-flex min-h-11 shrink-0 items-center gap-1 border-b border-ink/35 text-xs text-ink hover:border-clay hover:text-clay"
+                  >
+                    Project <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
+            </li>
           );
         })}
-      </div>
-
-      <div className="mt-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-        <div className="min-w-0" aria-live="polite">
-          <p className="text-[0.68rem] uppercase tracking-[0.26em] text-ink/60">
-            Project {pad(active + 1)} / {pad(total)}
-          </p>
-          <h3 className="mt-2 font-serif text-3xl leading-tight text-ink md:text-4xl">{current.name}</h3>
-          <p className="mt-2 text-[0.68rem] uppercase tracking-[0.24em] text-clay">
-            {cover.kind} <span className="text-ink/50">· {current.photos.length} {current.photos.length === 1 ? "photo" : "photos"}</span>
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <button type="button" aria-label="Previous project" onClick={() => go(-1)} className={`${roundBtn} border-ink/25 text-ink hover:border-clay hover:bg-clay hover:text-ivory`}>
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button type="button" aria-label="Next project" onClick={() => go(1)} className={`${roundBtn} border-ink/25 text-ink hover:border-clay hover:bg-clay hover:text-ivory`}>
-            <ChevronRight className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={(e) => openViewer(active, e.currentTarget)}
-            className="inline-flex h-12 items-center gap-2 bg-teal px-5 text-[0.68rem] uppercase tracking-[0.24em] text-ivory transition hover:bg-clay"
-          >
-            {current.photos.length === 1 ? "View photo" : "View photos"}
-          </button>
-          {current.detailSlug && (
-            <Link
-              to="/projects/$slug"
-              params={{ slug: current.detailSlug }}
-              className="inline-flex h-12 items-center gap-2 border-b border-ink text-[0.68rem] uppercase tracking-[0.24em] text-ink transition hover:border-clay hover:text-clay"
-            >
-              Project page <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
-        </div>
-      </div>
-
-      <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-6">
-        {FEATURED_PROJECTS.map((project, i) => (
-          <button
-            key={project.slug}
-            type="button"
-            aria-current={i === active ? "true" : undefined}
-            onClick={() => setActive(i)}
-            className={`px-4 py-2 text-[0.68rem] uppercase tracking-[0.24em] border transition ${i === active ? "bg-teal border-teal text-ivory" : "border-ink/25 text-ink/70 hover:border-clay hover:text-clay"}`}
-          >
-            {project.name}
-          </button>
-        ))}
-      </div>
-
+      </ul>
       <ProjectViewer
-        project={viewer ? FEATURED_PROJECTS[viewer.project] : undefined}
-        index={viewer?.photo ?? 0}
-        onIndex={(photo) => setViewer((v) => (v ? { ...v, photo } : v))}
-        onClose={() => setViewer(null)}
+        project={project}
+        index={index}
+        onIndex={setIndex}
+        onClose={() => setProject(undefined)}
         onRestoreFocus={() => opener.current?.focus({ preventScroll: true })}
       />
     </div>
@@ -263,7 +148,7 @@ function ProjectViewer({
                 <img
                   key={photo.id}
                   src={photo.large}
-                  srcSet={`${photo.small} ${smallWidth(photo)}w, ${photo.large} ${photo.width}w`}
+                  srcSet={responsiveSources(photo)}
                   sizes="100vw"
                   alt={photo.alt}
                   width={photo.width}
@@ -273,7 +158,7 @@ function ProjectViewer({
                 />
               </div>
               <figcaption className="flex flex-wrap items-center justify-center gap-3 px-4 pt-4 text-center md:px-8">
-                <KindBadge kind={photo.kind} className={photo.kind === "Architectural render" ? "" : "border border-ivory/30"} />
+                <span className="border border-ivory/35 px-3 py-1.5 text-xs text-ivory">{photo.kind}</span>
                 <span className="font-serif-alt text-lg text-ivory/90">{photo.caption}</span>
               </figcaption>
             </figure>
@@ -285,13 +170,13 @@ function ProjectViewer({
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                   <span className="min-w-16 text-center text-[0.68rem] uppercase tracking-[0.26em] text-ivory/70" aria-hidden="true">
-                    {pad(index + 1)} / {pad(count)}
+                    {index + 1} / {count}
                   </span>
                   <button type="button" aria-label="Next photo" onClick={() => step(1)} className={`${roundBtn} border-ivory/40 text-ivory hover:border-clay-soft hover:text-clay-soft`}>
                     <ChevronRight className="h-5 w-5" />
                   </button>
                 </div>
-                <div className="mt-4 flex gap-2 overflow-x-auto pb-1 md:justify-center">
+                <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
                   {project.photos.map((p, i) => (
                     <button
                       key={p.id}
@@ -302,7 +187,7 @@ function ProjectViewer({
                       onClick={() => onIndex(i)}
                       className={`h-14 w-20 shrink-0 overflow-hidden border-2 transition ${i === index ? "border-clay opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}
                     >
-                      <img src={p.small} alt="" width={80} height={56} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                      <img src={p.small ?? p.large} alt="" width={80} height={56} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     </button>
                   ))}
                 </div>

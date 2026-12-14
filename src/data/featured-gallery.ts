@@ -1,3 +1,9 @@
+import est1 from "@/assets/estepona/estepona-1.jpg.asset.json";
+import est2 from "@/assets/estepona/estepona-2.jpg.asset.json";
+import est3 from "@/assets/estepona/estepona-3.jpg.asset.json";
+import est4 from "@/assets/estepona/estepona-4.jpg.asset.json";
+import est5 from "@/assets/estepona/estepona-5.jpg.asset.json";
+import est6 from "@/assets/estepona/estepona-6.jpg.asset.json";
 /**
  * Featured gallery on the home page (#projects).
  * Each photo has a large and an 800px variant under src/assets/gallery/.
@@ -60,26 +66,22 @@ export type FeaturedPhoto = {
   caption: string;
   alt: string;
   large: string;
-  small: string;
-  /** Pixel size of the large variant. */
-  width: number;
-  height: number;
+  small?: string;
+  width?: number;
+  height?: number;
 };
 
 export type FeaturedProject = {
   slug: string;
   name: string;
-  /** Slug of an existing /projects/$slug page, if there is one. */
-  detailSlug: string | null;
   /** First photo is the cover. */
   photos: FeaturedPhoto[];
 };
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
-    slug: "la-roca",
+    slug: "la-roca-de-san-diego",
     name: "La Roca",
-    detailSlug: "la-roca-de-san-diego",
     photos: [
       { id: "r097", kind: "Site photograph", caption: "Villa seen from the hillside below", alt: "La Roca villa with stone façade and palms seen from the hillside below", large: r097L.url, small: r097S.url, width: 1600, height: 1200 },
       { id: "r149", kind: "Site photograph", caption: "Stone terrace with sea view", alt: "Travertine-clad terrace at La Roca looking out to the sea", large: r149L.url, small: r149S.url, width: 1200, height: 675 },
@@ -97,9 +99,8 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
   },
   {
-    slug: "la-paloma-10",
+    slug: "la-paloma",
     name: "La Paloma 10",
-    detailSlug: "la-paloma",
     photos: [
       { id: "n095", kind: "Architectural render", caption: "Villa and pool", alt: "Architectural render of a La Paloma 10 villa with pool and garden", large: n095L.url, small: n095S.url, width: 1600, height: 900 },
       { id: "n090", kind: "Architectural render", caption: "Covered dining terrace", alt: "Architectural render of a covered dining terrace at La Paloma 10", large: n090L.url, small: n090S.url, width: 1600, height: 900 },
@@ -112,7 +113,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     slug: "valle-romano",
     name: "Valle Romano",
-    detailSlug: null,
     photos: [
       { id: "img_4133", kind: "Construction progress", caption: "Foundation reinforcement in formwork", alt: "Steel reinforcement laid inside yellow formwork at Valle Romano", large: img4133L.url, small: img4133S.url, width: 1800, height: 1350 },
       { id: "img_4166", kind: "Construction progress", caption: "Reinforcement detail", alt: "Close view of reinforcement bars along the formwork edge at Valle Romano", large: img4166L.url, small: img4166S.url, width: 1350, height: 1800 },
@@ -123,9 +123,20 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     slug: "villa-aileens",
     name: "Villa Aileens",
-    detailSlug: null,
     photos: [
       { id: "n003", kind: "Construction progress", caption: "Earthworks", alt: "Excavator carrying out earthworks on the Villa Aileens plot", large: n003L.url, small: n003S.url, width: 1800, height: 1350 },
+    ],
+  },
+  {
+    slug: "estepona-apartment",
+    name: "Estepona Apartment",
+    photos: [
+      { id: "est4", kind: "Construction progress", caption: "Covered terrace", alt: "View along the covered terrace with construction materials stacked by the wall", large: est4.url },
+      { id: "est6", kind: "Construction progress", caption: "Interior beside the balcony", alt: "Apartment room with exposed floor and removed window frames stacked beside the balcony", large: est6.url },
+      { id: "est1", kind: "Construction progress", caption: "Exposed brickwork", alt: "Unfinished room with exposed brickwork, a ladder and tools", large: est1.url },
+      { id: "est2", kind: "Construction progress", caption: "Interior strip-out", alt: "Room with a stripped floor and rubble bags beside the terrace opening", large: est2.url },
+      { id: "est5", kind: "Construction progress", caption: "Wall and floor preparation", alt: "Small room with unfinished walls and an exposed floor", large: est5.url },
+      { id: "est3", kind: "Construction progress", caption: "Terrace detail", alt: "Side angle of the terrace with retractable awnings and stored materials", large: est3.url },
     ],
   },
 ];
