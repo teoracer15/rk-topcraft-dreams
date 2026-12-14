@@ -60,32 +60,24 @@ type Lang = "en" | "es" | "de" | "ru";
 const COPY = {
   en: {
     heroEyebrow: "Construction · Renovation · Costa del Sol",
-    heroTitle1: "Build With",
-    heroTitle2: "Confidence.",
     heroSub: "Refined construction, renovation and project execution for international homeowners across Sotogrande, Marbella, Estepona, Mijas and Benalmádena.",
     ctaVisit: "Request a free site visit",
     ctaWork: "View our work",
   },
   es: {
     heroEyebrow: "Construcción · Reformas · Costa del Sol",
-    heroTitle1: "Construya con",
-    heroTitle2: "Confianza.",
     heroSub: "Construcción, reformas y ejecución de proyectos de alta gama para propietarios internacionales en Sotogrande, Marbella, Estepona, Mijas y Benalmádena.",
     ctaVisit: "Solicite una visita gratuita",
     ctaWork: "Ver nuestros proyectos",
   },
   de: {
     heroEyebrow: "Bau · Renovierung · Costa del Sol",
-    heroTitle1: "Bauen mit",
-    heroTitle2: "Vertrauen.",
     heroSub: "Erlesene Bau- und Renovierungsarbeiten sowie Projektsteuerung für internationale Eigentümer in Sotogrande, Marbella, Estepona, Mijas und Benalmádena.",
     ctaVisit: "Kostenlosen Besichtigungstermin anfragen",
     ctaWork: "Referenzen ansehen",
   },
   ru: {
     heroEyebrow: "Строительство · Реновация · Коста-дель-Соль",
-    heroTitle1: "Стройте с",
-    heroTitle2: "Уверенностью.",
     heroSub: "Строительство, реновация и ведение проектов премиум-класса для международных владельцев в Сотогранде, Марбелье, Эстепоне, Михасе и Бенальмадене.",
     ctaVisit: "Заказать бесплатный выезд",
     ctaWork: "Наши работы",
@@ -303,61 +295,24 @@ function LangSwitcher({ lang, setLang, solid }: { lang: Lang; setLang: (l: Lang)
 function Hero({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   return (
-    <section id="top" className="relative min-h-[100svh] w-full overflow-hidden bg-teal-deep grain scroll-mt-0">
-      <div className="absolute inset-0">
-        <img
-          src={heroVilla.url}
-          alt="Luxury villa on the Costa del Sol built by RK Topcraft"
-          fetchPriority="high"
-          className="h-full w-full object-cover object-[62%_center] sm:object-center"
-        />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-teal-deep/85 via-teal-deep/45 to-teal-deep/15" />
-
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-teal-deep/85 to-transparent" />
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-6 pb-24 pt-40 md:px-10 md:pb-32">
-        <div className="max-w-3xl text-ivory reveal">
-          <p className="eyebrow text-clay-soft">{c.heroEyebrow}</p>
-          <h1 className="mt-6 font-serif text-6xl leading-[1.02] md:text-8xl">
-            {c.heroTitle1}<br />
-            <em className="text-clay-soft">{c.heroTitle2}</em>
-          </h1>
-          <p className="mt-8 max-w-xl text-base leading-relaxed text-ivory/85 md:text-lg">
-            {c.heroSub}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a href={WA_LINK} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-clay px-7 py-4 text-xs font-medium uppercase tracking-[0.24em] text-ivory hover:bg-clay-soft transition">
-              {c.ctaVisit}
-              <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a href="#projects" onClick={(e) => { e.preventDefault(); scrollTo("projects"); }} className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-ivory border-b border-ivory/50 pb-1 hover:border-clay-soft hover:text-clay-soft transition">
-              {c.ctaWork}
-            </a>
-          </div>
-        </div>
-
-        <div className="mt-16 grid grid-cols-2 gap-8 border-t border-ivory/20 pt-8 text-ivory/90 md:mt-24 md:grid-cols-4 reveal">
-          <HeroStat n="13+" label="Years on the coast" />
-          <HeroStat n="5" label="Municipalities served" />
-          <HeroStat n="4" label="Languages spoken" />
-          <HeroStat n="B75276881" label="Licence number" small />
+    <section id="top" className="relative isolate grid min-h-[min(100svh,940px)] w-full place-items-center overflow-hidden bg-teal-deep px-6 pb-16 pt-28 text-center md:px-10">
+      <img src={heroVilla.url} alt="" fetchPriority="high" className="rk-hero-image absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center] sm:object-center" />
+      <div aria-hidden className="rk-hero-shade absolute inset-0 -z-10" />
+      <div className="rk-hero-content mx-auto max-w-4xl text-ivory">
+        <p className="eyebrow text-clay-soft">{c.heroEyebrow}</p>
+        <h1 className="mt-5 font-serif text-[clamp(3.2rem,10vw,9rem)] leading-[0.98] tracking-[-0.055em]">RK Topcraft</h1>
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ivory/90 md:mt-8 md:text-lg">{c.heroSub}</p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 md:mt-10">
+          <a href={WA_LINK} target="_blank" rel="noreferrer" className="group inline-flex min-h-12 items-center justify-center gap-3 bg-clay px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep transition-colors hover:bg-clay-soft">
+            {c.ctaVisit}
+            <ArrowUpRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+          </a>
+          <a href="#current-projects" className="inline-flex min-h-11 items-center border-b border-ivory/60 text-xs uppercase tracking-[0.16em] text-ivory transition-colors hover:border-clay-soft hover:text-clay-soft">{c.ctaWork}</a>
         </div>
       </div>
-
     </section>
   );
 }
-
-function HeroStat({ n, label, small }: { n: string; label: string; small?: boolean }) {
-  return (
-    <div>
-      <div className={`font-serif ${small ? "text-lg" : "text-3xl md:text-4xl"} text-clay-soft`}>{n}</div>
-      <div className="mt-2 text-[0.68rem] uppercase tracking-[0.24em] text-ivory/70">{label}</div>
-    </div>
-  );
-}
-
-/* ---------- Marquee strip ---------- */
 
 /* ---------- Services (expanding panels) ---------- */
 

@@ -97,7 +97,6 @@ export type CurrentProject = {
   location?: string;
   type: string;
   status?: ProjectStatus;
-  photoCover?: false;
   /** 1-line teaser shown on the card. */
   summary: string;
   /** 2–3 sentence description shown on both card + detail. */
@@ -117,7 +116,6 @@ export type CurrentProject = {
 };
 
 export function getProjectCover(project: CurrentProject) {
-  if (project.photoCover === false) return undefined;
   const photo = FEATURED_PROJECTS.find(({ slug }) => slug === project.slug)?.photos[0];
   return photo
     ? { src: photo.small ?? photo.large, label: photo.caption, alt: photo.alt, kind: photo.kind }
@@ -247,21 +245,21 @@ export const PROJECTS: CurrentProject[] = [
     slug: "valle-romano",
     name: "Valle Romano",
     location: "Valle Romano",
-    type: "Groundworks & foundations",
-    summary: "Architectural renders and on-site progress from ground preparation to formwork.",
+    type: "New-build villa",
+    summary: "Moving into steel reinforcement and concrete foundations.",
     description:
-      "The renders show the villa design, pool and interiors. The progress photographs document ground preparation, bracing, reinforcement and formwork at Valle Romano.",
-    facts: { location: "Valle Romano" },
+      "The architectural renders show a contemporary hillside villa with broad glazing, deep terraces framed in warm timber tones, stone accents, and a private pool. Inside, the design opens the kitchen, dining and living areas toward the terrace, with a quiet palette and light wood details. On site, work has moved from ground preparation into steel reinforcement and concrete foundations.",
+    facts: { location: "Valle Romano", status: "Steel reinforcement and concrete foundations" },
     gallery: collectedPhotos("valle-romano"),
   },
   {
     slug: "villa-aileens",
     name: "Villa Aileens",
     type: "Villa construction",
-    summary: "Earthworks shown from the excavation stage.",
+    summary: "Early-stage construction, with excavation and site preparation under way.",
     description:
-      "The available site photograph shows excavation work at Villa Aileens.",
-    facts: {},
+      "Villa Aileens is in the first stages of construction. Work so far includes excavation and setting out the site.",
+    facts: { status: "Early-stage excavation and site preparation" },
     gallery: collectedPhotos("villa-aileens"),
   },
   {
@@ -269,7 +267,6 @@ export const PROJECTS: CurrentProject[] = [
     name: "Estepona Apartment",
     location: "Estepona",
     type: "Apartment renovation",
-    photoCover: false,
     summary: "Renovation progress inside the apartment and on its covered terrace.",
     description:
       "Renovation work included interior strip-out, wall preparation and terrace work.",

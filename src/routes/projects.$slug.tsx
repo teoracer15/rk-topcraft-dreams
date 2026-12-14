@@ -129,7 +129,7 @@ function ProjectDetail() {
 
       {collection && (
         <section className="mx-auto max-w-7xl px-6 pb-16 md:px-10 md:pb-24">
-          <h2 className="mb-8 border-t border-border pt-10 font-serif text-4xl">Project photographs</h2>
+          <h2 className="mb-8 border-t border-border pt-10 font-serif text-4xl">{project.slug === "valle-romano" ? "Project imagery" : "Project photographs"}</h2>
           <CaseStudyPhotos collection={collection} />
           {project.status && (
             <details className="mt-10 border-y border-border py-5">
@@ -253,41 +253,57 @@ const photoGroups = [
 function CaseStudyPhotos({ collection }: { collection: FeaturedProject }) {
   const [index, setIndex] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const isValle = collection.slug === "valle-romano";
+  const ordered = isValle ? [photoGroups[2], photoGroups[1], photoGroups[0]] : photoGroups;
+  const groups = ordered.flatMap(([kind, heading], groupIndex) => {
+    const photos = collection.photos.filter((photo) => photo.kind === kind);
+    return photos.length ? [{ id: "project-photo-group-" + groupIndex, kind, heading, photos }] : [];
+  });
+
+  function photoGrid(photos: FeaturedProject["photos"]) {
+    return (
+      <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+        {photos.map((photo) => (
+          <li key={photo.id}>
+            <button type="button" className="group h-full w-full border border-border bg-ivory text-left focus-visible:outline-2 focus-visible:outline-clay"
+              aria-label={"Open photo, " + photo.caption}
+              onClick={(event) => {
+                opener.current = event.currentTarget;
+                setIndex(collection.photos.indexOf(photo));
+              }}>
+              <img src={photo.small ?? photo.large} alt={photo.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-muted object-cover" />
+              <span className="block p-3 text-xs leading-snug text-ink group-hover:text-teal sm:text-sm">{photo.caption}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    );
+  }
 
   return (
     <div className="space-y-10">
-      {photoGroups.map(([kind, heading]) => {
-        const photos = collection.photos.filter((photo) => photo.kind === kind);
-        if (!photos.length) return null;
+      {groups.length > 1 && (
+        <nav aria-label="Photo categories" className="flex flex-wrap gap-2">
+          {groups.map(({ id, heading }) => (
+            <a key={id} href={"#" + id} className="inline-flex min-h-10 items-center border border-border px-3 text-sm text-ink hover:border-clay">
+              {heading}
+            </a>
+          ))}
+        </nav>
+      )}
+      {groups.map(({ id, kind, heading, photos }) => {
+        const featured = isValle && kind === "Architectural render" ? photos.slice(0, 6) : photos;
+        const remaining = photos.slice(featured.length);
         return (
-          <section key={kind} aria-label={heading}>
+          <section key={kind} id={id} aria-label={heading} className="scroll-mt-24">
             <h3 className="font-serif text-2xl text-ink">{heading}</h3>
-            <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
-              {photos.map((photo) => (
-                <li key={photo.id}>
-                  <button
-                    type="button"
-                    className="group h-full w-full border border-border bg-ivory text-left focus-visible:outline-2 focus-visible:outline-clay"
-                    aria-label={"Open photo, " + photo.caption}
-                    onClick={(event) => {
-                      opener.current = event.currentTarget;
-                      setIndex(collection.photos.indexOf(photo));
-                    }}
-                  >
-                    <img
-                      src={photo.small ?? photo.large}
-                      alt={photo.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/3] w-full bg-muted object-cover"
-                    />
-                    <span className="block p-3 text-xs leading-snug text-ink group-hover:text-teal sm:text-sm">
-                      {photo.caption}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {photoGrid(featured)}
+            {remaining.length > 0 && (
+              <details className="mt-4 border-b border-border pb-3">
+                <summary className="cursor-pointer py-2 text-sm text-ink">See {remaining.length} more renders</summary>
+                {photoGrid(remaining)}
+              </details>
+            )}
           </section>
         );
       })}
@@ -388,39 +404,6 @@ function Gallery({
         ))}
       </div>
 
-      {/* Thumbnails */}
-      {total > 1 && (
-        <div className="mt-10">
-          <p className="eyebrow text-clay mb-4">Thumbnails</p>
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
-            {images.map((img, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => open(idx)}
-                aria-label={`Open ${img.label}`}
-                title={img.label}
-                className="group relative aspect-square overflow-hidden bg-secondary opacity-80 hover:opacity-100 hover:ring-2 hover:ring-clay transition"
-              >
-                {img.src ? (
-                  <LazyImg
-                    src={img.src}
-                    alt={img.label}
-                    sizes="120px"
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[repeating-linear-gradient(45deg,#F2ECE0_0_8px,#EDE5D3_8px_16px)]">
-                    <span className="text-[0.5rem] uppercase tracking-[0.24em] text-ink/50 px-1 text-center">
-                      {img.label}
-                    </span>
-                  </div>
-                )}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Lightbox */}
       {lightbox !== null && images[lightbox] && (

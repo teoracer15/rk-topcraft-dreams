@@ -233,3 +233,53 @@
   .fg-cta:hover .fg-cta-arrow,
   .fg-cta:focus-visible .fg-cta-arrow { transform: none; }
 }
+
+/* Homepage brand entrance and project showcase */
+.rk-hero-shade {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgb(13 18 31 / 66%), rgb(13 18 31 / 32%) 66%),
+    linear-gradient(to bottom, rgb(13 18 31 / 52%), transparent 34%, rgb(13 18 31 / 64%));
+}
+
+.rk-project-viewport { perspective: 1300px; }
+.rk-project-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid transparent;
+  background: var(--color-teal-deep);
+  opacity: 0.63;
+}
+.rk-project-card[data-position="selected"] {
+  border-color: var(--color-clay);
+  box-shadow: 0 15px 25px -12px rgb(26 21 15 / 65%);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rk-hero-drift {
+    from { transform: scale(1.025); }
+    to { transform: scale(1.13) translate3d(-1.25%, 0, 0); }
+  }
+  @keyframes rk-hero-arrive {
+    from { opacity: 0.55; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes rk-project-focus {
+    from { opacity: 0.72; transform: scale(1.055); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .rk-hero-image { animation: rk-hero-drift 14s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+  .rk-hero-content { animation: rk-hero-arrive 780ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .rk-project-card {
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease, box-shadow 480ms ease, border-color 380ms ease;
+  }
+  .rk-project-card[data-position="selected"] .rk-project-photo {
+    animation: rk-project-focus 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .rk-project-card[data-position="before"] { transform: perspective(1050px) rotateY(12deg) translateY(9px) scale(0.93); }
+  .rk-project-card[data-position="after"] { transform: perspective(1050px) rotateY(-12deg) translateY(9px) scale(0.93); }
+}
