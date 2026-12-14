@@ -38,7 +38,7 @@ import lrPool from "@/assets/projects/la-roca/view-pool-villa-night.jpg.asset.js
 import lrTerrace from "@/assets/projects/la-roca/terrace-palms-view.jpg.asset.json";
 import lrMaster from "@/assets/projects/la-roca/master-bed-view-terrace.jpg.asset.json";
 import beforeReno from "@/assets/renovation/before-renovation.png.asset.json";
-import { getProjectCover, PROJECTS as CURRENT_PROJECTS } from "@/data/current-projects";
+import { CurrentProjectsCarousel } from "@/components/CurrentProjectsCarousel";
 import { FeaturedGallery } from "@/components/FeaturedGallery";
 
 export const Route = createFileRoute("/")({
@@ -48,16 +48,10 @@ export const Route = createFileRoute("/")({
 const PHONE = "699 757 950";
 const WA_LINK = "https://wa.me/34699757950?text=Hello%20RK%20Topcraft%2C%20I%27d%20like%20to%20discuss%20a%20project.";
 
-type NavItem = { id: string; label: string; to?: string };
-const NAV: NavItem[] = [
-  { id: "top", label: "Home" },
+const NAV = [
+  { id: "current-projects", label: "Projects" },
   { id: "services", label: "Services" },
   { id: "process", label: "Process" },
-  { id: "projects", label: "Gallery" },
-  { id: "current-projects", label: "Current Projects", to: "/projects" },
-  { id: "ronda", label: "Ronda" },
-  { id: "voices", label: "Voices" },
-  { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -109,11 +103,10 @@ function Home() {
       <Header lang={lang} setLang={setLang} />
       <main>
         <Hero lang={lang} />
-        <Marquee />
+        <CurrentProjectsTeaser />
         <Services />
         <WhyStats />
         <Process />
-        <CurrentProjectsTeaser />
         <Projects />
         <RondaTeaser />
         <BeforeAfter />
@@ -213,28 +206,17 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
           <span className="text-[0.58rem] tracking-[0.36em] uppercase mt-1 opacity-80">Construction · Est. Costa del Sol</span>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-8 text-[0.68rem] uppercase tracking-[0.24em]">
-          {NAV.filter((n) => n.id !== "top").map((n) => {
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-9 text-[0.68rem] uppercase tracking-[0.24em]">
+          {NAV.map((n) => {
             const isActive = active === n.id;
             const base = solid ? "text-ink/70 hover:text-ink" : "text-ivory/85 hover:text-ivory";
             const activeCls = solid ? "text-clay" : "text-clay-soft";
-            if (n.to) {
-              return (
-                <Link
-                  key={n.id}
-                  to={n.to}
-                  className={`relative py-2 transition ${base}`}
-                >
-                  {n.label}
-                </Link>
-              );
-            }
             return (
               <a
                 key={n.id}
                 href={`#${n.id}`}
                 onClick={(e) => handleClick(e, n.id)}
-                className={`relative py-2 transition ${isActive ? activeCls : base}`}
+                className={`group relative py-2 transition ${isActive ? activeCls : base}`}
               >
                 {n.label}
                 <span className={`absolute left-0 -bottom-0.5 h-px bg-clay transition-all duration-500 ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
@@ -248,7 +230,7 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
           <a
             href={WA_LINK}
             target="_blank" rel="noreferrer"
-            className={`hidden md:inline-flex items-center gap-2 border px-4 py-2 text-[0.68rem] uppercase tracking-[0.22em] transition ${
+            className={`hidden shrink-0 whitespace-nowrap md:inline-flex items-center gap-2 border px-4 py-2 text-[0.68rem] uppercase tracking-[0.16em] transition ${
               solid
                 ? "border-ink/30 text-ink hover:bg-clay hover:border-clay hover:text-ivory"
                 : "border-ivory/40 text-ivory hover:bg-clay hover:border-clay"
@@ -258,6 +240,8 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
           </a>
           <button
             aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
             className={`lg:hidden inline-flex h-10 w-10 items-center justify-center transition-colors ${solid ? "text-ink" : "text-ivory"}`}
           >
@@ -267,22 +251,9 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
       </div>
 
       {/* Mobile drawer */}
-      <div className={`lg:hidden overflow-hidden bg-ivory border-t border-border transition-[max-height,opacity] duration-300 ${open ? "max-h-[640px] opacity-100" : "max-h-0 opacity-0"}`}>
+      <div id="mobile-menu" inert={!open} className={`lg:hidden overflow-hidden bg-ivory border-t border-border transition-[max-height,opacity] duration-300 ${open ? "max-h-[640px] opacity-100" : "max-h-0 opacity-0"}`}>
         <nav className="flex flex-col divide-y divide-border px-6 py-2">
-          {NAV.filter((n) => n.id !== "top").map((n) => {
-            if (n.to) {
-              return (
-                <Link
-                  key={n.id}
-                  to={n.to}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between py-4 text-sm uppercase tracking-[0.22em] text-ink"
-                >
-                  {n.label}
-                  <ArrowUpRight className="h-4 w-4 opacity-40" />
-                </Link>
-              );
-            }
+          {NAV.map((n) => {
             return (
               <a
                 key={n.id}
@@ -338,19 +309,13 @@ function Hero({ lang }: { lang: Lang }) {
         <img
           src={heroVilla.url}
           alt="Luxury villa on the Costa del Sol built by RK Topcraft"
-          className="h-full w-full object-cover opacity-85 animate-kenburns"
+          fetchPriority="high"
+          className="h-full w-full object-cover object-[62%_center] sm:object-center"
         />
       </div>
-      {/* Palm-shadow SVG overlay */}
-      <div className="pointer-events-none absolute inset-0 animate-palm mix-blend-multiply">
-        <svg viewBox="0 0 800 800" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
-          <g fill="#0D121F" opacity="0.65">
-            <path d="M400 100 C 420 250, 500 380, 640 460 C 480 400, 420 480, 400 700 C 380 480, 320 400, 160 460 C 300 380, 380 250, 400 100 Z" />
-          </g>
-        </svg>
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-teal-deep/70 via-teal-deep/25 to-teal-deep/90" />
+      <div className="absolute inset-0 bg-gradient-to-r from-teal-deep/85 via-teal-deep/45 to-teal-deep/15" />
 
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-teal-deep/85 to-transparent" />
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-6 pb-24 pt-40 md:px-10 md:pb-32">
         <div className="max-w-3xl text-ivory reveal">
           <p className="eyebrow text-clay-soft">{c.heroEyebrow}</p>
@@ -380,11 +345,6 @@ function Hero({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      {/* scroll cue */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-ivory/60 text-[0.6rem] tracking-[0.3em] uppercase">
-        <span>Scroll</span>
-        <span className="h-8 w-px bg-ivory/40 animate-pulse" />
-      </div>
     </section>
   );
 }
@@ -399,23 +359,6 @@ function HeroStat({ n, label, small }: { n: string; label: string; small?: boole
 }
 
 /* ---------- Marquee strip ---------- */
-
-function Marquee() {
-  const items = ["Sotogrande", "Marbella", "Estepona", "Mijas", "Benalmádena", "Licensed & Insured", "13+ Years on the Coast", "English · Spanish · German · Russian"];
-  const doubled = [...items, ...items, ...items, ...items];
-  return (
-    <div className="border-y border-border/60 bg-sand overflow-hidden">
-      <div className="flex whitespace-nowrap animate-marquee py-4">
-        {doubled.map((t, i) => (
-          <span key={i} className="mx-8 inline-flex items-center gap-8 text-[0.7rem] uppercase tracking-[0.32em] text-ink/70">
-            {t}
-            <span className="h-1 w-1 rounded-full bg-clay" />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /* ---------- Services (expanding panels) ---------- */
 
@@ -560,7 +503,7 @@ function WhyStats() {
   );
 }
 
-/* ---------- Process — horizontal timeline ---------- */
+/* ---------- Process ---------- */
 
 const phases = [
   { n: "01", title: "Initial Analysis", desc: "Objectives, needs, budget and plot constraints defined together with the client." },
@@ -572,81 +515,25 @@ const phases = [
 ];
 
 function Process() {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const onScroll = () => {
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const total = rect.height - vh;
-      const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
-      setProgress(total > 0 ? scrolled / total : 0);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <section id="process" className="bg-teal grain text-ivory scroll-mt-24">
-      <div className="mx-auto max-w-7xl px-6 pt-24 md:px-10 md:pt-32">
-        <div className="max-w-3xl reveal">
-          <p className="eyebrow text-clay-soft">The Process</p>
-          <h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl text-ivory">
-            Six phases, one <em className="text-clay-soft">continuous</em> team.
-          </h2>
-          <p className="mt-6 text-base leading-relaxed text-ivory/75">
-            From the first plot analysis to aftercare, every phase is coordinated in-house. One point of contact, a single plan, transparent reporting.
-          </p>
-        </div>
-      </div>
-
-      {/* Desktop horizontal scroll-driven */}
-      <div ref={trackRef} className="relative hidden lg:block h-[260vh] mt-16">
-        <div className="sticky top-0 h-screen overflow-hidden flex items-center">
-          <div className="relative w-full">
-            <div className="mx-auto max-w-7xl px-10">
-              <div className="relative h-1 bg-ivory/15 mb-14">
-                <div className="absolute inset-y-0 left-0 bg-clay transition-[width] duration-100" style={{ width: `${progress * 100}%` }} />
+    <section id="process" className="scroll-mt-24 bg-teal text-ivory">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
+        <p className="eyebrow text-clay-soft">The Process</p>
+        <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
+          Six phases, one <em className="text-clay-soft">continuous</em> team.
+        </h2>
+        <ol className="mt-9 grid gap-px border border-ivory/15 bg-ivory/15 sm:grid-cols-2 lg:grid-cols-3">
+          {phases.map((phase) => (
+            <li key={phase.n} className="flex items-start gap-4 bg-teal p-5 md:p-6">
+              <span className="font-serif text-2xl leading-none text-clay-soft">{phase.n}</span>
+              <div>
+                <h3 className="font-serif text-xl leading-tight">{phase.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ivory/80">{phase.desc}</p>
               </div>
-            </div>
-            <div
-              className="flex gap-8 pl-10 will-change-transform"
-              style={{ transform: `translateX(calc(${-progress * 70}%))` }}
-            >
-              {phases.map((p, i) => {
-                const isActive = progress * phases.length >= i && progress * phases.length < i + 1.2;
-                return (
-                  <div key={p.n} className={`min-w-[420px] max-w-[420px] p-8 border border-ivory/15 bg-teal-deep/60 transition-all duration-500 ${isActive ? "border-clay/70 -translate-y-2" : ""}`}>
-                    <div className={`font-serif text-7xl leading-none transition-colors ${isActive ? "text-clay-soft" : "text-ivory/40"}`}>{p.n}</div>
-                    <h3 className="mt-6 font-serif text-3xl text-ivory">{p.title}</h3>
-                    <p className="mt-4 text-sm leading-relaxed text-ivory/70">{p.desc}</p>
-                  </div>
-                );
-              })}
-              <div className="min-w-[10vw]" />
-            </div>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ol>
       </div>
-
-      {/* Mobile / tablet vertical stepper */}
-      <ol className="lg:hidden mx-auto max-w-3xl px-6 md:px-10 py-16">
-        {phases.map((p, i) => (
-          <li key={p.n} className="relative flex gap-6 pb-10 reveal">
-            {i < phases.length - 1 && <span className="absolute left-[13px] top-8 bottom-0 w-px bg-ivory/20" />}
-            <span className="relative z-10 mt-1 h-7 w-7 flex items-center justify-center rounded-full bg-clay text-ivory text-xs font-medium flex-none">{p.n}</span>
-            <div>
-              <h3 className="font-serif text-2xl text-ivory leading-tight">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ivory/75">{p.desc}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <div className="h-24" />
     </section>
   );
 }
@@ -655,72 +542,28 @@ function Process() {
 
 function CurrentProjectsTeaser() {
   return (
-    <section id="current-projects" className="bg-background py-24 md:py-32 scroll-mt-24">
+    <section id="current-projects" className="scroll-mt-24 bg-background py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between reveal">
+        <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
             <p className="eyebrow text-clay">Current Projects</p>
-            <h2 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">
+            <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">
               Work across <em>the coast.</em>
             </h2>
-            <p className="mt-6 max-w-xl font-serif-alt text-lg text-ink/70">
-              Explore villa construction, site progress and apartment renovation
-              along the Costa del Sol.
-            </p>
           </div>
-          <Link
-            to="/projects"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-ink border-b border-ink pb-1 hover:text-clay hover:border-clay transition self-start"
-          >
-            View all current projects <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <Link to="/projects" className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay">
+              All current projects <ArrowUpRight aria-hidden="true" className="size-4" />
+            </Link>
+            <a href="#projects" className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay">
+              Photo gallery <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
+            <a href="#ronda" className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay">
+              Ronda preview <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
+          </div>
         </div>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 reveal">
-          {CURRENT_PROJECTS.map((project) => {
-            const cover = getProjectCover(project);
-            return (
-              <Link
-                key={project.slug}
-                to="/projects/$slug"
-                params={{ slug: project.slug }}
-                className="group relative block overflow-hidden bg-muted"
-              >
-                {cover?.src && (
-                  <img
-                    src={cover.src}
-                    alt={cover.alt ?? project.name}
-                    loading="lazy"
-                    className="block h-72 w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-teal-deep/95 via-teal-deep/30 to-transparent" />
-                <div className="absolute inset-x-5 top-5 flex flex-wrap gap-2">
-                  {project.status && (
-                    <span className="bg-clay px-3 py-1.5 text-xs text-teal-deep">{project.status}</span>
-                  )}
-                  {cover?.kind && (!project.status || cover.kind === "Architectural render") && (
-                    <span className="bg-teal-deep px-3 py-1.5 text-xs text-ivory">{cover.kind}</span>
-                  )}
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                  <p className="text-[0.62rem] uppercase tracking-[0.28em] text-clay-soft">
-                    {project.location ?? project.type}
-                  </p>
-                  <h3 className="mt-2 font-serif text-3xl text-ivory md:text-4xl">
-                    {project.name}
-                  </h3>
-                  <p className="mt-3 max-w-md font-serif-alt text-sm text-ivory/90">
-                    {project.summary}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.24em] text-ivory border-b border-ivory/60 pb-1 group-hover:text-clay-soft group-hover:border-clay-soft transition">
-                    View project <ArrowUpRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        <CurrentProjectsCarousel />
       </div>
     </section>
   );

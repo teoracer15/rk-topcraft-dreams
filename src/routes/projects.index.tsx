@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { CurrentProjectsCarousel } from "@/components/CurrentProjectsCarousel";
 import { PROJECTS } from "@/data/current-projects";
 import { CurrentProjectCard } from "@/components/CurrentProjectCard";
 import headerBg from "@/assets/projects/la-roca/view-villa-day.jpg.asset.json";
@@ -35,7 +36,9 @@ function CurrentProjectsPage() {
       <PageHeader />
       <main>
         <section className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-20">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <CurrentProjectsCarousel />
+          <h2 className="mt-14 font-serif text-3xl text-ink">Project index</h2>
+          <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.map((project) => (
               <CurrentProjectCard key={project.slug} project={project} />
             ))}
@@ -60,7 +63,7 @@ function PageHeader() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-teal-deep/70 via-teal-deep/60 to-teal-deep/90" />
       <div className="absolute inset-0 opacity-[0.10] bg-[radial-gradient(circle_at_20%_20%,#C5A059_0,transparent_50%),radial-gradient(circle_at_80%_80%,#C5A059_0,transparent_45%)]" />
-      <div className="relative mx-auto max-w-7xl px-6 pt-40 pb-24 md:px-10 md:pt-48 md:pb-32">
+      <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-14 md:px-10 md:pt-28 md:pb-20">
         <Link
           to="/"
           className="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.28em] text-ivory/80 hover:text-clay-soft transition"

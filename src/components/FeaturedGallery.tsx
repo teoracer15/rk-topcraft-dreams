@@ -91,7 +91,7 @@ export function FeaturedGallery() {
   );
 }
 
-function ProjectViewer({
+export function ProjectViewer({
   project,
   index,
   onIndex,

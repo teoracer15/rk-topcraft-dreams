@@ -1,5 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ProjectViewer } from "@/components/FeaturedGallery";
+import { FEATURED_PROJECTS, type FeaturedProject } from "@/data/featured-gallery";
 import { ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, MapPin, X } from "lucide-react";
 import { getProjectBySlug, PROJECTS, type GalleryImage } from "@/data/current-projects";
 import { PlaceholderImage, StatusBadge } from "@/components/CurrentProjectCard";
@@ -56,6 +58,7 @@ function ProjectNotFound() {
 
 function ProjectDetail() {
   const { project } = Route.useLoaderData();
+  const collection = FEATURED_PROJECTS.find(({ slug }) => slug === project.slug);
   const facts = Object.entries({
     Location: project.facts.location,
     "Plot size": project.facts.plotSize,
@@ -88,6 +91,7 @@ function ProjectDetail() {
         <h1 className="mt-6 font-serif text-5xl md:text-7xl leading-[1.02] text-ink max-w-4xl">
           {project.name}
         </h1>
+        <p className="mt-4 max-w-2xl font-serif-alt text-xl leading-relaxed text-ink/80">{project.summary}</p>
         {project.location && (
           <p className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">
           <MapPin className="h-4 w-4" />
@@ -99,16 +103,11 @@ function ProjectDetail() {
         </p>
       </section>
 
-      {/* Gallery */}
-      <section className="mx-auto max-w-7xl px-6 md:px-10">
-        <Gallery images={project.gallery} />
-      </section>
-
       {/* Body */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
+      <section className="mx-auto max-w-7xl px-6 pb-12 pt-4 md:px-10 md:pb-16">
         <div className="grid gap-16 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="eyebrow text-clay">About this project</p>
+            <h2 className="font-serif text-3xl text-ink">Project scope</h2>
             <div className="mt-6 space-y-6 font-serif-alt text-xl leading-relaxed text-ink/85">
               <p>{project.description}</p>
               {project.longDescription && <p>{project.longDescription}</p>}
@@ -127,6 +126,19 @@ function ProjectDetail() {
           )}
         </div>
       </section>
+
+      {collection && (
+        <section className="mx-auto max-w-7xl px-6 pb-16 md:px-10 md:pb-24">
+          <h2 className="mb-8 border-t border-border pt-10 font-serif text-4xl">Project photographs</h2>
+          <CaseStudyPhotos collection={collection} />
+          {project.status && (
+            <details className="mt-10 border-y border-border py-5">
+              <summary className="cursor-pointer font-serif text-xl">Additional project images</summary>
+              <div className="mt-6"><Gallery images={project.gallery} /></div>
+            </details>
+          )}
+        </section>
+      )}
 
       {/* CTA */}
       <section className="border-t border-border/70 bg-teal-deep text-ivory">
@@ -229,6 +241,64 @@ function LazyImg({
         loaded ? "opacity-100 blur-0" : "opacity-0 blur-md scale-[1.02]"
       }`}
     />
+  );
+}
+
+const photoGroups = [
+  ["Site photograph", "Site photography"],
+  ["Construction progress", "Construction progress"],
+  ["Architectural render", "Architectural renders"],
+] as const;
+
+function CaseStudyPhotos({ collection }: { collection: FeaturedProject }) {
+  const [index, setIndex] = useState<number | null>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+
+  return (
+    <div className="space-y-10">
+      {photoGroups.map(([kind, heading]) => {
+        const photos = collection.photos.filter((photo) => photo.kind === kind);
+        if (!photos.length) return null;
+        return (
+          <section key={kind} aria-label={heading}>
+            <h3 className="font-serif text-2xl text-ink">{heading}</h3>
+            <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+              {photos.map((photo) => (
+                <li key={photo.id}>
+                  <button
+                    type="button"
+                    className="group h-full w-full border border-border bg-ivory text-left focus-visible:outline-2 focus-visible:outline-clay"
+                    aria-label={"Open photo, " + photo.caption}
+                    onClick={(event) => {
+                      opener.current = event.currentTarget;
+                      setIndex(collection.photos.indexOf(photo));
+                    }}
+                  >
+                    <img
+                      src={photo.small ?? photo.large}
+                      alt={photo.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/3] w-full bg-muted object-cover"
+                    />
+                    <span className="block p-3 text-xs leading-snug text-ink group-hover:text-teal sm:text-sm">
+                      {photo.caption}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      <ProjectViewer
+        project={index === null ? undefined : collection}
+        index={index ?? 0}
+        onIndex={setIndex}
+        onClose={() => setIndex(null)}
+        onRestoreFocus={() => opener.current?.focus({ preventScroll: true })}
+      />
+    </div>
   );
 }
 
