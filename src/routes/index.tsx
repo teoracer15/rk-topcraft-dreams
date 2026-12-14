@@ -41,6 +41,7 @@ import lrMaster from "@/assets/projects/la-roca/master-bed-view-terrace.jpg.asse
 import beforeReno from "@/assets/renovation/before-renovation.png.asset.json";
 import costaMap from "@/assets/map/costa-del-sol-map.jpg.asset.json";
 import { PROJECTS as CURRENT_PROJECTS } from "@/data/current-projects";
+import { FeaturedGallery } from "@/components/FeaturedGallery";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -762,6 +763,7 @@ function Projects() {
   const [cat, setCat] = useState<ProjectCat>("All");
   const filtered = useMemo(() => cat === "All" ? projects : projects.filter((p) => p.cat === cat), [cat]);
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const [archiveOpen, setArchiveOpen] = useState(false);
 
   useEffect(() => {
     if (lightbox === null) return;
@@ -785,16 +787,40 @@ function Projects() {
               Homes across the <em>Costa del Sol.</em>
             </h2>
           </div>
-          <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("contact"); }} className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-ink border-b border-ink pb-1 hover:text-clay hover:border-clay transition self-start">
-            Discuss your project <ArrowUpRight className="h-3.5 w-3.5" />
+          <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo("contact"); }} className="fg-cta inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-ink border-b border-ink pb-1 hover:text-clay hover:border-clay transition self-start">
+            Discuss your project <ArrowUpRight className="fg-cta-arrow h-3.5 w-3.5" />
           </a>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-2 reveal">
+        <FeaturedGallery />
+
+        <div className="mt-16 border-t border-border pt-8">
+          <button
+            type="button"
+            aria-expanded={archiveOpen}
+            aria-controls="work-archive"
+            onClick={() => setArchiveOpen((o) => !o)}
+            className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 text-left"
+          >
+            <span className="min-w-0">
+              <span className="block font-serif text-2xl text-ink md:text-3xl">Browse more work</span>
+              <span className="mt-1 block text-[0.68rem] uppercase tracking-[0.24em] text-ink/60">
+                {projects.length} more photos · villas, renovations, pools &amp; outdoor
+              </span>
+            </span>
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-ink/25 text-ink">
+              {archiveOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+            </span>
+          </button>
+        </div>
+
+        <div id="work-archive" hidden={!archiveOpen}>
+        <div className="mt-8 flex flex-wrap gap-2">
           {cats.map((c) => (
             <button
               key={c}
               onClick={() => setCat(c)}
+              aria-pressed={cat === c}
               className={`px-4 py-2 text-[0.68rem] uppercase tracking-[0.24em] border transition ${cat === c ? "bg-teal border-teal text-ivory" : "border-ink/25 text-ink/70 hover:border-clay hover:text-clay"}`}
             >
               {c}
@@ -817,6 +843,7 @@ function Projects() {
               </figcaption>
             </figure>
           ))}
+        </div>
         </div>
       </div>
 
