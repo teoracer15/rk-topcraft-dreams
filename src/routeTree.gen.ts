@@ -10,10 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}.index'
+import { Route as ApiPublicLeadAlertRouteImport } from './routes/api/public/lead-alert'
+import { Route as Char123LangChar125LegalDocumentRouteImport } from './routes/{-$lang}.legal.$document'
 import { Route as Char123LangChar125ProjectsIndexRouteImport } from './routes/{-$lang}.projects.index'
 import { Route as Char123LangChar125ProjectsSlugRouteImport } from './routes/{-$lang}.projects.$slug'
-import { Route as Char123LangChar125LegalDocumentRouteImport } from './routes/{-$lang}.legal.$document'
-import { Route as ApiPublicLeadAlertRouteImport } from './routes/api/public/lead-alert'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
@@ -21,6 +21,17 @@ const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   path: '/{-$lang}/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLeadAlertRoute = ApiPublicLeadAlertRouteImport.update({
+  id: '/api/public/lead-alert',
+  path: '/api/public/lead-alert',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char123LangChar125LegalDocumentRoute =
+  Char123LangChar125LegalDocumentRouteImport.update({
+    id: '/{-$lang}/legal/$document',
+    path: '/{-$lang}/legal/$document',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const Char123LangChar125ProjectsIndexRoute =
   Char123LangChar125ProjectsIndexRouteImport.update({
     id: '/{-$lang}/projects/',
@@ -33,17 +44,6 @@ const Char123LangChar125ProjectsSlugRoute =
     path: '/{-$lang}/projects/$slug',
     getParentRoute: () => rootRouteImport,
   } as any)
-const Char123LangChar125LegalDocumentRoute =
-  Char123LangChar125LegalDocumentRouteImport.update({
-    id: '/{-$lang}/legal/$document',
-    path: '/{-$lang}/legal/$document',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicLeadAlertRoute = ApiPublicLeadAlertRouteImport.update({
-  id: '/api/public/lead-alert',
-  path: '/api/public/lead-alert',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -121,6 +121,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/lead-alert': {
+      id: '/api/public/lead-alert'
+      path: '/api/public/lead-alert'
+      fullPath: '/api/public/lead-alert'
+      preLoaderRoute: typeof ApiPublicLeadAlertRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/legal/$document': {
+      id: '/{-$lang}/legal/$document'
+      path: '/{-$lang}/legal/$document'
+      fullPath: '/{-$lang}/legal/$document'
+      preLoaderRoute: typeof Char123LangChar125LegalDocumentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/{-$lang}/projects/': {
       id: '/{-$lang}/projects/'
       path: '/{-$lang}/projects'
@@ -133,20 +147,6 @@ declare module '@tanstack/react-router' {
       path: '/{-$lang}/projects/$slug'
       fullPath: '/{-$lang}/projects/$slug'
       preLoaderRoute: typeof Char123LangChar125ProjectsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/{-$lang}/legal/$document': {
-      id: '/{-$lang}/legal/$document'
-      path: '/{-$lang}/legal/$document'
-      fullPath: '/{-$lang}/legal/$document'
-      preLoaderRoute: typeof Char123LangChar125LegalDocumentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/lead-alert': {
-      id: '/api/public/lead-alert'
-      path: '/api/public/lead-alert'
-      fullPath: '/api/public/lead-alert'
-      preLoaderRoute: typeof ApiPublicLeadAlertRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/transactional/preview': {
