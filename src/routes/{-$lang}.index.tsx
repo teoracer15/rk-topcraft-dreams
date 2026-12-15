@@ -1,6 +1,8 @@
+import { localePrefix } from "@/lib/locales";
+import { pageHead, requireLanguage } from "@/lib/seo";
 import { LanguageMenu } from "@/components/Language";
 import { useLanguage, type Lang } from "@/lib/language";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -37,7 +39,9 @@ import { CurrentProjectsCarousel } from "@/components/CurrentProjectsCarousel";
 import { FEATURED_PROJECTS } from "@/data/featured-gallery";
 import { FeaturedGallery } from "@/components/FeaturedGallery";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/{-$lang}/")({
+  beforeLoad: ({ params }) => requireLanguage({ params }),
+  head: ({ params }) => pageHead(params.lang, "home"),
   component: Home,
 });
 
@@ -74,11 +78,11 @@ const COPY = {
 /* ---------- Root ---------- */
 
 function Home() {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, t } = useLanguage();
   useReveal();
   return (
     <div className="min-h-screen bg-background text-ink selection:bg-clay selection:text-ivory">
-      <Header lang={lang} setLang={setLang} />
+      <Header lang={lang} />
       <main>
         <Hero lang={lang} />
         <Services />
@@ -176,7 +180,7 @@ function scrollTo(id: string) {
   history.replaceState(history.state, "", `#${id}`);
 }
 
-function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+function Header({ lang }: { lang: Lang }) {
   const { t } = useLanguage();
   const { active, scrolled } = useScrollSpy();
   const [open, setOpen] = useState(false);
@@ -227,7 +231,7 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
         </nav>
 
         <div className="flex items-center gap-4">
-          <LangSwitcher lang={lang} setLang={setLang} solid={solid} />
+          <LangSwitcher lang={lang} solid={solid} />
           <a
             href={whatsappLink(t("Hello RK Topcraft, I’d like to discuss a project."))}
             target="_blank"
@@ -290,16 +294,10 @@ function Header({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   );
 }
 
-function LangSwitcher({
-  lang,
-  setLang,
-  solid,
-}: {
-  lang: Lang;
-  setLang: (l: Lang) => void;
-  solid: boolean;
-}) {
+function LangSwitcher({ lang, solid }: { lang: Lang; solid: boolean }) {
   const { t } = useLanguage();
+  // Browsers don't send the section fragment to the server.
+  const hydrated = useHydrated();
   const langs: { id: Lang; label: string; flag: string }[] = [
     { id: "en", label: "EN", flag: "🇬🇧" },
     { id: "es", label: "ES", flag: "🇪🇸" },
@@ -311,16 +309,22 @@ function LangSwitcher({
       className={`hidden md:flex items-center gap-1 text-[0.65rem] tracking-[0.2em] ${solid ? "text-ink/70" : "text-ivory/80"}`}
     >
       {langs.map((l, i) => (
-        <button
+        <Link
           key={l.id}
-          onClick={() => setLang(l.id)}
-          aria-pressed={lang === l.id}
+          to="/{-$lang}"
+          params={{ lang: localePrefix(l.id) }}
+          hrefLang={l.id}
+          search
+          hash={hydrated ? true : undefined}
+          resetScroll={false}
+          hashScrollIntoView={false}
+          aria-current={lang === l.id ? "page" : undefined}
           className={`px-1.5 py-1 transition ${lang === l.id ? "text-clay" : "hover:text-clay"}`}
           aria-label={t("Language") + " " + l.label}
         >
           {l.label}
           {i < langs.length - 1 && <span className="ml-1 opacity-40">/</span>}
-        </button>
+        </Link>
       ))}
     </div>
   );
@@ -752,7 +756,7 @@ function Process() {
 /* ---------- Current Projects — teaser linking to /projects ---------- */
 
 function CurrentProjectsTeaser() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   return (
     <section id="current-projects" className="scroll-mt-24 bg-background py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
@@ -765,7 +769,8 @@ function CurrentProjectsTeaser() {
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <Link
-              to="/projects"
+              to="/{-$lang}/projects"
+              params={{ lang: locale }}
               className="inline-flex min-h-10 items-center gap-1 border-b border-ink/35 hover:border-clay"
             >
               {t("All current projects")} <ArrowUpRight aria-hidden="true" className="size-4" />

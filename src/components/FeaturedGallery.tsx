@@ -34,7 +34,7 @@ const selections = [
 const allPhotos = FEATURED_PROJECTS.flatMap((project) => project.photos);
 
 export function FeaturedGallery() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [category, select] = useState(0);
   const [index, setIndex] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -76,8 +76,8 @@ export function FeaturedGallery() {
                 />
               </button>
               <Link
-                to="/projects/$slug"
-                params={{ slug: project.slug }}
+                to="/{-$lang}/projects/$slug"
+                params={{ lang: locale, slug: project.slug }}
                 className="mt-3 flex items-center justify-between gap-3 hover:text-clay"
               >
                 <span>

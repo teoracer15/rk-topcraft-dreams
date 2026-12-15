@@ -1,26 +1,30 @@
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useLocation, useNavigate, useParams } from "@tanstack/react-router";
 import { Language, languages, useLanguage, type Lang } from "@/lib/language";
+import { localeFromPath, localePrefix } from "@/lib/locales";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, change] = useState<Lang>("en");
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("rk-language");
-      const preferred = languages.find((code) => code === saved);
-      if (preferred) change(preferred);
-    } catch {
-      /* Storage is optional in embedded previews. */
-    }
-  }, []);
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const { slug } = useParams({ strict: false });
+  const navigate = useNavigate();
+  const lang = localeFromPath(pathname);
   function setLang(next: Lang) {
-    change(next);
-    try {
-      localStorage.setItem("rk-language", next);
-    } catch {
-      /* Use session state. */
+    if (lang === next) return;
+    const params = { lang: localePrefix(next) };
+    const keep = {
+      search: true,
+      hash: true,
+      resetScroll: false,
+      hashScrollIntoView: false,
+    } as const;
+    if (slug) {
+      void navigate({ ...keep, to: "/{-$lang}/projects/$slug", params: { ...params, slug } });
+    } else {
+      void navigate({
+        ...keep,
+        to: /\/projects\/?$/.test(pathname) ? "/{-$lang}/projects" : "/{-$lang}",
+        params,
+      });
     }
   }
   return <Language.Provider value={{ lang, setLang }}>{children}</Language.Provider>;

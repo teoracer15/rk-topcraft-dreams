@@ -1,3 +1,4 @@
+import { pageHead, requireLanguage } from "@/lib/seo";
 import { LanguageMenu } from "@/components/Language";
 import { useLanguage } from "@/lib/language";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -9,24 +10,9 @@ import headerBg from "@/assets/projects/la-roca/view-villa-day.jpg.asset.json";
 
 import { whatsappLink } from "@/lib/site-contact";
 
-export const Route = createFileRoute("/projects/")({
-  head: () => ({
-    meta: [
-      { title: "Current Projects — RK Topcraft, Costa del Sol" },
-      {
-        name: "description",
-        content:
-          "Explore RK Topcraft villa construction, site progress and renovation projects along the Costa del Sol.",
-      },
-      { property: "og:title", content: "Current Projects — RK Topcraft" },
-      {
-        property: "og:description",
-        content:
-          "A look at villa construction, foundations and renovation across the Costa del Sol.",
-      },
-      { property: "og:type", content: "website" },
-    ],
-  }),
+export const Route = createFileRoute("/{-$lang}/projects/")({
+  beforeLoad: ({ params }) => requireLanguage({ params }),
+  head: ({ params }) => pageHead(params.lang, "projects"),
   component: CurrentProjectsPage,
 });
 
@@ -53,7 +39,7 @@ function CurrentProjectsPage() {
 }
 
 function PageHeader() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   return (
     <section className="relative overflow-hidden bg-teal-deep text-ivory">
       <img
@@ -67,7 +53,8 @@ function PageHeader() {
       <div className="absolute inset-0 opacity-[0.10] bg-[radial-gradient(circle_at_20%_20%,#C5A059_0,transparent_50%),radial-gradient(circle_at_80%_80%,#C5A059_0,transparent_45%)]" />
       <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-14 md:px-10 md:pt-28 md:pb-20">
         <Link
-          to="/"
+          to="/{-$lang}"
+          params={{ lang: locale }}
           className="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.28em] text-ivory/80 hover:text-clay-soft transition"
         >
           ← RK Topcraft
@@ -88,7 +75,7 @@ function PageHeader() {
 }
 
 function ClosingCTA() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   return (
     <section className="border-t border-border/70 bg-secondary/40">
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20 text-center">
@@ -110,7 +97,8 @@ function ClosingCTA() {
             {t("WhatsApp us")}
           </a>
           <Link
-            to="/"
+            to="/{-$lang}"
+            params={{ lang: locale }}
             hash="contact"
             className="group inline-flex items-center gap-3 border border-ink/30 px-7 py-4 text-xs font-medium uppercase tracking-[0.24em] text-ink hover:bg-ink hover:text-ivory transition"
           >

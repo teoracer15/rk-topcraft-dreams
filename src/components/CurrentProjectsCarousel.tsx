@@ -18,7 +18,7 @@ function reduceMotion() {
 }
 
 export function CurrentProjectsCarousel() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [viewport, api] = useEmblaCarousel({
     align: "center",
     loop: true,
@@ -101,8 +101,8 @@ export function CurrentProjectsCarousel() {
               >
                 <Link
                   viewTransition
-                  to="/projects/$slug"
-                  params={{ slug: project.slug }}
+                  to="/{-$lang}/projects/$slug"
+                  params={{ lang: locale, slug: project.slug }}
                   aria-label={t("View project") + " · " + t(project.name)}
                   ref={(link) => {
                     pictureLinks.current[i] = link;
@@ -153,8 +153,8 @@ export function CurrentProjectsCarousel() {
           <p className="mt-1 text-sm text-ink">{t(current.summary)}</p>
           <Link
             viewTransition
-            to="/projects/$slug"
-            params={{ slug: current.slug }}
+            to="/{-$lang}/projects/$slug"
+            params={{ lang: locale, slug: current.slug }}
             aria-label={t("View project") + ", " + t(current.name)}
             className="mt-2 inline-flex min-h-10 items-center gap-1 border-b border-ink/35 text-sm text-ink hover:border-clay hover:text-teal"
           >

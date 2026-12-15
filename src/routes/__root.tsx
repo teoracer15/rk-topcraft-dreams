@@ -1,3 +1,4 @@
+import { localeFromPath } from "@/lib/locales";
 import { LanguageProvider } from "@/components/Language";
 import { useLanguage } from "@/lib/language";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -6,6 +7,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -26,7 +28,8 @@ function NotFoundComponent() {
         </p>
         <div className="mt-8">
           <Link
-            to="/"
+            to="/{-$lang}"
+            params={{ lang: undefined }}
             className="inline-flex items-center justify-center border border-ink bg-ink px-6 py-3 text-xs font-medium tracking-[0.2em] uppercase text-primary-foreground transition hover:bg-transparent hover:text-ink"
           >
             {t("Return home")}
@@ -79,21 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RK Topcraft — Luxury Villa Construction & Renovation, Costa del Sol" },
-      {
-        name: "description",
-        content:
-          "Refined construction, renovation and project management for international homeowners across Marbella, Estepona, Mijas and Benalmádena.",
-      },
       { name: "author", content: "RK Topcraft Construction" },
-      { property: "og:title", content: "RK Topcraft — Costa del Sol Construction & Renovation" },
-      {
-        property: "og:description",
-        content:
-          "Luxury villa construction, renovations and outdoor living on the Costa del Sol. 13+ years on the coast. English · Spanish · German · Russian.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -113,8 +102,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useLocation({ select: (location) => localeFromPath(location.pathname) });
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>

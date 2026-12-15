@@ -1,3 +1,5 @@
+import { localizedPath } from "@/lib/locales";
+import { pageHead, requireLanguage, missingPage } from "@/lib/seo";
 import { LanguageMenu } from "@/components/Language";
 import { useLanguage } from "@/lib/language";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -25,45 +27,29 @@ import { StatusBadge } from "@/components/CurrentProjectCard";
 import { PhotoDate, ProjectFeatures } from "@/components/ProjectFeatures";
 import { whatsappLink, isForSale } from "@/lib/site-contact";
 
-export const Route = createFileRoute("/projects/$slug")({
+export const Route = createFileRoute("/{-$lang}/projects/$slug")({
   loader: ({ params }) => {
+    requireLanguage({ params });
     const project = getProjectBySlug(params.slug);
     if (!project) throw notFound();
     return { project };
   },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [
-          { title: "Project not found — RK Topcraft" },
-          { name: "robots", content: "noindex" },
-        ],
-      };
-    }
-    const p = loaderData.project;
-    return {
-      meta: [
-        { title: `${p.name} — RK Topcraft` },
-        { name: "description", content: p.summary },
-        { property: "og:title", content: `${p.name} — RK Topcraft` },
-        { property: "og:description", content: p.summary },
-        { property: "og:type", content: "article" },
-      ],
-    };
-  },
+  head: ({ loaderData, params }) =>
+    loaderData ? pageHead(params.lang, loaderData.project) : missingPage(),
   component: ProjectDetail,
   notFoundComponent: ProjectNotFound,
 });
 
 function ProjectNotFound() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-6 text-center">
       <div>
         <p className="eyebrow text-clay">{t("Not found")}</p>
         <h1 className="mt-4 font-serif text-5xl text-ink">{t("Project not found")}</h1>
         <Link
-          to="/projects"
+          to="/{-$lang}/projects"
+          params={{ lang: locale }}
           className="mt-8 inline-flex items-center gap-2 border border-ink px-6 py-3 text-xs uppercase tracking-[0.24em] text-ink hover:bg-ink hover:text-ivory transition"
         >
           {t("Back to Current Projects")}
@@ -74,7 +60,7 @@ function ProjectNotFound() {
 }
 
 function ProjectDetail() {
-  const { t, lang } = useLanguage();
+  const { t, lang, locale } = useLanguage();
   const { project } = Route.useLoaderData();
   const forSale = isForSale(project.slug);
   const [origin, setOrigin] = useState("");
@@ -84,7 +70,9 @@ function ProjectDetail() {
       ? "Hello RK Topcraft, I’d like to arrange a viewing of {project}."
       : "Hello RK Topcraft, I’d like to discuss a custom project similar to {project}.",
   ).replace("{project}", t(project.name));
-  const enquiryUrl = whatsappLink(enquiry + " " + origin + "/projects/" + project.slug);
+  const enquiryUrl = whatsappLink(
+    enquiry + " " + origin + localizedPath(lang, "/projects/" + project.slug),
+  );
   const collection = FEATURED_PROJECTS.find(({ slug }) => slug === project.slug);
   const lead = collection?.photos[0];
   const hero = collection?.photos.find((item) => item.id === project.coverPhotoId) ?? lead;
@@ -112,14 +100,15 @@ function ProjectDetail() {
       <div className="border-b border-border/70 bg-ivory/85 backdrop-blur-md sticky top-0 z-40">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 md:px-10">
           <Link
-            to="/projects"
+            to="/{-$lang}/projects"
+            params={{ lang: locale }}
             className="inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.12em] text-ink/70 hover:text-clay transition"
           >
             <ChevronLeft className="h-4 w-4" /> {t("All current projects")}
           </Link>
           <div className="flex shrink-0 items-center gap-3">
             <LanguageMenu />
-            <Link to="/" className="font-serif text-lg text-ink">
+            <Link to="/{-$lang}" params={{ lang: locale }} className="font-serif text-lg text-ink">
               RK Topcraft
             </Link>
           </div>
@@ -299,7 +288,8 @@ function ProjectDetail() {
               {t(forSale ? "Arrange a viewing" : "Discuss a similar project")} · WhatsApp
             </a>
             <Link
-              to="/"
+              to="/{-$lang}"
+              params={{ lang: locale }}
               hash="contact"
               className="group inline-flex items-center gap-3 border border-ivory/40 px-7 py-4 text-xs font-medium uppercase tracking-[0.24em] text-ivory hover:bg-clay hover:border-clay transition"
             >
@@ -318,8 +308,8 @@ function ProjectDetail() {
             {PROJECTS.filter((p) => p.slug !== project.slug).map((p) => (
               <Link
                 key={p.slug}
-                to="/projects/$slug"
-                params={{ slug: p.slug }}
+                to="/{-$lang}/projects/$slug"
+                params={{ lang: locale, slug: p.slug }}
                 className="border border-border/70 p-6 hover:border-clay transition"
               >
                 <p className="text-[0.6rem] uppercase tracking-[0.28em] text-ink/60">

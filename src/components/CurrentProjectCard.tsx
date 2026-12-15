@@ -24,12 +24,12 @@ export function StatusBadge({ status }: { status: ProjectStatus }) {
 }
 
 export function CurrentProjectCard({ project }: { project: CurrentProject }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const cover = getProjectCover(project);
   return (
     <Link
-      to="/projects/$slug"
-      params={{ slug: project.slug }}
+      to="/{-$lang}/projects/$slug"
+      params={{ lang: locale, slug: project.slug }}
       className="group flex flex-col bg-card border border-border/70 overflow-hidden transition-all duration-500 hover:border-clay hover:shadow-[0_30px_60px_-30px_rgba(20,27,45,0.35)] motion-safe:hover:-translate-y-1"
     >
       {cover && (

@@ -9,86 +9,92 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
-import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}.index'
+import { Route as Char123LangChar125ProjectsIndexRouteImport } from './routes/{-$lang}.projects.index'
+import { Route as Char123LangChar125ProjectsSlugRouteImport } from './routes/{-$lang}.projects.$slug'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
+  id: '/{-$lang}/',
+  path: '/{-$lang}/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
-  id: '/projects/$slug',
-  path: '/projects/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const Char123LangChar125ProjectsIndexRoute =
+  Char123LangChar125ProjectsIndexRouteImport.update({
+    id: '/{-$lang}/projects/',
+    path: '/{-$lang}/projects/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LangChar125ProjectsSlugRoute =
+  Char123LangChar125ProjectsSlugRouteImport.update({
+    id: '/{-$lang}/projects/$slug',
+    path: '/{-$lang}/projects/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
+  '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/projects': typeof ProjectsIndexRoute
+  '/{-$lang}': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
+  '/{-$lang}/projects': typeof Char123LangChar125ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
+  '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/projects/$slug' | '/projects/'
+  fullPaths: '/{-$lang}/' | '/{-$lang}/projects/$slug' | '/{-$lang}/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/projects/$slug' | '/projects'
-  id: '__root__' | '/' | '/projects/$slug' | '/projects/'
+  to: '/{-$lang}' | '/{-$lang}/projects/$slug' | '/{-$lang}/projects'
+  id:
+    | '__root__'
+    | '/{-$lang}/'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  ProjectsSlugRoute: typeof ProjectsSlugRoute
-  ProjectsIndexRoute: typeof ProjectsIndexRoute
+  Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
+  Char123LangChar125ProjectsSlugRoute: typeof Char123LangChar125ProjectsSlugRoute
+  Char123LangChar125ProjectsIndexRoute: typeof Char123LangChar125ProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/{-$lang}/': {
+      id: '/{-$lang}/'
+      path: '/{-$lang}'
+      fullPath: '/{-$lang}/'
+      preLoaderRoute: typeof Char123LangChar125IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/': {
-      id: '/projects/'
-      path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof ProjectsIndexRouteImport
+    '/{-$lang}/projects/': {
+      id: '/{-$lang}/projects/'
+      path: '/{-$lang}/projects'
+      fullPath: '/{-$lang}/projects/'
+      preLoaderRoute: typeof Char123LangChar125ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$slug': {
-      id: '/projects/$slug'
-      path: '/projects/$slug'
-      fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteImport
+    '/{-$lang}/projects/$slug': {
+      id: '/{-$lang}/projects/$slug'
+      path: '/{-$lang}/projects/$slug'
+      fullPath: '/{-$lang}/projects/$slug'
+      preLoaderRoute: typeof Char123LangChar125ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  ProjectsSlugRoute: ProjectsSlugRoute,
-  ProjectsIndexRoute: ProjectsIndexRoute,
+  Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
+  Char123LangChar125ProjectsSlugRoute: Char123LangChar125ProjectsSlugRoute,
+  Char123LangChar125ProjectsIndexRoute: Char123LangChar125ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
