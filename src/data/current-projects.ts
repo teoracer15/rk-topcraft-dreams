@@ -67,11 +67,11 @@ export const PROJECTS: CurrentProject[] = [
     description:
       "Set within the discreet enclaves of Sotogrande, La Roca de San Diego is a bespoke new-build villa executed to the highest standard of craftsmanship. Clean architectural lines, refined natural materials and considered spatial planning respond to the site's mature landscape and coastal light.",
     longDescription:
-      "The residence is currently in its final stages of finishing — interior joinery, stone work and outdoor living areas are being completed under close on-site supervision by the RK Topcraft team. Every detail, from the façade stonework to the millwork and pool terraces, has been designed and delivered end-to-end to match the expectations of an international owner.",
+      "RK Topcraft is completing the interior joinery, the stone façade and the terraces around the pool.",
     facts: {
       location: "Sotogrande, Cádiz",
       plotSize: "1,000 m²",
-      buildSize: "437 m² interior",
+      buildSize: "437 m² built",
       bedrooms: "4",
       bathrooms: "5",
       status: "Nearing Completion",
