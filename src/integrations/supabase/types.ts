@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      lead_alerts: {
+        Row: {
+          created_at: string
+          lead_id: string
+          sent_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          lead_id: string
+          sent_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          lead_id?: string
+          sent_at?: string | null
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           created_at: string

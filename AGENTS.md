@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- New-enquiry alerts: a database trigger on `public.leads` records the id in `public.lead_alerts` and calls `/api/public/lead-alert`, which claims that record once and sends the `lead-alert` template. Why: the form inserts from the browser, and frontend files must stay untouched.
+- Alert emails and server logs never contain enquiry details (name, email, message). Why: owner's privacy requirement.
+- Alerting must never block or fail a `leads` insert. Why: saving the enquiry matters more than the email.

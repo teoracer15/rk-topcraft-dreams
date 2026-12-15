@@ -10,12 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}.index'
+import { Route as ApiPublicLeadAlertRouteImport } from './routes/api/public/lead-alert'
 import { Route as Char123LangChar125ProjectsIndexRouteImport } from './routes/{-$lang}.projects.index'
 import { Route as Char123LangChar125ProjectsSlugRouteImport } from './routes/{-$lang}.projects.$slug'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   id: '/{-$lang}/',
   path: '/{-$lang}/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLeadAlertRoute = ApiPublicLeadAlertRouteImport.update({
+  id: '/api/public/lead-alert',
+  path: '/api/public/lead-alert',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123LangChar125ProjectsIndexRoute =
@@ -30,39 +37,65 @@ const Char123LangChar125ProjectsSlugRoute =
     path: '/{-$lang}/projects/$slug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/api/public/lead-alert': typeof ApiPublicLeadAlertRoute
   '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
   '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/{-$lang}': typeof Char123LangChar125IndexRoute
+  '/api/public/lead-alert': typeof ApiPublicLeadAlertRoute
   '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
   '/{-$lang}/projects': typeof Char123LangChar125ProjectsIndexRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/api/public/lead-alert': typeof ApiPublicLeadAlertRoute
   '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
   '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/{-$lang}/' | '/{-$lang}/projects/$slug' | '/{-$lang}/projects/'
+  fullPaths:
+    | '/{-$lang}/'
+    | '/api/public/lead-alert'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/projects/'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
-  to: '/{-$lang}' | '/{-$lang}/projects/$slug' | '/{-$lang}/projects'
+  to:
+    | '/{-$lang}'
+    | '/api/public/lead-alert'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/projects'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/{-$lang}/'
+    | '/api/public/lead-alert'
     | '/{-$lang}/projects/$slug'
     | '/{-$lang}/projects/'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
+  ApiPublicLeadAlertRoute: typeof ApiPublicLeadAlertRoute
   Char123LangChar125ProjectsSlugRoute: typeof Char123LangChar125ProjectsSlugRoute
   Char123LangChar125ProjectsIndexRoute: typeof Char123LangChar125ProjectsIndexRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -72,6 +105,13 @@ declare module '@tanstack/react-router' {
       path: '/{-$lang}'
       fullPath: '/{-$lang}/'
       preLoaderRoute: typeof Char123LangChar125IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/lead-alert': {
+      id: '/api/public/lead-alert'
+      path: '/api/public/lead-alert'
+      fullPath: '/api/public/lead-alert'
+      preLoaderRoute: typeof ApiPublicLeadAlertRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$lang}/projects/': {
@@ -88,13 +128,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
+  ApiPublicLeadAlertRoute: ApiPublicLeadAlertRoute,
   Char123LangChar125ProjectsSlugRoute: Char123LangChar125ProjectsSlugRoute,
   Char123LangChar125ProjectsIndexRoute: Char123LangChar125ProjectsIndexRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
