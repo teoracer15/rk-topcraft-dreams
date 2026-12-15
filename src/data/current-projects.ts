@@ -85,11 +85,11 @@ export const PROJECTS: CurrentProject[] = [
     type: "Residential development — 10-house project",
     status: "In Progress",
     summary:
-      "A Swiss-backed investment: ten contemporary sea-view villas in Urb. La Paloma, Manilva — between Estepona and Sotogrande on the Costa del Sol.",
+      "Ten contemporary villas on the hillside at La Paloma, Manilva.",
     description:
-      "La Paloma 10 is an exclusive Swiss investment development of ten luxury villas for sale on the Costa del Sol, ideally set between Estepona and Sotogrande in the sought-after Urb. La Paloma de Manilva. Contemporary architecture, double-height ceilings, open-plan living and full-height glazing frame panoramic sea views, while the location places top golf courses, marinas, international schools and beaches just minutes away.",
+      "Sliding glass doors open the living room to a shaded dining terrace. From the table, you can see across the pool to the Mediterranean.",
     longDescription:
-      "The villas offer three to six bedrooms and bathrooms. The layouts connect the main living areas with outdoor terraces overlooking the coast.",
+      "The villas sit between Estepona and Sotogrande. Depending on the layout, each has three to six bedrooms and three to six bathrooms.",
     facts: {
       location: "Urb. La Paloma, Manilva — Málaga, Spain",
       plotSize: "800–867 m² (approx.)",
