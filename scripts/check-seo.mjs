@@ -85,6 +85,10 @@ for (const lang of languages) {
     assert.ok(html.includes('<html lang="' + lang + '"'), path);
     assert.match(html, /<meta name="robots" content="noindex, follow"/);
     assert.match(html, /NIF B75276881/);
+    const address = html.match(/<address\b[^>]*>([\s\S]*?)<\/address>/)?.[1] ?? "";
+    assert.match(address, /Edificio San José, 3ª Planta, Calle Real, 66/);
+    assert.match(address, /29680 Estepona \(Málaga\)/);
+    assert.doesNotMatch(html, /Guadalmina Baja|29670 Marbella/);
     assert.match(html, /mailto:rktopcraft@gmail\.com/);
     assert.ok(!urls.includes(origin + path));
     if (doc === "privacy") assert.match(html, /https:\/\/www.aepd.es\//);

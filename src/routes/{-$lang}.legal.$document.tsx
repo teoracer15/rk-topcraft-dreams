@@ -55,7 +55,10 @@ function LegalPage() {
           <address className="not-italic">
             RK TOPCRAFT S.L. · NIF B75276881
             <br />
-            Calle 4, Urbanización Guadalmina Baja 195, Escalera, 29670 Marbella, Málaga, España
+            Edificio San José, 3ª Planta, Calle Real, 66
+            <br />
+            29680 Estepona (Málaga),{" "}
+            {{ en: "Spain", es: "España", de: "Spanien", ru: "Испания" }[lang]}
             <br />
             Registro Mercantil de Málaga, sección 8, hoja MA185599, inscripción 1<br />
             <a className="underline underline-offset-4" href={"mailto:" + CONTACT_EMAIL}>
