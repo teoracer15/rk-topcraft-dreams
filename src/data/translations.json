@@ -1204,10 +1204,10 @@
     "Privat",
     "Частный"
   ],
-  "Ronda 2026 · By invitation": [
-    "Ronda 2026 · Con invitación",
-    "Ronda 2026 · Auf Einladung",
-    "Ронда 2026 · По приглашению"
+  "Ronda 2027 · By invitation": [
+    "Ronda 2027 · Con invitación",
+    "Ronda 2027 · Auf Einladung",
+    "Ронда 2027 · По приглашению"
   ],
   "Study I · Facade": [
     "Estudio I · Fachada",
@@ -1454,6 +1454,10 @@
     "Baufläche",
     "Площадь дома"
   ],
+  "4 bedrooms": ["4 dormitorios", "4 Schlafzimmer", "4 спальни"],
+  "5 bathrooms": ["5 baños", "5 Bäder", "5 ванных комнат"],
+  "3–6 bedrooms": ["3–6 dormitorios", "3–6 Schlafzimmer", "3–6 спален"],
+  "3–6 bathrooms": ["3–6 baños", "3–6 Bäder", "3–6 ванных комнат"],
   "Bedrooms": [
     "Dormitorios",
     "Schlafzimmer",
@@ -1783,5 +1787,65 @@
     "Imagen no disponible",
     "Bild nicht verfügbar",
     "Изображение недоступно"
+  ],
+  "Six phases.": [
+    "Seis fases.",
+    "Sechs Phasen.",
+    "Шесть этапов."
+  ],
+  "One team.": [
+    "Un equipo.",
+    "Ein Team.",
+    "Одна команда."
+  ],
+  "We walk the plot with you and agree on your priorities, budget and what the site allows.": [
+    "Recorremos la parcela contigo y definimos tus prioridades, el presupuesto y las posibilidades del terreno.",
+    "Wir besichtigen gemeinsam das Grundstück und klären Ihre Wünsche, das Budget und die Möglichkeiten vor Ort.",
+    "Вместе осматриваем участок и обсуждаем ваши пожелания, бюджет и возможности строительства."
+  ],
+  "We explore how the rooms connect, where the light falls and which views to frame.": [
+    "Estudiamos cómo conectar las estancias y aprovechar la luz y las vistas.",
+    "Wir planen die Raumaufteilung, den Lichteinfall und die Ausblicke.",
+    "Продумываем планировку, естественное освещение и виды из окон."
+  ],
+  "We coordinate the technical drawings and follow your permit application through the local authority.": [
+    "Coordinamos los planos técnicos y hacemos el seguimiento de la solicitud de licencia en el ayuntamiento.",
+    "Wir koordinieren die technischen Pläne und begleiten den Bauantrag bei der Gemeinde.",
+    "Координируем подготовку чертежей и следим за рассмотрением заявки в муниципалитете."
+  ],
+  "We coordinate the trades, check the work on site and keep you informed as the build progresses.": [
+    "Coordinamos los oficios, revisamos la obra y te informamos de los avances.",
+    "Wir koordinieren die Gewerke, prüfen die Arbeiten vor Ort und halten Sie auf dem Laufenden.",
+    "Координируем подрядчиков, проверяем качество работ на объекте и сообщаем вам о ходе строительства."
+  ],
+  "We walk through your home together, test the systems and hand over the keys and documents.": [
+    "Recorremos la vivienda contigo, probamos las instalaciones y entregamos las llaves y la documentación.",
+    "Wir gehen gemeinsam durch Ihr Haus, prüfen die Haustechnik und übergeben Schlüssel und Unterlagen.",
+    "Вместе осматриваем дом, проверяем инженерные системы и передаём ключи и документы."
+  ],
+  "After you move in, we stay available for questions and follow up on any finishing details.": [
+    "Después de la mudanza, seguimos disponibles para resolver dudas y revisar los últimos detalles.",
+    "Auch nach dem Einzug beantworten wir Ihre Fragen und kümmern uns um letzte Details.",
+    "После переезда мы остаёмся на связи, отвечаем на вопросы и проверяем последние детали."
+  ],
+  "Previous phase": [
+    "Fase anterior",
+    "Vorherige Phase",
+    "Предыдущий этап"
+  ],
+  "Next phase": [
+    "Fase siguiente",
+    "Nächste Phase",
+    "Следующий этап"
+  ],
+  "Site photograph · Retouched": [
+    "Fotografía de obra · Retocada",
+    "Baustellenfoto · Retuschiert",
+    "Фото со стройки · Ретушь"
+  ],
+  "Ground floor plan": [
+    "Plano de planta baja",
+    "Grundriss Erdgeschoss",
+    "План первого этажа"
   ]
 }

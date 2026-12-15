@@ -386,3 +386,61 @@
   .rk-tools {min-height:44px}
   .rk-caption {min-height:30px;font-size:12px;padding:4px}
 }
+
+/* Process */
+.build-head,.build-text {display:flex;align-items:center}
+.build-head {justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:32px}
+.build-body{display:grid;grid-template-columns: minmax(0, .38fr) minmax(0,.62fr);gap:clamp(28px,5vw,85px)}
+.build-list{display:grid;grid-template-rows:repeat(6,1fr);border-top:1px solid #faf7f238}
+.build-list button{display:flex;align-items:center;gap:clamp(12px,1.8vw,30px);cursor:pointer;border-bottom:1px solid #faf7f238;text-align:left;transition:color .25s;min-height:56px;padding:8px 0}
+.build-list button span,.build-text>span,.build-tag{font-size:11px;letter-spacing:.15em;font-variant-numeric:tabular-nums}
+.build-list button span{color:var(--clay-soft)}
+.build-list button strong{font:400 clamp(20px,2.1vw,29px)/1.2 var(--font-serif);overflow-wrap:anywhere}
+.build-list button[aria-pressed=true]{color:var(--clay-soft);border-color:var(--clay-soft)}
+.build-list button svg{flex-shrink:0;margin-left:auto;opacity:0;transform:translateX(-10px);transition:transform .35s, opacity .3s}
+.build-list button[aria-pressed=true] svg{opacity:1;transform:none}
+.build-stage{min-width:0;display:flex;flex-direction:column;touch-action:pan-y pinch-zoom}
+.build-photo{isolation:isolate;position:relative;overflow:hidden;background:var(--teal-deep);aspect-ratio:1.9;flex:auto;min-height:230px}
+.build-shutters,.build-photo img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.build-shutters {z-index:1}
+.build-hidden{visibility:hidden}
+.build-tag{z-index:2}
+.build-tag{position:absolute;bottom:15px;left:15px;right:auto;max-width:calc(100% - 30px);font-size:10px;text-transform:uppercase;background:#0d121fdf;padding:8px 12px;color:var(--ivory)}
+.build-line{height:2px;background:#faf7f23b;overflow:hidden}
+.build-line span{display:block;width:100%;height:100%;background:var(--clay-soft);transform-origin:left}
+.build-text{gap:24px;padding-top:21px;align-items:flex-start;min-height:100px}
+.build-text>span{white-space:nowrap;line-height:2;color:var(--clay-soft)}
+.build-text h3{display:none}
+.build-text p{font-size:16px;line-height:1.6;color:#faf7f2e6;max-width:54ch}
+@media(min-width:950px){.build-text{min-height:98px}}
+@media(max-width:767px){
+ .build-head{margin-bottom:20px;align-items:center}
+ .build-head h2{font-size:clamp(29px,6.4vw,36px)}
+ .build-head h2 em{display:block}
+ .build-body{display:flex;flex-direction:column;gap:15px}
+ .build-list{grid-template-rows:auto;grid-template-columns:repeat(6,1fr);border-top:none}
+ .build-list button{justify-content:center;min-height:44px}
+ .build-list button span{color:var(--ivory);font-size:13px}
+ .build-list button[aria-pressed=true]{background:var(--clay-soft)}
+ .build-list button[aria-pressed=true] span{color:var(--teal-deep)}
+ .build-list strong,.build-list svg,.build-text>span{display:none}
+ .build-photo{min-height:0;aspect-ratio:1.45}
+ .build-tag{font-size:9px;bottom:9px;left:9px;letter-spacing:.08em}
+ .build-text{min-height:132px;padding-top:15px}
+ .build-text h3{display:block;color:var(--clay-soft);font:400 25px/1.3 var(--font-serif);margin-bottom:7px}
+ .build-text p{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .build-shutters{animation:rkBuildOpen .72s linear both}
+ .build-text{animation:rkBuildText .42s ease-out both}
+ .build-line span{transition:transform .65s cubic-bezier(.22,.7,.2,1)}
+ @keyframes rkBuildOpen{
+   0% {clip-path:polygon(0 100%,25% 100%,25% 100%,50% 100%,50% 100%,75% 100%,75% 100%,100% 100%,100% 100%,0 100%)}
+   28% {clip-path:polygon(0 40%,25% 40%,25% 70%,50% 70%,50% 95%,75% 95%,75% 100%,100% 100%,100% 100%,0 100%)}
+   60% {clip-path:polygon(0 6%,25% 6%,25% 15%,50% 15%,50% 28%,75% 28%,75% 44%,100% 44%,100% 100%,0 100%)}
+   100% {clip-path:polygon(0 0%,25% 0%,25% 0%,50% 0%,50% 0%,75% 0%,75% 0%,100% 0%,100% 100%,0 100%)}
+ }
+ @keyframes rkBuildText{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.build-list button,.build-list svg{transition:none}}
+.rk-site-patch{mask-image:radial-gradient(ellipse 4% 31% at 49.35% 100%,black 79%,transparent 100%)}

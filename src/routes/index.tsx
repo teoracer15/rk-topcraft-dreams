@@ -4,6 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  ArrowRight,
   Building2,
   Hammer,
   Waves,
@@ -24,6 +25,7 @@ import {
 } from "lucide-react";
 
 import heroVilla from "@/assets/gr/villa-hero.jpg.asset.json";
+import hillside from "@/assets/gr/villa-51.jpg.asset.json";
 import v66 from "@/assets/gr/villa-66.jpg.asset.json";
 import v59 from "@/assets/gr/villa-59.jpg.asset.json";
 import v27 from "@/assets/gr/villa-27.jpg.asset.json";
@@ -32,6 +34,7 @@ import ronda1 from "@/assets/ronda/ronda-1.jpg.asset.json";
 import ronda2 from "@/assets/ronda/ronda-2.jpg.asset.json";
 import beforeReno from "@/assets/renovation/before-renovation.png.asset.json";
 import { CurrentProjectsCarousel } from "@/components/CurrentProjectsCarousel";
+import { FEATURED_PROJECTS } from "@/data/featured-gallery";
 import { FeaturedGallery } from "@/components/FeaturedGallery";
 
 export const Route = createFileRoute("/")({
@@ -576,57 +579,171 @@ function WhyStats() {
 
 const phases = [
   {
-    n: "01",
     title: "Initial Analysis",
-    desc: "Objectives, needs, budget and plot constraints defined together with the client.",
+    desc: "We walk the plot with you and agree on your priorities, budget and what the site allows.",
+    image: "hillside",
   },
   {
-    n: "02",
     title: "Concept Design",
-    desc: "An architectural and constructive proposal adapted to the site and to how you'll live in it.",
+    desc: "We explore how the rooms connect, where the light falls and which views to frame.",
+    image: "valle-poolside",
   },
   {
-    n: "03",
     title: "Licences & Permits",
-    desc: "Technical project preparation and coordination of administrative processing to open works.",
+    desc: "We coordinate the technical drawings and follow your permit application through the local authority.",
+    image: "plan",
   },
   {
-    n: "04",
     title: "Construction",
-    desc: "Execution with prior planning, quality control and continuous monitoring of progress.",
+    desc: "We coordinate the trades, check the work on site and keep you informed as the build progresses.",
+    image: "r085",
   },
   {
-    n: "05",
     title: "Handover",
-    desc: "Final walkthrough, documentation handover and commissioning of every system in the home.",
+    desc: "We walk through your home together, test the systems and hand over the keys and documents.",
+    image: "r019",
   },
   {
-    n: "06",
     title: "Aftercare",
-    desc: "Post-completion follow-up to guarantee the correct condition and functioning of the property.",
+    desc: "After you move in, we stay available for questions and follow up on any finishing details.",
+    image: "valle-living",
   },
-];
+].map(({ image, ...step }) => {
+  if (image === "hillside")
+    return {
+      ...step,
+      url: hillside.url,
+      project: "La Roca",
+      kind: "Site photograph",
+      caption: "Site overview with tower crane",
+    };
+  const project = FEATURED_PROJECTS.find((item) => item.photos.some((p) => p.id === image));
+  const photo = project?.photos.find((p) => p.id === image);
+  return {
+    ...step,
+    url: photo?.large ?? "/projects/valle-plan.png",
+    project: project?.name ?? "Valle Romano",
+    kind: photo?.kind ?? "Ground floor plan",
+    caption: photo?.caption ?? "Ground floor plan",
+  };
+});
 
 function Process() {
   const { t } = useLanguage();
+  const [current, choose] = useState(0);
+  const [last, remember] = useState<number | null>(null);
+  const buttons = useRef<Array<HTMLButtonElement | null>>([]);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const phase = phases[current];
+  function go(i: number) {
+    const next = (i + phases.length) % phases.length;
+    if (next !== current) {
+      remember(current);
+      choose(next);
+    }
+  }
   return (
     <section id="process" className="scroll-mt-24 bg-teal text-ivory">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-24">
-        <p className="eyebrow text-clay-soft">{t("The Process")}</p>
-        <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
-          {t("Six phases, one")} <em className="text-clay-soft">{t("continuous")}</em> {t("team.")}
-        </h2>
-        <ol className="mt-9 grid gap-px border border-ivory/15 bg-ivory/15 sm:grid-cols-2 lg:grid-cols-3">
-          {phases.map((phase) => (
-            <li key={phase.n} className="flex items-start gap-4 bg-teal p-5 md:p-6">
-              <span className="font-serif text-2xl leading-none text-clay-soft">{phase.n}</span>
-              <div>
-                <h3 className="font-serif text-xl leading-tight">{t(phase.title)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ivory/80">{t(phase.desc)}</p>
+      <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20">
+        <div className="build-head">
+          <div>
+            <p className="eyebrow text-clay-soft">{t("The Process")}</p>
+            <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
+              {t("Six phases.")} <em className="text-clay-soft">{t("One team.")}</em>
+            </h2>
+          </div>
+        </div>
+        <div className="build-body">
+          <div className="build-list" role="group" aria-label={t("The Process")}>
+            {phases.map((step, i) => (
+              <button
+                type="button"
+                key={step.title}
+                ref={(el) => {
+                  buttons.current[i] = el;
+                }}
+                aria-pressed={i === current}
+                aria-controls="phase-view"
+                aria-label={t(step.title)}
+                onKeyDown={(e) => {
+                  const key = e.key;
+                  const target =
+                    key === "Home"
+                      ? 0
+                      : key === "End"
+                        ? 5
+                        : key === "ArrowLeft" || key === "ArrowUp"
+                          ? (i + 5) % 6
+                          : key === "ArrowRight" || key === "ArrowDown"
+                            ? (i + 1) % 6
+                            : null;
+                  if (target !== null) {
+                    e.preventDefault();
+                    buttons.current[target]?.focus();
+                  }
+                }}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") go(i);
+                }}
+                onFocus={() => go(i)}
+                onClick={() => go(i)}
+              >
+                <span>0{i + 1}</span>
+                <strong>{t(step.title)}</strong>
+                <ArrowRight aria-hidden="true" size={20} />
+              </button>
+            ))}
+          </div>
+          <figure
+            id="phase-view"
+            className="build-stage"
+            onTouchStart={(e) => {
+              const pt = e.touches[0];
+              start.current = e.touches.length === 1 ? { x: pt.clientX, y: pt.clientY } : null;
+            }}
+            onTouchEnd={(e) => {
+              const pt = e.changedTouches[0];
+              if (!start.current) return;
+              const x = pt.clientX - start.current.x,
+                y = pt.clientY - start.current.y;
+              start.current = null;
+              if (Math.abs(x) > 42 && Math.abs(x) > Math.abs(y) * 1.5)
+                go(current + (x < 0 ? 1 : -1));
+            }}
+            onTouchCancel={() => {
+              start.current = null;
+            }}
+          >
+            <div className="build-photo">
+              {phases.map((step, i) => (
+                <img
+                  key={step.url}
+                  loading="lazy"
+                  src={step.url}
+                  alt={current === i ? t(step.caption) : ""}
+                  className={
+                    current === i ? "build-shutters" : last === i ? "build-back" : "build-hidden"
+                  }
+                />
+              ))}
+              <div className="build-tag">
+                {t(phase.project)} · {t(phase.kind)}
               </div>
-            </li>
-          ))}
-        </ol>
+            </div>
+            <figcaption aria-live="polite" aria-atomic="true">
+              <div className="build-line">
+                <span style={{ transform: "scaleX(" + (current + 1) / 6 + ")" }} />
+              </div>
+              <div className="build-text" key={phase.title}>
+                <span>0{current + 1} / 06</span>
+                <div>
+                  <h3>{t(phase.title)}</h3>
+                  <p>{t(phase.desc)}</p>
+                </div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
@@ -1353,7 +1470,7 @@ function RondaTeaser() {
             >
               <RondaMeta k={t("Location")} v="Serranía de Ronda" />
               <RondaMeta k={t("Phase")} v={t("Concept")} />
-              <RondaMeta k={t("Reveal")} v="2026" />
+              <RondaMeta k={t("Reveal")} v="2027" />
             </dl>
 
             <div
@@ -1459,7 +1576,7 @@ function RondaTeaser() {
               key={i}
               className="mx-6 inline-flex items-center gap-6 text-[0.6rem] uppercase tracking-[0.4em] text-ivory/40"
             >
-              {t("Ronda 2026 · By invitation")}
+              {t("Ronda 2027 · By invitation")}
               <span className="h-1 w-1 rounded-full bg-clay/60" />
             </span>
           ))}

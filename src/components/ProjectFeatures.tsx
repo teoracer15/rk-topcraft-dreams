@@ -190,6 +190,14 @@ function Comparison({ site }: { site: FeaturedPhoto }) {
                 src={site.large}
                 alt={t(site.caption)}
                 className="rk-site"
+                style={{ filter: "contrast(1.035)" }}
+                onError={() => setUnavailable(true)}
+              />
+              <img
+                src="/projects/la-roca-r097-retouched.png"
+                alt=""
+                className="rk-site rk-site-patch"
+                style={{ filter: "contrast(1.035)" }}
                 onError={() => setUnavailable(true)}
               />
             </div>
@@ -210,7 +218,7 @@ function Comparison({ site }: { site: FeaturedPhoto }) {
                 " " +
                 position +
                 "%, " +
-                t("Site photograph") +
+                t("Site photograph · Retouched") +
                 " " +
                 (100 - position) +
                 "%"
@@ -243,7 +251,7 @@ function Comparison({ site }: { site: FeaturedPhoto }) {
               className="min-h-11 text-right hover:underline"
               onClick={() => setPosition(0)}
             >
-              {t("Site photograph")}
+              {t("Site photograph · Retouched")}
             </button>
           </div>
         </>

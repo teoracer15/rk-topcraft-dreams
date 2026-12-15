@@ -9,7 +9,16 @@ import {
   type FeaturedPhoto,
   type FeaturedProject,
 } from "@/data/featured-gallery";
-import { ArrowUpRight, ChevronLeft, Expand, MessageCircle, MapPin } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bath,
+  BedDouble,
+  ChevronLeft,
+  Download,
+  Expand,
+  MessageCircle,
+  MapPin,
+} from "lucide-react";
 import { getProjectBySlug, PROJECTS } from "@/data/current-projects";
 import { StatusBadge } from "@/components/CurrentProjectCard";
 
@@ -75,6 +84,7 @@ function ProjectDetail() {
       ? "Hello RK Topcraft, I’d like to arrange a viewing of {project}."
       : "Hello RK Topcraft, I’d like to discuss a custom project similar to {project}.",
   ).replace("{project}", t(project.name));
+  const enquiryUrl = whatsappLink(enquiry + " " + origin + "/projects/" + project.slug);
   const collection = FEATURED_PROJECTS.find(({ slug }) => slug === project.slug);
   const lead = collection?.photos[0];
   const hero = collection?.photos.find((item) => item.id === project.coverPhotoId) ?? lead;
@@ -159,19 +169,46 @@ function ProjectDetail() {
         <div className="flex flex-wrap items-center gap-4">
           {project.status && <StatusBadge status={project.status} />}
           <span className="text-sm">{t(forSale ? "For sale" : "Private commission")}</span>
-          {forSale && (
-            <a
-              className="inline-flex min-h-11 items-center gap-2 border-b border-ink/40 text-sm hover:text-clay"
-              download
-              href={`/projects/${project.slug}-${lang}.pdf`}
-            >
-              {t("Download brochure")} · PDF <ArrowUpRight className="size-4" />
-            </a>
-          )}
         </div>
         <h1 className="font-serif text-5xl md:text-6xl leading-[1.06] text-ink max-w-4xl [&:not(:first-child)]:mt-3">
           {t(project.name)}
         </h1>
+        {forSale && (
+          <div className="rk-sale-actions mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-y border-border py-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink/85">
+              {project.facts.bedrooms && (
+                <span className="inline-flex items-center gap-2">
+                  <BedDouble aria-hidden className="size-5" />
+                  {t(project.facts.bedrooms.split(" ")[0] + " bedrooms")}
+                </span>
+              )}
+              {project.facts.bathrooms && (
+                <span className="inline-flex items-center gap-2">
+                  <Bath aria-hidden className="size-5" />
+                  {t(project.facts.bathrooms.split(" ")[0] + " bathrooms")}
+                </span>
+              )}
+              {project.facts.buildSize && <span>{t(project.facts.buildSize).split(" · ")[0]}</span>}
+            </div>
+            <div className="grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap">
+              <a
+                href={enquiryUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 bg-clay px-3 py-3 text-center text-xs font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:bg-clay-soft sm:px-5 sm:tracking-[0.1em]"
+              >
+                {t("Arrange a viewing")} <ArrowUpRight aria-hidden className="size-4" />
+              </a>
+              <a
+                className="inline-flex min-h-12 items-center justify-center gap-3 border border-ink/60 px-5 py-3 text-sm transition-colors hover:bg-ink hover:text-ivory"
+                download
+                href={`/projects/${project.slug}-${lang}.pdf`}
+              >
+                {t("Download brochure")} · PDF <Download aria-hidden className="size-4" />
+              </a>
+            </div>
+          </div>
+        )}
         <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-ink/80">
           {t(project.summary)}
         </p>
@@ -253,7 +290,7 @@ function ProjectDetail() {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
-              href={whatsappLink(enquiry + " " + origin + "/projects/" + project.slug)}
+              href={enquiryUrl}
               target="_blank"
               rel="noreferrer"
               className="group inline-flex items-center gap-3 bg-clay px-7 py-4 text-xs font-medium uppercase tracking-[0.24em] text-ivory hover:bg-clay-soft transition"
