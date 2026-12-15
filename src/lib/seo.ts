@@ -106,6 +106,8 @@ export function pageHead(code: string | undefined, page: "home" | "projects" | C
                 "@type": "Organization",
                 "@id": origin + "/#organization",
                 name: "RK Topcraft",
+                legalName: "RK TOPCRAFT S.L.",
+                taxID: "B75276881",
                 url: origin + "/",
                 telephone: PHONE_LINK.slice(4),
                 email: CONTACT_EMAIL,

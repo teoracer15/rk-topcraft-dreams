@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}.index'
 import { Route as Char123LangChar125ProjectsIndexRouteImport } from './routes/{-$lang}.projects.index'
 import { Route as Char123LangChar125ProjectsSlugRouteImport } from './routes/{-$lang}.projects.$slug'
+import { Route as Char123LangChar125LegalDocumentRouteImport } from './routes/{-$lang}.legal.$document'
 
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   id: '/{-$lang}/',
@@ -30,37 +31,56 @@ const Char123LangChar125ProjectsSlugRoute =
     path: '/{-$lang}/projects/$slug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const Char123LangChar125LegalDocumentRoute =
+  Char123LangChar125LegalDocumentRouteImport.update({
+    id: '/{-$lang}/legal/$document',
+    path: '/{-$lang}/legal/$document',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/legal/$document': typeof Char123LangChar125LegalDocumentRoute
   '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
   '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/{-$lang}': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/legal/$document': typeof Char123LangChar125LegalDocumentRoute
   '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
   '/{-$lang}/projects': typeof Char123LangChar125ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/legal/$document': typeof Char123LangChar125LegalDocumentRoute
   '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
   '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/{-$lang}/' | '/{-$lang}/projects/$slug' | '/{-$lang}/projects/'
+  fullPaths:
+    | '/{-$lang}/'
+    | '/{-$lang}/legal/$document'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/{-$lang}' | '/{-$lang}/projects/$slug' | '/{-$lang}/projects'
+  to:
+    | '/{-$lang}'
+    | '/{-$lang}/legal/$document'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/projects'
   id:
     | '__root__'
     | '/{-$lang}/'
+    | '/{-$lang}/legal/$document'
     | '/{-$lang}/projects/$slug'
     | '/{-$lang}/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
+  Char123LangChar125LegalDocumentRoute: typeof Char123LangChar125LegalDocumentRoute
   Char123LangChar125ProjectsSlugRoute: typeof Char123LangChar125ProjectsSlugRoute
   Char123LangChar125ProjectsIndexRoute: typeof Char123LangChar125ProjectsIndexRoute
 }
@@ -88,11 +108,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/{-$lang}/legal/$document': {
+      id: '/{-$lang}/legal/$document'
+      path: '/{-$lang}/legal/$document'
+      fullPath: '/{-$lang}/legal/$document'
+      preLoaderRoute: typeof Char123LangChar125LegalDocumentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
+  Char123LangChar125LegalDocumentRoute: Char123LangChar125LegalDocumentRoute,
   Char123LangChar125ProjectsSlugRoute: Char123LangChar125ProjectsSlugRoute,
   Char123LangChar125ProjectsIndexRoute: Char123LangChar125ProjectsIndexRoute,
 }

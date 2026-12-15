@@ -16,9 +16,14 @@ export function localizedPath(lang: Lang, path: string) {
   return "/" + lang + (path === "/" ? "" : path);
 }
 
-// When a primary domain is confirmed it can be pinned with VITE_SITE_URL.
-// Until then use the actual origin, never an assumed company domain.
+// Publish one canonical URL per language, including on the Lovable alias.
 export function siteOrigin(requestOrigin: string) {
   const configured = import.meta.env.VITE_SITE_URL?.trim();
-  return configured ? new URL(configured).origin : requestOrigin;
+  if (configured) return new URL(configured).origin;
+  const host = new URL(requestOrigin).hostname;
+  return ["rktopcraft.com", "www.rktopcraft.com", "topcraft-costa-dreams.lovable.app"].includes(
+    host,
+  )
+    ? "https://rktopcraft.com"
+    : requestOrigin;
 }

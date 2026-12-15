@@ -1,3 +1,4 @@
+import { EnquiryPrivacy } from "@/components/Legal";
 import { localePrefix } from "@/lib/locales";
 import { pageHead, requireLanguage } from "@/lib/seo";
 import { LanguageMenu } from "@/components/Language";
@@ -14,7 +15,6 @@ import {
   ShieldCheck,
   MapPin,
   Languages,
-  Award,
   Phone,
   Mail,
   MessageCircle,
@@ -102,7 +102,6 @@ function Home() {
         <Projects />
         <WhyStats />
         <BeforeAfter />
-        <Testimonials />
         <ContactCTA />
         <FAQ />
       </main>
@@ -522,18 +521,20 @@ function Services() {
 
 const pillars = [
   {
-    icon: Award,
-    num: 13,
-    suffix: "+",
-    label: "Years on the coast",
-    note: "Residential and complex works delivered end-to-end.",
+    icon: Building2,
+    num: services.length,
+    suffix: "",
+    label: "Services",
+    note: "Villa construction, renovation, pools and project management.",
   },
   {
-    icon: ShieldCheck,
-    num: 100,
-    suffix: "%",
-    label: "Licensed & insured",
-    note: "Full project responsibility. Licence No. B75276881.",
+    icon: ClipboardCheck,
+    get num() {
+      return phases.length;
+    },
+    suffix: "",
+    label: "Project phases",
+    note: "From the first site visit to aftercare.",
   },
   {
     icon: MapPin,
@@ -877,61 +878,6 @@ function BeforeAfter() {
   );
 }
 
-/* ---------- Testimonials ---------- */
-
-const testimonials = [
-  {
-    q: "Impressive construction work. The finishes and attention to detail exceeded our expectations. Highly recommended for anyone building on the coast.",
-    who: "Laura Martínez",
-    role: "Homeowner · Marbella",
-  },
-  {
-    q: "Great communication throughout, honest budgeting, and unbeatable final results. The project ran on the timeline we agreed at the start.",
-    who: "Javier Rodríguez",
-    role: "Property investor · Estepona",
-  },
-  {
-    q: "They coordinated everything — architects, permits, trades. As an overseas owner, that single point of contact made the difference.",
-    who: "Michael Weber",
-    role: "Overseas client · Mijas",
-  },
-];
-
-function Testimonials() {
-  const { t } = useLanguage();
-  const [i, setI] = useState(0);
-  const review = testimonials[i];
-  return (
-    <section id="voices" className="scroll-mt-24 bg-teal-deep py-14 text-ivory md:py-20">
-      <div className="mx-auto max-w-4xl px-6 text-center md:px-10">
-        <h2 className="font-serif text-3xl text-ivory md:text-4xl">{t("Client feedback")}</h2>
-        <blockquote className="mt-6" aria-live="polite">
-          <p className="font-serif text-xl leading-relaxed text-ivory md:text-2xl">
-            “{t(review.q)}”
-          </p>
-          <footer className="mt-5 text-sm text-clay-soft">
-            {review.who} <span className="text-ivory/75">· {t(review.role)}</span>
-          </footer>
-        </blockquote>
-        <div className="mt-5 flex justify-center gap-1">
-          {testimonials.map((item, index) => (
-            <button
-              type="button"
-              key={item.who}
-              aria-label={t("Client feedback") + " · " + item.who}
-              aria-pressed={i === index}
-              className="grid size-10 place-items-center text-ivory/50 hover:text-clay-soft aria-pressed:text-clay-soft"
-              onClick={() => setI(index)}
-            >
-              <span aria-hidden className="h-px w-5 bg-current" />
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- FAQ ---------- */
 
 const faqs = [
@@ -1024,6 +970,7 @@ function ContactCTA() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "saving") return;
     setStatus("saving");
     setErrorMsg(null);
     try {
@@ -1035,9 +982,9 @@ function ContactCTA() {
         message: form.message.trim() || null,
       });
       if (error) throw error;
+      setForm({ name: "", email: "", type: form.type, message: "" });
       setStatus("sent");
-    } catch (err) {
-      console.error("Lead submission failed", err);
+    } catch {
       setErrorMsg("Something went wrong. Please try WhatsApp or email us directly.");
       setStatus("error");
     }
@@ -1087,7 +1034,7 @@ function ContactCTA() {
               label={t("Languages")}
               value={t("English · Spanish · German · Russian")}
             />
-            <ContactRow icon={ShieldCheck} label={t("Licence")} value="B75276881" />
+            <ContactRow icon={ShieldCheck} label="NIF" value="B75276881" />
           </dl>
         </div>
 
@@ -1133,6 +1080,7 @@ function ContactCTA() {
               </label>
               <textarea
                 id="enquiry-message"
+                maxLength={2000}
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                 rows={4}
@@ -1140,6 +1088,7 @@ function ContactCTA() {
                 placeholder={t("Location, timeline, plot info…")}
               />
             </div>
+            <EnquiryPrivacy />
             <button
               type="submit"
               disabled={status === "saving"}
@@ -1194,11 +1143,11 @@ function Field({
       </label>
       <input
         id={id}
+        maxLength={type === "email" ? 255 : 120}
         autoComplete={type === "email" ? "email" : "name"}
         type={type}
         value={value}
         required={required}
-        maxLength={200}
         onChange={(e) => onChange(e.target.value)}
         className="mt-2 w-full border border-border bg-ivory px-3 py-3 text-sm focus:border-clay focus:outline-none"
       />
@@ -1287,9 +1236,7 @@ function Footer() {
 
       <div className="border-t border-ivory/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 md:flex-row md:items-center md:justify-between md:px-10 text-[0.68rem] uppercase tracking-[0.22em] text-ivory/50">
-          <span>
-            © {new Date().getFullYear()} RK Topcraft Construction · {t("Licence")} B75276881
-          </span>
+          <span>© {new Date().getFullYear()} RK TOPCRAFT S.L. · NIF B75276881</span>
         </div>
       </div>
     </footer>

@@ -89,14 +89,14 @@ export const PROJECTS: CurrentProject[] = [
     description:
       "La Paloma 10 is an exclusive Swiss investment development of ten luxury villas for sale on the Costa del Sol, ideally set between Estepona and Sotogrande in the sought-after Urb. La Paloma de Manilva. Contemporary architecture, double-height ceilings, open-plan living and full-height glazing frame panoramic sea views, while the location places top golf courses, marinas, international schools and beaches just minutes away.",
     longDescription:
-      "Each of the ten villas is fully customisable — 3 to 6 bedrooms, 3 to 6 bathrooms, plots of approximately 800–867 m² and built areas from 400 to 700 m², with an optional basement of up to 200 m². Set in a consolidated, low-traffic neighbourhood, the development combines privacy, security and Mediterranean lifestyle in equal measure. Prices start from €1,400,000 and range up to €1,800,000 depending on plot size, quality of sea views and the built area tailored to each client. The showhouse on plot 138 is currently under construction and will be ready by the end of 2026. Once built, these villas will appreciate in value and further customisation will no longer be possible — a rare opportunity in modern Costa del Sol real estate. Construction is supervised end-to-end by the RK Topcraft team.",
+      "The villas offer three to six bedrooms and bathrooms. The layouts connect the main living areas with outdoor terraces overlooking the coast.",
     facts: {
       location: "Urb. La Paloma, Manilva — Málaga, Spain",
       plotSize: "800–867 m² (approx.)",
       buildSize: "400–700 m² built · optional basement up to 200 m²",
       bedrooms: "3–6 (customisable)",
       bathrooms: "3–6 (customisable)",
-      status: "In Progress · from €1,400,000",
+      status: "In Progress",
     },
     gallery: collectedPhotos("la-paloma"),
   },

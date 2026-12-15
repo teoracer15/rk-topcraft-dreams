@@ -5,7 +5,7 @@ import { localeFromPath, localePrefix } from "@/lib/locales";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const pathname = useLocation({ select: (location) => location.pathname });
-  const { slug } = useParams({ strict: false });
+  const { slug, document: legalPage } = useParams({ strict: false });
   const navigate = useNavigate();
   const lang = localeFromPath(pathname);
   function setLang(next: Lang) {
@@ -17,7 +17,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       resetScroll: false,
       hashScrollIntoView: false,
     } as const;
-    if (slug) {
+    if (legalPage) {
+      void navigate({
+        ...keep,
+        to: "/{-$lang}/legal/$document",
+        params: { ...params, document: legalPage },
+      });
+    } else if (slug) {
       void navigate({ ...keep, to: "/{-$lang}/projects/$slug", params: { ...params, slug } });
     } else {
       void navigate({

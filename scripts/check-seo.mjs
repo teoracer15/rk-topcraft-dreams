@@ -52,11 +52,21 @@ for (const path of paths) {
       );
     }
     assert.match(html, /<h1[ >]/);
+    for (const doc of ["notice", "privacy", "cookies"]) {
+      const legalPath = url(lang, "/legal/" + doc).slice(origin.length);
+      assert.ok(html.includes('href="' + legalPath + '"'), canonical + " → " + legalPath);
+    }
+    assert.doesNotMatch(
+      html,
+      /fonts\.(googleapis|gstatic)\.com|1,400,000|€|Laura Martínez|Michael Weber|Javier Rodríguez|Licence No\. B75276881/,
+    );
     if (!path) {
       const data = JSON.parse(
         head.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1] ?? "null",
       );
       assert.equal(data?.name, "RK Topcraft");
+      assert.equal(data.legalName, "RK TOPCRAFT S.L.");
+      assert.equal(data.taxID, "B75276881");
       assert.equal(data.url, origin + "/");
       assert.ok(data.telephone && data.email);
       assert.ok(html.includes('href="' + url(lang, "/projects").slice(origin.length) + '"'));
@@ -68,12 +78,31 @@ for (const path of paths) {
   }
   assert.equal(descriptions.size, languages.length, path);
 }
-for (const path of ["/fr", "/es/projects/nonexistent", "/projects/nonexistent", "/es/not-a-page"]) {
+for (const lang of languages) {
+  for (const doc of ["notice", "privacy", "cookies"]) {
+    const path = url(lang, "/legal/" + doc).slice(origin.length);
+    const html = await get(path);
+    assert.ok(html.includes('<html lang="' + lang + '"'), path);
+    assert.match(html, /<meta name="robots" content="noindex, follow"/);
+    assert.match(html, /NIF B75276881/);
+    assert.match(html, /mailto:rktopcraft@gmail\.com/);
+    assert.ok(!urls.includes(origin + path));
+    if (doc === "privacy") assert.match(html, /https:\/\/www.aepd.es\//);
+  }
+}
+for (const path of [
+  "/legal/other",
+  "/fr/legal/privacy",
+  "/fr",
+  "/es/projects/nonexistent",
+  "/projects/nonexistent",
+  "/es/not-a-page",
+]) {
   const html = await get(path, 404);
   assert.doesNotMatch(html, /rel="canonical"/);
 }
 console.log(
   "Passed",
   urls.length,
-  "server-rendered URLs, language links, metadata, organization details, sitemap, robots and missing pages.",
+  "server-rendered URLs, 12 legal pages, language links, metadata, organization details, sitemap, robots and missing pages.",
 );
