@@ -1753,5 +1753,35 @@
     "Previsto",
     "Geplant",
     "В планах"
+  ],
+  "Bedroom": [
+    "Dormitorio",
+    "Schlafzimmer",
+    "Спальня"
+  ],
+  "Bathroom": [
+    "Baño",
+    "Badezimmer",
+    "Ванная"
+  ],
+  "Zoom in": [
+    "Ampliar",
+    "Vergrößern",
+    "Увеличить"
+  ],
+  "Zoom out": [
+    "Reducir",
+    "Verkleinern",
+    "Уменьшить"
+  ],
+  "Thumbnails": [
+    "Miniaturas",
+    "Miniaturansichten",
+    "Миниатюры"
+  ],
+  "Image unavailable": [
+    "Imagen no disponible",
+    "Bild nicht verfügbar",
+    "Изображение недоступно"
   ]
 }

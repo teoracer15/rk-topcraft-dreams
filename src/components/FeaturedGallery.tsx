@@ -3,21 +3,20 @@ import { useEffect, useRef, useState } from "react";
 import { PhotoDate } from "@/components/ProjectFeatures";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  LayoutGrid,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import {
   FEATURED_PROJECTS,
   type FeaturedPhoto,
   type FeaturedProject,
 } from "@/data/featured-gallery";
-
-function responsiveSources(photo: FeaturedPhoto) {
-  if (!photo.small || !photo.width || !photo.height) return undefined;
-  const smallWidth = Math.round((800 * photo.width) / Math.max(photo.width, photo.height));
-  return photo.small + " " + smallWidth + "w, " + photo.large + " " + photo.width + "w";
-}
-
-const roundBtn =
-  "inline-flex h-12 w-12 shrink-0 items-center justify-center border transition disabled:opacity-40";
 
 const selections = [
   [
@@ -115,20 +114,40 @@ export function ProjectViewer({
   onRestoreFocus: () => void;
 }) {
   const { t } = useLanguage();
-  const start = useRef<{ x: number; y: number } | null>(null);
+  const start = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const stage = useRef<HTMLDivElement>(null);
+  const [strip, setStrip] = useState(false);
+  const [zoom, setZoom] = useState(false);
   const count = project?.photos.length ?? 0;
-  const photo: FeaturedPhoto | undefined = project?.photos[index];
+  const photo = project?.photos[index];
   const many = count > 1;
 
   useEffect(() => {
-    thumbRefs.current[index]?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [index, project]);
+    if (!photo) {
+      setStrip(false);
+      setZoom(false);
+    }
+    if (strip) thumbRefs.current[index]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [index, photo, strip]);
 
-  const step = (delta: number) => {
-    if (many) onIndex((index + delta + count) % count);
-  };
-
+  function select(i: number) {
+    setZoom(false);
+    onIndex(i);
+  }
+  function step(delta: number) {
+    if (many) select((index + delta + count) % count);
+  }
+  function toggleZoom(x = 0.5, y = 0.5) {
+    const box = stage.current;
+    if (!box) return;
+    setZoom(!zoom);
+    if (!zoom)
+      requestAnimationFrame(() => {
+        box.scrollLeft = x * box.scrollWidth - box.clientWidth / 2;
+        box.scrollTop = y * box.scrollHeight - box.clientHeight / 2;
+      });
+  }
   return (
     <Dialog.Root
       open={Boolean(project && photo)}
@@ -140,138 +159,179 @@ export function ProjectViewer({
         <Dialog.Overlay className="fixed inset-0 z-[100] bg-teal-deep" />
         {project && photo && (
           <Dialog.Content
+            className="rk-viewer fixed inset-0 z-[101] text-ivory outline-hidden"
             aria-describedby={undefined}
             onCloseAutoFocus={(e) => {
               e.preventDefault();
               onRestoreFocus();
             }}
-            className="fixed inset-0 z-[101] flex flex-col text-ivory outline-hidden"
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") {
+            onEscapeKeyDown={(e) => {
+              if (zoom) {
                 e.preventDefault();
-                step(1);
+                setZoom(false);
               }
-              if (e.key === "ArrowLeft") {
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
                 e.preventDefault();
-                step(-1);
+                step(e.key === "ArrowRight" ? 1 : -1);
               }
             }}
           >
-            <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 md:px-8 md:py-5">
-              <div className="min-w-0">
-                <Dialog.Title className="truncate font-serif text-xl text-ivory md:text-2xl">
-                  {t(project.name)}
-                </Dialog.Title>
-                <p
-                  className="mt-1 text-[0.62rem] uppercase tracking-[0.26em] text-clay-soft"
-                  aria-live="polite"
+            <header className="rk-tools">
+              <Dialog.Title className="min-w-0 truncate font-serif text-lg md:text-2xl">
+                {t(project.name)}
+              </Dialog.Title>
+              <span className="rk-counter" aria-live="polite">
+                <span className="sr-only">{t("Photo")} </span>
+                {index + 1} / {count}
+              </span>
+              <div className="flex items-center ml-auto">
+                {many && (
+                  <button
+                    type="button"
+                    aria-label={t("Thumbnails")}
+                    title={t("Thumbnails")}
+                    aria-pressed={strip}
+                    onClick={() => setStrip(!strip)}
+                  >
+                    <LayoutGrid size={18} />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  aria-label={t(zoom ? "Zoom out" : "Zoom in")}
+                  title={t(zoom ? "Zoom out" : "Zoom in")}
+                  onClick={() => toggleZoom()}
                 >
-                  {t("Photo")} {index + 1} / {count}
-                </p>
+                  {zoom ? <ZoomOut size={20} /> : <ZoomIn size={20} />}
+                </button>
+                <Dialog.Close aria-label={t("Close")} title={t("Close")}>
+                  <X size={21} />
+                </Dialog.Close>
               </div>
-              <Dialog.Close className="inline-flex h-11 shrink-0 items-center gap-2 border border-ivory/40 px-4 text-[0.68rem] uppercase tracking-[0.24em] text-ivory transition hover:border-clay-soft hover:text-clay-soft">
-                {t("Close")} <X className="h-4 w-4" />
-              </Dialog.Close>
             </header>
-
-            <figure className="flex min-h-0 flex-1 flex-col">
+            <figure className="rk-frame">
               <div
-                className="flex min-h-0 flex-1 touch-pan-y touch-pinch-zoom items-center justify-center px-4 md:px-8"
+                className="rk-stage"
+                data-zoom={zoom}
+                ref={stage}
                 onPointerDown={(e) => {
                   if (!e.isPrimary || e.button !== 0) {
                     start.current = null;
                     return;
                   }
-                  start.current = { x: e.clientX, y: e.clientY };
-                  e.currentTarget.setPointerCapture(e.pointerId);
+                  const box = e.currentTarget;
+                  start.current = {
+                    x: e.clientX,
+                    y: e.clientY,
+                    left: box.scrollLeft,
+                    top: box.scrollTop,
+                  };
+                  box.setPointerCapture(e.pointerId);
+                }}
+                onPointerMove={(e) => {
+                  const pos = start.current;
+                  if (!zoom || !pos || !e.isPrimary) return;
+                  e.currentTarget.scrollLeft = pos.left + pos.x - e.clientX;
+                  e.currentTarget.scrollTop = pos.top + pos.y - e.clientY;
                 }}
                 onPointerCancel={() => {
                   start.current = null;
                 }}
                 onPointerUp={(e) => {
                   if (!start.current) return;
-                  const dx = e.clientX - start.current.x;
-                  const dy = e.clientY - start.current.y;
+                  const dx = e.clientX - start.current.x,
+                    dy = e.clientY - start.current.y;
                   start.current = null;
-                  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
+                  if (!zoom && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3)
+                    step(dx < 0 ? 1 : -1);
+                  else if (Math.hypot(dx, dy) < 7) {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    toggleZoom(
+                      (e.clientX - rect.left) / rect.width,
+                      (e.clientY - rect.top) / rect.height,
+                    );
+                  }
                 }}
               >
-                <img
-                  key={photo.id}
-                  src={photo.large}
-                  srcSet={responsiveSources(photo)}
-                  sizes="100vw"
-                  alt={t(photo.caption)}
-                  draggable={false}
-                  width={photo.width}
-                  height={photo.height}
-                  decoding="async"
-                  className="h-auto max-h-full w-auto max-w-full object-contain"
-                />
+                <div className="rk-canvas" key={photo.id}>
+                  <img
+                    key={photo.id}
+                    src={photo.large}
+                    onLoad={(e) => {
+                      const image = e.currentTarget;
+                      image.parentElement?.style.setProperty(
+                        "--photo-ratio",
+                        String(image.naturalWidth / image.naturalHeight),
+                      );
+                    }}
+                    alt={t(photo.caption)}
+                    draggable={false}
+                    decoding="async"
+                  />
+                </div>
               </div>
-              <figcaption className="flex flex-wrap items-center justify-center gap-3 px-4 pt-4 text-center md:px-8">
-                <span className="border border-ivory/35 px-3 py-1.5 text-xs text-ivory">
-                  {t(photo.kind)}
-                </span>
-                <span className="text-sm text-ivory/90 md:text-base">{t(photo.caption)}</span>
+              <figcaption className="rk-caption" aria-live="polite">
+                <span>{t(photo.kind)}</span>
+                <span>{t(photo.caption)}</span>
                 <PhotoDate photo={photo} />
               </figcaption>
-            </figure>
-
-            {many && (
-              <div className="px-4 pb-4 pt-4 md:px-8 md:pb-6">
-                <div className="flex items-center justify-center gap-4">
+              {many && (
+                <>
                   <button
                     type="button"
+                    className="rk-arrow rk-prev"
                     aria-label={t("Previous photo")}
                     onClick={() => step(-1)}
-                    className={`${roundBtn} border-ivory/40 text-ivory hover:border-clay-soft hover:text-clay-soft`}
                   >
-                    <ChevronLeft className="h-5 w-5" />
+                    <ChevronLeft />
                   </button>
-                  <span
-                    className="min-w-16 text-center text-[0.68rem] uppercase tracking-[0.26em] text-ivory/70"
-                    aria-hidden="true"
-                  >
-                    {index + 1} / {count}
-                  </span>
                   <button
                     type="button"
+                    className="rk-arrow rk-next"
                     aria-label={t("Next photo")}
                     onClick={() => step(1)}
-                    className={`${roundBtn} border-ivory/40 text-ivory hover:border-clay-soft hover:text-clay-soft`}
                   >
-                    <ChevronRight className="h-5 w-5" />
+                    <ChevronRight />
                   </button>
-                </div>
-                <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
-                  {project.photos.map((p, i) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      ref={(el) => {
-                        thumbRefs.current[i] = el;
-                      }}
-                      aria-label={`${t("Photo")} ${i + 1} · ${t(p.kind)}, ${t(p.caption)}`}
-                      aria-current={i === index ? "true" : undefined}
-                      onClick={() => onIndex(i)}
-                      className={`h-14 w-20 shrink-0 overflow-hidden border-2 transition ${i === index ? "border-clay opacity-100" : "border-transparent opacity-60 hover:opacity-100"}`}
-                    >
-                      <img
-                        src={p.small ?? p.large}
-                        alt=""
-                        width={80}
-                        height={56}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
+                </>
+              )}
+            </figure>
+            {many && strip && (
+              <div className="flex shrink-0 gap-2 overflow-x-auto px-3 pb-2">
+                {project.photos.map((p, i) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    ref={(el) => {
+                      thumbRefs.current[i] = el;
+                    }}
+                    aria-current={i === index ? "true" : undefined}
+                    aria-label={
+                      t("Photo") + " " + (i + 1) + " · " + t(p.kind) + ", " + t(p.caption)
+                    }
+                    onClick={() => select(i)}
+                    className={
+                      "h-14 w-20 shrink-0 overflow-hidden border-2 " +
+                      (i === index
+                        ? "border-clay"
+                        : "border-transparent opacity-60 hover:opacity-100")
+                    }
+                  >
+                    <img
+                      src={p.small ?? p.large}
+                      alt=""
+                      width={80}
+                      height={56}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                ))}
               </div>
             )}
-            {!many && <div className="pb-6" />}
           </Dialog.Content>
         )}
       </Dialog.Portal>

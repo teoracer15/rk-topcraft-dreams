@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { photoDates, type FeaturedPhoto, type FeaturedProject } from "@/data/featured-gallery";
-import facade from "@/assets/gr/villa-hero.jpg.asset.json";
+import facade from "@/assets/gr/villa-66.jpg.asset.json";
 import { useLanguage } from "@/lib/language";
 
 const roca = "la-roca-de-san-diego";
@@ -61,6 +61,8 @@ const plans: Record<string, Room[]> = {
     ["Kitchen", "View from the kitchen island", 35, 34],
     ["Living room", "Living area overlooking the terrace", 61, 34],
     ["Pool", "Poolside exterior", 55, 81],
+    ["Bedroom", "Primary bedroom, window side", 16, 56],
+    ["Bathroom", "Bathroom vanity and shower", 14.5, 29],
   ],
   [roca]: [
     ["Living room", "Living room and dining area", 29, 30],
@@ -89,10 +91,31 @@ function RoomPlan({ collection, onOpen }: Props) {
   const measured = collection.slug === "valle-romano";
   const photo = collection.photos.find((item) => item.caption === rooms[selected][1]);
   if (!photo) return null;
+  const roomTabs = (
+    <div className="flex flex-wrap gap-2">
+      {rooms.map(([name], i) => (
+        <button
+          type="button"
+          key={name}
+          className="rk-choice"
+          aria-pressed={i === selected}
+          onClick={() => select(i)}
+        >
+          {i + 1} · {t(name)}
+        </button>
+      ))}
+    </div>
+  );
   return (
-    <section className="space-y-5">
+    <section id="rooms" className="scroll-mt-20 space-y-5">
       <h2 className="font-serif text-4xl">{t("Explore the spaces")}</h2>
-      <div className="grid gap-6 md:grid-cols-[2fr_3fr]">
+      <div
+        className={
+          measured
+            ? "grid gap-4 md:grid-cols-[4fr_7fr] md:gap-6"
+            : "grid gap-6 md:grid-cols-[2fr_3fr]"
+        }
+      >
         <div>
           <div className={"rk-plan " + (measured ? "rk-drawing" : "rk-diagram")}>
             {rooms.map(([name, , x, y], i) => (
@@ -108,30 +131,20 @@ function RoomPlan({ collection, onOpen }: Props) {
               </button>
             ))}
           </div>
-          <p className="my-3 text-xs text-muted-foreground">
+          <p className="mt-3 mb-2 text-sm text-muted-foreground">
             {t(measured ? "Ground floor" : "Illustrative room guide · not to scale")}
           </p>
-          <div className="flex flex-wrap gap-2">
-            {rooms.map(([name], i) => (
-              <button
-                type="button"
-                key={name}
-                className="rk-choice"
-                aria-pressed={i === selected}
-                onClick={() => select(i)}
-              >
-                {i + 1} · {t(name)}
-              </button>
-            ))}
-          </div>
+          {!measured && roomTabs}
         </div>
         <button
           type="button"
-          className="text-left self-start"
+          className="text-left self-start cursor-zoom-in"
           onClick={(e) => onOpen(photo, e.currentTarget)}
         >
           <img
-            className="aspect-[3/2] w-full object-cover"
+            className={
+              measured ? "aspect-video w-full object-contain" : "aspect-[3/2] w-full object-cover"
+            }
             loading="lazy"
             src={photo.large}
             alt={t(photo.caption)}
@@ -141,6 +154,7 @@ function RoomPlan({ collection, onOpen }: Props) {
           </span>
         </button>
       </div>
+      {measured && <div className="rk-room-tabs">{roomTabs}</div>}
     </section>
   );
 }
@@ -148,42 +162,92 @@ function RoomPlan({ collection, onOpen }: Props) {
 function Comparison({ site }: { site: FeaturedPhoto }) {
   const { t } = useLanguage();
   const [position, setPosition] = useState(50);
+  const [unavailable, setUnavailable] = useState(false);
   return (
-    <section>
+    <section id="comparison" className="scroll-mt-20">
       <h2 className="mb-6 font-serif text-4xl">{t("From design to site")}</h2>
-      <div className="relative mx-auto aspect-[2/1] overflow-hidden bg-muted focus-within:ring-2 focus-within:ring-clay">
-        <img
-          src={facade.url}
-          alt={t("Architectural render")}
-          className="rk-elevation"
-          loading="lazy"
-        />
-        <div className="absolute inset-0" style={{ clipPath: "inset(0 0 0 " + position + "%)" }}>
-          <img src={site.large} alt={t(site.caption)} className="rk-site" loading="lazy" />
-        </div>
-        <div
-          aria-hidden
-          className="absolute inset-y-0 w-px bg-ivory"
-          style={{ left: position + "%" }}
-        >
-          <span className="absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ivory text-ink">
-            ↔
-          </span>
-        </div>
-        <input
-          aria-label={t("From design to site")}
-          type="range"
-          min={0}
-          max={100}
-          value={position}
-          onChange={(e) => setPosition(Number(e.currentTarget.value))}
-          className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
-        />
-      </div>
-      <div className="mt-3 flex justify-between text-sm">
-        <span>{t("Architectural render")}</span>
-        <span>{t("Site photograph")}</span>
-      </div>
+      {unavailable ? (
+        <p role="status">{t("Image unavailable")}</p>
+      ) : (
+        <>
+          <div className="relative mx-auto aspect-[2/1] overflow-hidden bg-muted focus-within:ring-2 focus-within:ring-clay">
+            <div
+              className="absolute inset-0"
+              style={{ clipPath: "inset(0 " + (100 - position) + "% 0 0)" }}
+            >
+              <img
+                src={facade.url}
+                alt={t("Architectural render")}
+                className="rk-elevation"
+                onError={() => setUnavailable(true)}
+              />
+            </div>
+            <div
+              className="absolute inset-0"
+              style={{ clipPath: "inset(0 0 0 " + position + "%)" }}
+            >
+              <img
+                src={site.large}
+                alt={t(site.caption)}
+                className="rk-site"
+                onError={() => setUnavailable(true)}
+              />
+            </div>
+            <div
+              aria-hidden
+              className="absolute inset-y-0 w-px bg-ivory"
+              style={{ left: position + "%" }}
+            >
+              <span className="absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ivory text-ink">
+                ↔
+              </span>
+            </div>
+            <input
+              aria-label={t("From design to site")}
+              type="range"
+              aria-valuetext={
+                t("Architectural render") +
+                " " +
+                position +
+                "%, " +
+                t("Site photograph") +
+                " " +
+                (100 - position) +
+                "%"
+              }
+              min={0}
+              max={100}
+              value={position}
+              onChange={(e) => setPosition(Number(e.currentTarget.value))}
+              className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
+            />
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2 text-sm">
+            <button
+              type="button"
+              className="min-h-11 text-left hover:underline"
+              onClick={() => setPosition(100)}
+            >
+              {t("Architectural render")}
+            </button>
+            <button
+              type="button"
+              aria-label={t("From design to site")}
+              className="size-11 shrink-0 text-xl text-ink"
+              onClick={() => setPosition(50)}
+            >
+              ↔
+            </button>
+            <button
+              type="button"
+              className="min-h-11 text-right hover:underline"
+              onClick={() => setPosition(0)}
+            >
+              {t("Site photograph")}
+            </button>
+          </div>
+        </>
+      )}
     </section>
   );
 }
