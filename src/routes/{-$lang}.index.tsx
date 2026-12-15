@@ -545,10 +545,10 @@ const pillars = [
   },
   {
     icon: Languages,
-    num: 4,
+    num: 3,
     suffix: "",
     label: "Languages spoken",
-    note: "English · Spanish · German · Russian — full-cycle support.",
+    note: "Project updates in English, Spanish and Russian.",
   },
 ];
 
@@ -895,7 +895,7 @@ const faqs = [
   },
   {
     q: "Do you work with overseas clients remotely?",
-    a: "Regularly. We provide English, Spanish and German communication, weekly written progress reports and video walkthroughs so you can follow the build from abroad.",
+    a: "Yes. You can follow the work from abroad through written updates and video walkthroughs in English, Spanish or Russian.",
   },
   {
     q: "How long does a villa build typically take?",
@@ -1032,7 +1032,7 @@ function ContactCTA() {
             <ContactRow
               icon={Languages}
               label={t("Languages")}
-              value={t("English · Spanish · German · Russian")}
+              value={t("English · Spanish · Russian")}
             />
             <ContactRow icon={ShieldCheck} label="NIF" value="B75276881" />
           </dl>

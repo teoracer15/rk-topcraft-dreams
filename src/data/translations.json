@@ -609,10 +609,10 @@
     "Projekt betreuen lassen",
     "Обсудить управление"
   ],
-  "English · Spanish · German · Russian — full-cycle support.": [
-    "Inglés, español, alemán y ruso en todas las fases.",
-    "Englisch, Spanisch, Deutsch und Russisch in allen Phasen.",
-    "Сопровождение на английском, испанском, немецком и русском."
+  "Project updates in English, Spanish and Russian.": [
+    "Información sobre la obra en inglés, español y ruso.",
+    "Projektberichte auf Englisch, Spanisch und Russisch.",
+    "Отчёты о ходе работ на английском, испанском и русском языках."
   ],
   "Initial Analysis": [
     "Análisis inicial",
@@ -709,10 +709,10 @@
     "Betreuen Sie Kunden im Ausland?",
     "Можно ли следить за стройкой из другой страны?"
   ],
-  "Regularly. We provide English, Spanish and German communication, weekly written progress reports and video walkthroughs so you can follow the build from abroad.": [
-    "Sí. Ofrecemos atención en inglés, español y alemán, informes semanales por escrito y visitas en vídeo.",
-    "Ja. Wir bieten Kommunikation auf Englisch, Spanisch und Deutsch sowie wöchentliche Berichte und Videorundgänge.",
-    "Да. Общаемся на английском, испанском и немецком, отправляем еженедельные отчёты и видеообзоры."
+  "Yes. You can follow the work from abroad through written updates and video walkthroughs in English, Spanish or Russian.": [
+    "Sí. Puedes seguir la obra desde el extranjero con informes escritos y visitas en vídeo en inglés, español o ruso.",
+    "Ja. Mit schriftlichen Berichten und Videorundgängen auf Englisch, Spanisch oder Russisch können Sie die Arbeiten aus dem Ausland verfolgen.",
+    "Да. Вы можете следить за ходом работ из-за границы с помощью письменных отчётов и видеообзоров на английском, испанском или русском языке."
   ],
   "How long does a villa build typically take?": [
     "¿Cuánto suele tardar la construcción de una villa?",
@@ -1029,10 +1029,10 @@
     "Versand fehlgeschlagen. Bitte per WhatsApp oder E-Mail kontaktieren.",
     "Ошибка отправки. Напишите в WhatsApp или на электронную почту."
   ],
-  "English · Spanish · German · Russian": [
-    "Inglés · Español · Alemán · Ruso",
-    "Englisch · Spanisch · Deutsch · Russisch",
-    "Английский · Испанский · Немецкий · Русский"
+  "English · Spanish · Russian": [
+    "Inglés · Español · Ruso",
+    "Englisch · Spanisch · Russisch",
+    "Английский · Испанский · Русский"
   ],
   "Villa Construction": [
     "Construcción de villas",
