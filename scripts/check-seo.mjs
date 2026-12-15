@@ -53,6 +53,12 @@ for (const path of paths) {
       );
     }
     assert.match(html, /<h1[ >]/);
+    assert.equal(html.match(/<main[ >]/g)?.length, 1, canonical);
+    if (path.startsWith("/projects/")) {
+      assert.match(html, /href="#project-content"/);
+      assert.match(html, /<main id="project-content" aria-labelledby="project-title"/);
+      assert.match(html, /<h1 id="project-title"/);
+    }
     const imagePath = "/share/" + (path.split("/").pop() || "home") + ".jpg";
     assert.ok(head.includes('property="og:image" content="' + origin + imagePath + '"'), canonical);
     assert.ok(

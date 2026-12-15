@@ -96,8 +96,13 @@ function ProjectDetail() {
 
   return (
     <div className="min-h-screen bg-background text-ink">
-      {/* Top bar */}
-      <div className="border-b border-border/70 bg-ivory/85 backdrop-blur-md sticky top-0 z-40">
+      <a
+        href="#project-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:px-5 focus:py-3 focus:text-ivory"
+      >
+        {t("Skip to project")}
+      </a>
+      <header className="border-b border-border/70 bg-ivory/85 backdrop-blur-md sticky top-0 z-40">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 md:px-10">
           <Link
             to="/{-$lang}/projects"
@@ -113,214 +118,228 @@ function ProjectDetail() {
             </Link>
           </div>
         </div>
-      </div>
+      </header>
 
-      {hero && (
-        <div className="mx-auto max-w-7xl md:px-10 md:pt-6">
-          <button
-            type="button"
-            aria-label={t(hero.kind) + " · " + t(hero.caption)}
-            onClick={(event) => openPhoto(hero, event.currentTarget)}
-            className="group relative block rk-project-opening aspect-[3/2] w-full cursor-zoom-in overflow-hidden bg-muted focus-visible:outline-2 focus-visible:outline-clay sm:aspect-video lg:aspect-[2/1]"
-          >
-            <img
-              style={{ viewTransitionName: "project-" + project.slug }}
-              src={hero.large}
-              srcSet={
-                hero.small && hero.width && hero.height
-                  ? hero.small +
-                    " " +
-                    Math.round((800 * hero.width) / Math.max(hero.width, hero.height)) +
-                    "w, " +
-                    hero.large +
-                    " " +
-                    hero.width +
-                    "w"
-                  : undefined
-              }
-              sizes="(min-width: 1280px) 1200px, (min-width: 768px) calc(100vw - 80px), 100vw"
-              width={hero.width}
-              height={hero.height}
-              alt={t(hero.caption)}
-              fetchPriority="high"
-              className="h-full w-full object-cover object-[50%_30%] motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.02]"
-            />
-            <span className="absolute bottom-4 right-4 grid size-10 place-items-center bg-ink/70 text-ivory group-hover:bg-ink">
-              <Expand aria-hidden="true" className="size-4" />
-            </span>
-          </button>
-        </div>
-      )}
-
-      <section
-        className={`mx-auto max-w-7xl px-6 pb-10 md:px-10 ${hero ? "pt-6 md:pt-7" : "pt-16 md:pt-24"}`}
+      <main
+        id="project-content"
+        aria-labelledby="project-title"
+        tabIndex={-1}
+        className="scroll-mt-20"
       >
-        <div className="flex flex-wrap items-center gap-4">
-          {project.status && <StatusBadge status={project.status} />}
-          <span className="text-sm">{t(forSale ? "For sale" : "Private commission")}</span>
-        </div>
-        <h1 className="font-serif text-5xl md:text-6xl leading-[1.06] text-ink max-w-4xl [&:not(:first-child)]:mt-3">
-          {t(project.name)}
-        </h1>
-        {forSale && (
-          <div className="rk-sale-actions mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-y border-border py-5">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink/85">
-              {project.facts.bedrooms && (
-                <span className="inline-flex items-center gap-2">
-                  <BedDouble aria-hidden className="size-5" />
-                  {t(project.facts.bedrooms.split(" ")[0] + " bedrooms")}
-                </span>
-              )}
-              {project.facts.bathrooms && (
-                <span className="inline-flex items-center gap-2">
-                  <Bath aria-hidden className="size-5" />
-                  {t(project.facts.bathrooms.split(" ")[0] + " bathrooms")}
-                </span>
-              )}
-              {project.facts.buildSize && <span>{t(project.facts.buildSize).split(" · ")[0]}</span>}
+        {hero && (
+          <div className="mx-auto max-w-7xl md:px-10 md:pt-6">
+            <button
+              type="button"
+              aria-label={t(hero.kind) + " · " + t(hero.caption)}
+              onClick={(event) => openPhoto(hero, event.currentTarget)}
+              className="group relative block rk-project-opening aspect-[3/2] w-full cursor-zoom-in overflow-hidden bg-muted focus-visible:outline-2 focus-visible:outline-clay sm:aspect-video lg:aspect-[2/1]"
+            >
+              <img
+                style={{ viewTransitionName: "project-" + project.slug }}
+                src={hero.large}
+                srcSet={
+                  hero.small && hero.width && hero.height
+                    ? hero.small +
+                      " " +
+                      Math.round((800 * hero.width) / Math.max(hero.width, hero.height)) +
+                      "w, " +
+                      hero.large +
+                      " " +
+                      hero.width +
+                      "w"
+                    : undefined
+                }
+                sizes="(min-width: 1280px) 1200px, (min-width: 768px) calc(100vw - 80px), 100vw"
+                width={hero.width}
+                height={hero.height}
+                alt={t(hero.caption)}
+                fetchPriority="high"
+                className="h-full w-full object-cover object-[50%_30%] motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.02]"
+              />
+              <span className="absolute bottom-4 right-4 grid size-10 place-items-center bg-ink/70 text-ivory group-hover:bg-ink">
+                <Expand aria-hidden="true" className="size-4" />
+              </span>
+            </button>
+          </div>
+        )}
+
+        <section
+          className={`mx-auto max-w-7xl px-6 pb-10 md:px-10 ${hero ? "pt-6 md:pt-7" : "pt-16 md:pt-24"}`}
+        >
+          <div className="flex flex-wrap items-center gap-4">
+            {project.status && <StatusBadge status={project.status} />}
+            <span className="text-sm">{t(forSale ? "For sale" : "Private commission")}</span>
+          </div>
+          <h1
+            id="project-title"
+            className="font-serif text-5xl md:text-6xl leading-[1.06] text-ink max-w-4xl [&:not(:first-child)]:mt-3"
+          >
+            {t(project.name)}
+          </h1>
+          {forSale && (
+            <div className="rk-sale-actions mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-y border-border py-5">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink/85">
+                {project.facts.bedrooms && (
+                  <span className="inline-flex items-center gap-2">
+                    <BedDouble aria-hidden className="size-5" />
+                    {t(project.facts.bedrooms.split(" ")[0] + " bedrooms")}
+                  </span>
+                )}
+                {project.facts.bathrooms && (
+                  <span className="inline-flex items-center gap-2">
+                    <Bath aria-hidden className="size-5" />
+                    {t(project.facts.bathrooms.split(" ")[0] + " bathrooms")}
+                  </span>
+                )}
+                {project.facts.buildSize && (
+                  <span>{t(project.facts.buildSize).split(" · ")[0]}</span>
+                )}
+              </div>
+              <div className="grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap">
+                <a
+                  href={enquiryUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 bg-clay px-3 py-3 text-center text-xs font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:bg-clay-soft sm:px-5 sm:tracking-[0.1em]"
+                >
+                  {t("Arrange a viewing")} <ArrowUpRight aria-hidden className="size-4" />
+                </a>
+                <a
+                  className="inline-flex min-h-12 items-center justify-center gap-3 border border-ink/60 px-5 py-3 text-sm transition-colors hover:bg-ink hover:text-ivory"
+                  download
+                  href={`/projects/${project.slug}-${lang}.pdf`}
+                >
+                  {t("Download brochure")} · PDF <Download aria-hidden className="size-4" />
+                </a>
+              </div>
             </div>
-            <div className="grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap">
+          )}
+          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-ink/80">
+            {t(project.summary)}
+          </p>
+          {project.location && (
+            <p className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">
+              <MapPin className="h-4 w-4" />
+              {t(project.location)}
+            </p>
+          )}
+          <p className="mt-4 text-xs uppercase tracking-[0.24em] text-clay">{t(project.type)}</p>
+        </section>
+
+        {/* Body */}
+        <section className="mx-auto max-w-7xl px-6 pb-12 pt-4 md:px-10 md:pb-16">
+          <div className="grid gap-16 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <h2 className="font-serif text-3xl text-ink">{t("Project scope")}</h2>
+              <div className="mt-6 space-y-6 font-sans text-base leading-relaxed text-ink/85">
+                <p>{t(project.description)}</p>
+                {project.longDescription && <p>{t(project.longDescription)}</p>}
+              </div>
+            </div>
+
+            {facts.length > 0 && (
+              <aside className="md:col-span-5">
+                <div className="bg-card border border-border/70 p-8">
+                  <p className="eyebrow text-clay">{t("Key facts")}</p>
+                  <dl className="mt-6 divide-y divide-border/70">
+                    {facts.map(([label, value]) => (
+                      <Fact key={label} k={label} v={value} />
+                    ))}
+                  </dl>
+                </div>
+              </aside>
+            )}
+          </div>
+        </section>
+
+        {collection && (
+          <ProjectFeatures key={project.slug} collection={collection} onOpen={openPhoto} />
+        )}
+        {collection && (
+          <section
+            className={
+              collection.photos.length > 1 ? "mx-auto max-w-7xl px-6 pb-16 md:px-10 md:pb-24" : ""
+            }
+          >
+            {collection.photos.length > 1 && (
+              <>
+                <h2 className="mb-8 border-t border-border pt-10 font-serif text-4xl">
+                  {t("Project gallery")}
+                </h2>
+                <CaseStudyPhotos collection={collection} hero={hero} onOpen={openPhoto} />
+              </>
+            )}
+            <ProjectViewer
+              project={index === null ? undefined : collection}
+              index={index ?? 0}
+              onIndex={setIndex}
+              onClose={() => setIndex(null)}
+              onRestoreFocus={() => opener.current?.focus({ preventScroll: true })}
+            />
+          </section>
+        )}
+
+        {/* CTA */}
+        <section className="border-t border-border/70 bg-teal-deep text-ivory">
+          <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20 text-center">
+            <p className="eyebrow text-clay-soft">{t("Enquire")}</p>
+            <h2 className="mt-6 font-serif text-4xl md:text-6xl">
+              {t(forSale ? "Interested in this property?" : "Want to discuss a similar project?")}
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl font-sans text-base text-ivory/80">
+              {t(
+                forSale
+                  ? "Arrange a private viewing or request full specifications, plans and availability."
+                  : "Tell us what you are planning and where you are in the process.",
+              )}
+            </p>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <a
                 href={enquiryUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 bg-clay px-3 py-3 text-center text-xs font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:bg-clay-soft sm:px-5 sm:tracking-[0.1em]"
+                className="group inline-flex items-center gap-3 bg-clay px-7 py-4 text-xs font-medium uppercase tracking-[0.24em] text-ivory hover:bg-clay-soft transition"
               >
-                {t("Arrange a viewing")} <ArrowUpRight aria-hidden className="size-4" />
+                <MessageCircle className="h-4 w-4" />
+                {t(forSale ? "Arrange a viewing" : "Discuss a similar project")} · WhatsApp
               </a>
-              <a
-                className="inline-flex min-h-12 items-center justify-center gap-3 border border-ink/60 px-5 py-3 text-sm transition-colors hover:bg-ink hover:text-ivory"
-                download
-                href={`/projects/${project.slug}-${lang}.pdf`}
-              >
-                {t("Download brochure")} · PDF <Download aria-hidden className="size-4" />
-              </a>
-            </div>
-          </div>
-        )}
-        <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-ink/80">
-          {t(project.summary)}
-        </p>
-        {project.location && (
-          <p className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-muted-foreground">
-            <MapPin className="h-4 w-4" />
-            {t(project.location)}
-          </p>
-        )}
-        <p className="mt-4 text-xs uppercase tracking-[0.24em] text-clay">{t(project.type)}</p>
-      </section>
-
-      {/* Body */}
-      <section className="mx-auto max-w-7xl px-6 pb-12 pt-4 md:px-10 md:pb-16">
-        <div className="grid gap-16 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <h2 className="font-serif text-3xl text-ink">{t("Project scope")}</h2>
-            <div className="mt-6 space-y-6 font-sans text-base leading-relaxed text-ink/85">
-              <p>{t(project.description)}</p>
-              {project.longDescription && <p>{t(project.longDescription)}</p>}
-            </div>
-          </div>
-
-          {facts.length > 0 && (
-            <aside className="md:col-span-5">
-              <div className="bg-card border border-border/70 p-8">
-                <p className="eyebrow text-clay">{t("Key facts")}</p>
-                <dl className="mt-6 divide-y divide-border/70">
-                  {facts.map(([label, value]) => (
-                    <Fact key={label} k={label} v={value} />
-                  ))}
-                </dl>
-              </div>
-            </aside>
-          )}
-        </div>
-      </section>
-
-      {collection && (
-        <ProjectFeatures key={project.slug} collection={collection} onOpen={openPhoto} />
-      )}
-      {collection && (
-        <section
-          className={
-            collection.photos.length > 1 ? "mx-auto max-w-7xl px-6 pb-16 md:px-10 md:pb-24" : ""
-          }
-        >
-          {collection.photos.length > 1 && (
-            <>
-              <h2 className="mb-8 border-t border-border pt-10 font-serif text-4xl">
-                {t("Project gallery")}
-              </h2>
-              <CaseStudyPhotos collection={collection} hero={hero} onOpen={openPhoto} />
-            </>
-          )}
-          <ProjectViewer
-            project={index === null ? undefined : collection}
-            index={index ?? 0}
-            onIndex={setIndex}
-            onClose={() => setIndex(null)}
-            onRestoreFocus={() => opener.current?.focus({ preventScroll: true })}
-          />
-        </section>
-      )}
-
-      {/* CTA */}
-      <section className="border-t border-border/70 bg-teal-deep text-ivory">
-        <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20 text-center">
-          <p className="eyebrow text-clay-soft">{t("Enquire")}</p>
-          <h2 className="mt-6 font-serif text-4xl md:text-6xl">
-            {t(forSale ? "Interested in this property?" : "Want to discuss a similar project?")}
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl font-sans text-base text-ivory/80">
-            {t(
-              forSale
-                ? "Arrange a private viewing or request full specifications, plans and availability."
-                : "Tell us what you are planning and where you are in the process.",
-            )}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href={enquiryUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-3 bg-clay px-7 py-4 text-xs font-medium uppercase tracking-[0.24em] text-ivory hover:bg-clay-soft transition"
-            >
-              <MessageCircle className="h-4 w-4" />
-              {t(forSale ? "Arrange a viewing" : "Discuss a similar project")} · WhatsApp
-            </a>
-            <Link
-              to="/{-$lang}"
-              params={{ lang: locale }}
-              hash="contact"
-              className="group inline-flex items-center gap-3 border border-ivory/40 px-7 py-4 text-xs font-medium uppercase tracking-[0.24em] text-ivory hover:bg-clay hover:border-clay transition"
-            >
-              {t("Contact form")}
-              <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Other projects */}
-      {PROJECTS.length > 1 && (
-        <section className="mx-auto max-w-7xl px-6 py-24 md:px-10">
-          <p className="eyebrow text-clay">{t("More current projects")}</p>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PROJECTS.filter((p) => p.slug !== project.slug).map((p) => (
               <Link
-                key={p.slug}
-                to="/{-$lang}/projects/$slug"
-                params={{ lang: locale, slug: p.slug }}
-                className="border border-border/70 p-6 hover:border-clay transition"
+                to="/{-$lang}"
+                params={{ lang: locale }}
+                hash="contact"
+                className="group inline-flex items-center gap-3 border border-ivory/40 px-7 py-4 text-xs font-medium uppercase tracking-[0.24em] text-ivory hover:bg-clay hover:border-clay transition"
               >
-                <p className="text-[0.6rem] uppercase tracking-[0.28em] text-ink/60">
-                  {t(p.location ?? p.type)}
-                </p>
-                <p className="mt-3 font-serif text-2xl text-ink">{t(p.name)}</p>
+                {t("Contact form")}
+                <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
-            ))}
+            </div>
           </div>
         </section>
-      )}
+
+        {/* Other projects */}
+        {PROJECTS.length > 1 && (
+          <nav className="mx-auto max-w-7xl px-6 py-24 md:px-10" aria-labelledby="related-projects">
+            <h2 id="related-projects" className="eyebrow text-clay">
+              {t("More current projects")}
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {PROJECTS.filter((p) => p.slug !== project.slug).map((p) => (
+                <Link
+                  key={p.slug}
+                  to="/{-$lang}/projects/$slug"
+                  params={{ lang: locale, slug: p.slug }}
+                  className="border border-border/70 p-6 hover:border-clay transition"
+                >
+                  <p className="text-[0.6rem] uppercase tracking-[0.28em] text-ink/60">
+                    {t(p.location ?? p.type)}
+                  </p>
+                  <p className="mt-3 font-serif text-2xl text-ink">{t(p.name)}</p>
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
+      </main>
     </div>
   );
 }
