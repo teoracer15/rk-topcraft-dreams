@@ -1,5 +1,6 @@
 // Run after the production build. Requests stay inside the local Nitro handler.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import app from "../.output/server/index.mjs";
 
 const origin = process.env.VITE_SITE_URL
@@ -52,6 +53,17 @@ for (const path of paths) {
       );
     }
     assert.match(html, /<h1[ >]/);
+    const imagePath = "/share/" + (path.split("/").pop() || "home") + ".jpg";
+    assert.ok(head.includes('property="og:image" content="' + origin + imagePath + '"'), canonical);
+    assert.ok(
+      head.includes('name="twitter:image" content="' + origin + imagePath + '"'),
+      canonical,
+    );
+    assert.match(head, /property="og:image:alt" content="[^"]+"/);
+    assert.equal(
+      readFileSync(new URL("../.output/public" + imagePath, import.meta.url)).readUInt16BE(0),
+      0xffd8,
+    );
     for (const doc of ["notice", "privacy", "cookies"]) {
       const legalPath = url(lang, "/legal/" + doc).slice(origin.length);
       assert.ok(html.includes('href="' + legalPath + '"'), canonical + " → " + legalPath);

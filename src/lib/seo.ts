@@ -57,6 +57,16 @@ export function missingPage() {
   return { meta: [{ title: "404 — RK Topcraft" }, { name: "robots", content: "noindex" }] };
 }
 
+const sharePhotos: Record<string, [string, string]> = {
+  home: ["Architectural render", "Villa at sunset"],
+  projects: ["Architectural render", "Seaside bedroom"],
+  "la-roca-de-san-diego": ["Architectural render", "Pool at dusk"],
+  "la-paloma": ["Architectural render", "Villa, garden and pool"],
+  "valle-romano": ["Architectural render", "Poolside exterior"],
+  "villa-aileens": ["Construction progress", "Excavation and site layout markings"],
+  "estepona-apartment": ["Construction progress", "Kitchen renovation (retouched)"],
+};
+
 export function pageHead(code: string | undefined, page: "home" | "projects" | CurrentProject) {
   const lang = language(code);
   if (!lang) return missingPage();
@@ -64,6 +74,10 @@ export function pageHead(code: string | undefined, page: "home" | "projects" | C
   const path = page === "home" ? "/" : page === "projects" ? "/projects" : "/projects/" + page.slug;
   const url = origin + localizedPath(lang, path);
   const words = copy[lang];
+  const key = typeof page === "string" ? page : page.slug;
+  const imageKey = Object.hasOwn(sharePhotos, key) ? key : "projects";
+  const imageUrl = origin + "/share/" + imageKey + ".jpg";
+  const imageAlt = sharePhotos[imageKey].map((label) => translate(lang, label)).join(" · ");
   const title =
     page === "home"
       ? words.home
@@ -85,7 +99,16 @@ export function pageHead(code: string | undefined, page: "home" | "projects" | C
       { property: "og:type", content: typeof page === "string" ? "website" : "article" },
       { property: "og:url", content: url },
       { property: "og:site_name", content: "RK Topcraft" },
+      { property: "og:image", content: imageUrl },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: imageAlt },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: imageUrl },
+      { name: "twitter:image:alt", content: imageAlt },
     ],
     links: [
       { rel: "canonical", href: url },
