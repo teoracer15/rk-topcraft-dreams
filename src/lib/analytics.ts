@@ -71,16 +71,20 @@ export function setAnalytics(expires: number) {
       ad_personalization: "denied",
     });
     gtag("consent", "update", { analytics_storage: "granted" });
-    gtag("js", new Date());
-    gtag("config", id, {
-      ...page,
+    // Apply defaults before bootstrap, which can auto-send the raw URL before config.
+    const defaults = {
+      page_location: page.page_location,
+      page_referrer: "",
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_expires: 180 * 86400,
       cookie_update: false,
       cookie_flags: "SameSite=Lax;Secure",
-    });
+    };
+    gtag("set", defaults);
+    gtag("js", new Date());
+    gtag("config", id, { ...defaults, ...page });
     const script = document.createElement("script");
     script.async = true;
     script.referrerPolicy = "no-referrer";
