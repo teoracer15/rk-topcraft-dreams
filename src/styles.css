@@ -445,3 +445,10 @@
 }
 @media(prefers-reduced-motion:reduce){.build-list button,.build-list svg{transition:none}}
 .rk-site-patch{mask-image:radial-gradient(ellipse 4% 31% at 49.35% 100%,black 79%,transparent 100%)}
+
+/* Keep links and keyboard focus reachable behind the non-modal consent panel. */
+html:has(#cookie-title) { scroll-padding-bottom: var(--rk-cookie-space); }
+body:has(#cookie-title) { padding-bottom: var(--rk-cookie-space); }
+@media (max-width: 767px) and (max-height: 740px) {
+  body:has(#cookie-title) #top { padding-bottom: min(27svh, 180px); }
+}

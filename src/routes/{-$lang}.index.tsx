@@ -1,4 +1,5 @@
 import { EnquiryPrivacy } from "@/components/Legal";
+import { trackSavedEnquiry } from "@/lib/analytics";
 import { localePrefix } from "@/lib/locales";
 import { pageHead, requireLanguage } from "@/lib/seo";
 import { LanguageMenu } from "@/components/Language";
@@ -984,6 +985,7 @@ function ContactCTA() {
       if (error) throw error;
       setForm({ name: "", email: "", type: form.type, message: "" });
       setStatus("sent");
+      trackSavedEnquiry();
     } catch {
       setErrorMsg("Something went wrong. Please try WhatsApp or email us directly.");
       setStatus("error");

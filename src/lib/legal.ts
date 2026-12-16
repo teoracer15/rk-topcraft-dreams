@@ -38,6 +38,10 @@ export const legal: Record<Lang, LegalCopy> = {
       ],
       privacy: [
         [
+          "Optional website analytics",
+          "If you accept, we use Google Analytics 4 (Google Ireland Limited) to understand which pages and projects visitors use and how often they contact us. We rely on your consent under GDPR Art. 6(1)(a). Google processes cookie identifiers, device, approximate location, page, language, brochure and contact clicks, and whether an enquiry was saved. We exclude form contents. You can refuse without losing any features or withdraw via Cookie settings in the footer. The international transfer information below also applies to analytics.",
+        ],
+        [
           "What we collect",
           "We ask for your name, email and project type to process the form. The message is optional. Please leave out sensitive data. Without the required details we cannot process the form. You can also call or email us. We receive whatever you choose to share in correspondence.",
         ],
@@ -65,7 +69,11 @@ export const legal: Record<Lang, LegalCopy> = {
       cookies: [
         [
           "Browsing the site",
-          "The site uses the page address for your language and keeps gallery choices in memory. Fonts load from this site. We do not set advertising or analytics cookies in the site code.",
+          "The site uses the page address for your language and keeps gallery choices in memory. Fonts load from this site.",
+        ],
+        [
+          "Cookie settings",
+          "We use local storage (rk-consent-v1) to remember your choice for 180 days. If you accept, Google Analytics uses _ga to distinguish visitors and _ga_JH7835G5Y5 for sessions, each configured for up to 180 days. Use Cookie settings in the footer to reject analytics and remove those cookies at any time. We do not use advertising cookies.",
         ],
         [
           "Technical storage",
@@ -105,6 +113,10 @@ export const legal: Record<Lang, LegalCopy> = {
       ],
       privacy: [
         [
+          "Analítica web opcional",
+          "Si aceptas, usamos Google Analytics 4 (Google Ireland Limited) para saber qué páginas y proyectos se visitan y con qué frecuencia recibimos consultas. La base jurídica es tu consentimiento conforme al art. 6.1.a del RGPD. Google trata identificadores de cookies, dispositivo, ubicación aproximada, página, idioma, clics en folletos y opciones de contacto, y si la consulta se ha guardado. Excluimos el contenido del formulario. Puedes rechazarlo sin perder funciones o retirar tu consentimiento en Configurar cookies al pie de página. La información sobre transferencias internacionales también se aplica a la analítica.",
+        ],
+        [
           "Datos que recogemos",
           "Para tramitar el formulario necesitamos tu nombre, correo electrónico y tipo de proyecto. El mensaje es opcional. Evita incluir datos sensibles. Sin los datos obligatorios no podemos gestionar el formulario. También puedes llamarnos o escribirnos. Recibimos la información que decidas compartir en tus comunicaciones.",
         ],
@@ -132,7 +144,11 @@ export const legal: Record<Lang, LegalCopy> = {
       cookies: [
         [
           "Navegación",
-          "El idioma depende de la dirección de la página y la selección de la galería se guarda en memoria. Las fuentes se cargan desde este sitio. El código de la web no instala cookies publicitarias ni de análisis.",
+          "El idioma depende de la dirección de la página y la selección de la galería se guarda en memoria. Las fuentes se cargan desde este sitio.",
+        ],
+        [
+          "Configurar cookies",
+          "El almacenamiento local (rk-consent-v1) recuerda tu elección durante 180 días. Si aceptas, Google Analytics usa _ga para distinguir visitantes y _ga_JH7835G5Y5 para las sesiones, ambas configuradas para un máximo de 180 días. Puedes rechazar la analítica y eliminar esas cookies en cualquier momento en Configurar cookies al pie de página. No usamos cookies publicitarias.",
         ],
         [
           "Almacenamiento técnico",
@@ -172,6 +188,10 @@ export const legal: Record<Lang, LegalCopy> = {
       ],
       privacy: [
         [
+          "Optionale Webanalyse",
+          "Mit Ihrer Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO nutzen wir Google Analytics 4 (Google Ireland Limited), um Seiten- und Projektaufrufe und die Häufigkeit von Anfragen auszuwerten. Google verarbeitet Cookie-Kennungen, Gerät, ungefähren Standort, Seite, Sprache, Klicks auf Broschüren und Kontaktoptionen sowie die erfolgreiche Speicherung einer Anfrage. Formularinhalte sind ausgeschlossen. Sie können ohne Funktionseinschränkungen ablehnen und Ihre Einwilligung über die Cookie-Einstellungen in der Fußzeile widerrufen. Die Hinweise zu internationalen Übermittlungen gelten auch für die Webanalyse.",
+        ],
+        [
           "Ihre Angaben",
           "Das Formular erfordert Name, E-Mail-Adresse und Projektart. Eine Nachricht ist freiwillig. Bitte geben Sie keine sensiblen Daten an. Ohne die Pflichtangaben können wir das Formular nicht verarbeiten. Sie können auch anrufen oder uns schreiben. Wir erhalten die von Ihnen mitgeteilten Informationen.",
         ],
@@ -199,7 +219,11 @@ export const legal: Record<Lang, LegalCopy> = {
       cookies: [
         [
           "Beim Besuch",
-          "Die Seitenadresse bestimmt die Sprache. Die Bildauswahl bleibt im Arbeitsspeicher. Schriftarten werden lokal geladen. Der Websitecode setzt keine Werbe- oder Analyse-Cookies.",
+          "Die Seitenadresse bestimmt die Sprache. Die Bildauswahl bleibt im Arbeitsspeicher. Schriftarten werden lokal geladen.",
+        ],
+        [
+          "Cookie-Einstellungen",
+          "Wir speichern Ihre Wahl 180 Tage im lokalen Speicher (rk-consent-v1). Bei Zustimmung verwendet Google Analytics _ga zur Unterscheidung von Besuchern und _ga_JH7835G5Y5 für Sitzungen. Beide Cookies sind auf höchstens 180 Tage eingestellt. In den Cookie-Einstellungen in der Fußzeile können Sie die Analyse jederzeit ablehnen und diese Cookies löschen. Wir verwenden keine Werbe-Cookies.",
         ],
         [
           "Technischer Speicher",
@@ -239,6 +263,10 @@ export const legal: Record<Lang, LegalCopy> = {
       ],
       privacy: [
         [
+          "Аналитика по выбору",
+          "С вашего согласия по ст. 6(1)(a) GDPR мы используем Google Analytics 4 (Google Ireland Limited), чтобы оценить посещаемость страниц и проектов и частоту обращений. Google обрабатывает идентификаторы cookie, сведения об устройстве, примерное местоположение, страницу, язык, нажатия на ссылки брошюр и способы связи, а также факт сохранения заявки. Содержимое формы не передаётся в систему аналитики. Отказ не ограничит функции сайта. Отозвать согласие можно в разделе «Настройки cookie» внизу страницы. Сведения о международной передаче данных также относятся к аналитике.",
+        ],
+        [
           "Какие данные мы получаем",
           "Для отправки формы нужны имя, адрес электронной почты и тип проекта. Сообщение необязательно. Не указывайте конфиденциальные данные. Без обязательных полей мы не сможем обработать форму. Также можно позвонить или написать нам. Мы получаем сведения, которые вы решите сообщить.",
         ],
@@ -266,7 +294,11 @@ export const legal: Record<Lang, LegalCopy> = {
       cookies: [
         [
           "Просмотр сайта",
-          "Язык определяется адресом страницы. Выбор изображения хранится в оперативной памяти. Шрифты загружаются с этого сайта. Код сайта не устанавливает рекламные или аналитические cookie.",
+          "Язык определяется адресом страницы. Выбор изображения хранится в оперативной памяти. Шрифты загружаются с этого сайта.",
+        ],
+        [
+          "Настройки cookie",
+          "Локальное хранилище (rk-consent-v1) запоминает ваш выбор на 180 дней. С вашего согласия Google Analytics использует _ga для различения посетителей и _ga_JH7835G5Y5 для сеансов. Срок действия каждого cookie настроен максимум на 180 дней. В разделе «Настройки cookie» внизу страницы можно в любое время отказаться от аналитики и удалить эти cookie. Мы не используем рекламные cookie.",
         ],
         [
           "Техническое хранение",

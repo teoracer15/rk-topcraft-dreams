@@ -32,7 +32,10 @@ function LegalPage() {
   const sources = {
     notice: ["Consumo Responde", "https://www.consumoresponde.es/"],
     privacy: ["Agencia Española de Protección de Datos", "https://www.aepd.es/"],
-    cookies: null,
+    cookies: [
+      "Google Analytics",
+      "https://policies.google.com/technologies/partner-sites?hl=" + lang,
+    ],
   };
   const source = sources[doc];
   return (

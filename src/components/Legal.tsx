@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useLanguage } from "@/lib/language";
 import { documents, legal } from "@/lib/legal";
 import { CONTACT_EMAIL } from "@/lib/site-contact";
+import { CookiePreferences } from "./CookiePreferences";
 
 export function LegalLinks() {
   const { lang, locale } = useLanguage();
@@ -18,6 +19,7 @@ export function LegalLinks() {
             {legal[lang].titles[document]}
           </Link>
         ))}
+        <CookiePreferences />
       </div>
     </nav>
   );
