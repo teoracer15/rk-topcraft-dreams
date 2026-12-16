@@ -1,5 +1,5 @@
 import { PROJECTS } from "@/data/current-projects";
-import { languages, localizedPath, siteOrigin } from "./locales";
+import { languages, localizedPath } from "./locales";
 
 const paths = ["/", "/projects", ...PROJECTS.map(({ slug }) => "/projects/" + slug)];
 
@@ -9,7 +9,8 @@ export function discoveryResponse(request: Request) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
   }
-  const origin = siteOrigin(url.origin);
+  // Discovery always advertises the public domain, even when checked in preview.
+  const origin = "https://rktopcraft.com";
   const robots = url.pathname === "/robots.txt";
   const lines = robots
     ? ["User-agent: *", "Allow: /", "Sitemap: " + origin + "/sitemap.xml"]

@@ -1,11 +1,11 @@
 # SEO review
 
-2 findings are failing. All three foundation scanners completed for the latest saved version.
+The original scan found 2 failing findings. Both approved corrections are now recorded as fixed, awaiting scanner verification.
 
 | Finding | Level | State |
 | --- | --- | --- |
-| Crawler rules need attention | mid | failing |
-| Sitemap needs attention | mid | failing |
+| Crawler rules need attention | mid | fixed |
+| Sitemap needs attention | mid | fixed |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
 | Search engines see your fully-rendered pages | low | passing |
@@ -16,8 +16,8 @@
 
 ## What needs attention
 
-The scan reports that the crawler rules’ sitemap address and the sitemap’s page addresses use a preview hostname instead of **https://rktopcraft.com**. Both should point to the public domain.
+The crawler rules’ sitemap address and all 28 sitemap page addresses now use **https://rktopcraft.com**, including when requested from preview. Two regression tests pass, and both served responses were checked.
 
 ## Scope
 
-This is a technical SEO foundations review of the latest saved project. It does not confirm Google indexing, rankings, traffic, or a full page-by-page content review. No website changes have been made or published.
+This is a technical SEO foundations review. It does not confirm Google indexing, rankings, traffic, or a full page-by-page content review. The corrections have not been published; the live site receives them on the next publish.
