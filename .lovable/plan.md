@@ -1,37 +1,24 @@
-# Redesign: Costa del Sol Concierge
+# RK Topcraft browser icons
 
-Rework `src/routes/index.tsx` and `src/styles.css` around the chosen prototype: a warm hospitality-editorial system — bone/ivory base, deep navy ink, and champagne-gold accents — with Playfair Display + Cormorant Garamond serifs and Inter for UI.
+Replace the default Lovable favicon with the compact symbol from the uploaded official `logo_rk.png`, leaving the website design, functionality, routes and SEO metadata unchanged.
 
-## Design tokens (src/styles.css)
-- `--background` bone `#FAF7F2`, `--foreground` navy `#141B2D`
-- `--accent` champagne gold `#C5A059`, hover `#B48F48`
-- `--surface` white `#FFFFFF`, `--ink-dark` `#0D121F` (Ronda section)
-- Fonts: Playfair Display (display), Cormorant Garamond (serif body), Inter (UI micro-labels). Loaded via `<link>` in `__root.tsx` head.
-- Utilities: `.eyebrow` (uppercase tracking-widest gold micro-label), `.rule-gold` (hairline gold divider), reveal-on-scroll respected.
+## Current state
+- `public/favicon.ico` is the only favicon file in the project.
+- `src/routes/__root.tsx` contains the only browser-icon declaration: `/favicon.ico`.
+- The uploaded 341 × 341 PNG is fully opaque and includes both the RK symbol and the TOPCRAFT wordmark on a light background, so the symbol needs to be isolated and its background removed.
 
-## Section-by-section rebuild (keep all current content)
-1. **Nav** — transparent-over-hero, solidifies on scroll. Serif wordmark, gold hover underline, EN/ES/DE/RU switcher pill on the right. Mobile drawer stays.
-2. **Hero** — full-bleed villa photo, black/30 wash + bottom fade to bone. Playfair headline "Building *Legacies* on the Mediterranean Coast" with italic emphasis, gold "View Portfolio" + ghost "Inquire Now". Preserve Ken Burns, add gold hairline scroll indicator.
-3. **Location ticker** — white band, dot-separated Marbella · Estepona · Mijas · Benalmádena · Sotogrande in wide-tracked caps.
-4. **Concierge Services** — 5/7 split: left column with gold eyebrow, italic Playfair headline, and clickable service rows (arrow slides right on hover); right column is a large 4:5 image inside an offset gold hairline frame with a floating white pull-quote card. Keeps existing services (New Builds, Renovations, Pools, Project Management).
-5. **Projects** — filterable masonry retained; restyled with white cards, gold hover frames, thin serif captions, and metadata (year · area · m²).
-6. **Before/After** — same drag slider, framed by offset gold hairline; italic Playfair section title.
-7. **Process** — horizontal scroll timeline restyled with large gold numerals (01…06) and serif step titles on ivory.
-8. **Ronda teaser** — dark `#0D121F` section, grayscale/blurred cliff backdrop with left-to-right gradient. Keeps click-to-swap concept paintings on the right; left column adopts "The *Mystery* of Ronda" headline, gold eyebrow, and "Request Early Access" underline CTA. Preserves existing lazy-load + swap interaction.
-9. **Map** — Google Maps iframe kept; wrapped in offset gold frame with municipality legend restyled as gold-dot chips.
-10. **Testimonials** — auto-play carousel restyled as centered italic Playfair pull-quotes with gold rule and small caps attribution.
-11. **FAQ** — accordion on white with hairline gold dividers, serif questions.
-12. **Contact** — white card with heavy padding, split 2-col: left info (Location, Inquiries, WhatsApp, EN/ES/DE/RU languages line), right form with underline inputs (no boxes), navy submit button that turns gold on hover. Existing Supabase insert + WhatsApp handoff untouched.
-13. **Footer** — bone with gold hairline top border, serif wordmark, license B75276881, socials, minimal legal row.
+## Changes
+1. Derive a clean, square, symbol-only version of the uploaded logo. Remove the TOPCRAFT wordmark and light background while preserving the official RK linework, proportions and transparent padding. Do not redraw or substitute the brand mark.
+2. Create real static files in `public/`:
+   - `public/favicon.png`: a padded 64 × 64 transparent PNG for desktop and mobile browser tabs.
+   - `public/apple-touch-icon.png`: a 180 × 180 PNG using the same compact RK symbol for iPhone and iPad bookmarks and home-screen shortcuts.
+3. In `src/routes/__root.tsx`, replace only the existing favicon link with the PNG favicon declaration and add the Apple Touch Icon declaration, including its `180x180` size.
+4. Delete `public/favicon.ico` so browsers and crawlers requesting the conventional URL no longer receive the Lovable icon. Add no Lovable-hosted icon URLs or replacement default references.
+5. Leave all titles, descriptions, canonical links, Open Graph/Twitter metadata, structured data, page content, styling and behavior untouched.
 
-## Preserved behavior (no logic changes)
-- Language dictionary and switcher (EN/ES/DE/RU).
-- Supabase `leads` insert on form submit + WhatsApp fallback.
-- Filterable gallery, lightbox, before/after slider, Ronda swap interaction, Google Maps iframe, WhatsApp float, reveal-on-scroll, `prefers-reduced-motion`.
-
-## Technical notes
-- Font `<link>` tags added in `src/routes/__root.tsx` head (not `@import` in CSS).
-- All colors driven through semantic tokens in `src/styles.css`; no hardcoded hex in components.
-- Head metadata (title, description, og:*) updated to reflect the concierge positioning.
-
-Nothing else changes — only presentation.
+## Verification
+- Inspect both exported icons for the correct symbol crop, clean transparency, readable linework and square dimensions.
+- Check the rendered document head contains exactly the RK PNG favicon and Apple Touch Icon declarations, with no `/favicon.ico` or Lovable favicon reference.
+- Confirm `/favicon.png` and `/apple-touch-icon.png` return the new images with the expected dimensions and `/favicon.ico` no longer serves the old icon.
+- Open the site at desktop and mobile viewport sizes to confirm the page still renders normally, with no icon-related browser errors.
+- Confirm the build reports no errors and that no unrelated project files or SEO metadata changed.
